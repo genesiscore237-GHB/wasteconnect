@@ -37,8 +37,10 @@ Notation 0 = absent · 1 = ébauche · 2 = partiel/non vérifié · 3 = complet 
 | C23 | Profil edge : outbox idempotente + bandeau “arrêtées à” | M-SYNC | — | **Non applicable** : profil SaaS sans hors ligne (ADR-003/009) |
 | C24 | Perf prouvée sur le jeu de charge du CDC | — | 0 | Seuils à définir (Q-018) |
 
-**Verdict actuel : ÉCART (P0 pré-code).** C'est attendu : aucun critère de sécurité
-n'est réputé conforme tant que le code et les tests correspondants n'existent pas.
+**Score indicatif : 24/72 (C23 non applicable au profil SaaS) — ÉCART.**
+C'est attendu à ce stade : le socle technique et la base sont validés, mais l'auth
+applicative, le back-office, les sauvegardes et Genesis restent à livrer. Aucun critère
+de sécurité n'est réputé conforme tant que le code et les tests correspondants n'existent pas.
 
 **Bloquants avant facturation** : C4, C5, C7, C8, C12, C13, C14.
 
