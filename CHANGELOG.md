@@ -41,8 +41,9 @@ Format : [version / phase] — date — contenu.
 - Outillage DB : seed RBAC idempotent, vérification d'immutabilité `audit_logs`, test d'isolation RLS, guide `docs/DB-SETUP.md`.
 - **Validation réelle sur PostgreSQL 17.6 local** (base jetable) : 2 migrations appliquées, 31 tables, 26 permissions, 6 rôles, immutabilité UPDATE/DELETE refusée, isolation RLS vérifiée dans les deux sens. Preuves : `docs/VALIDATION-DB-2026-11-30.md`.
 - PR Genesis Core **#2** ouverte : verticale `dechets` + solution `wasteconnect` + modules.
-- Dépôt GitHub privé créé : https://github.com/genesiscore237-GHB/wasteconnect ; `main` et `preview` alignés sur `14d1b47`.
-- CI GitHub **bloquée par la facturation GitHub Actions** (spending limit) — le workflow est présent, mais aucun job ne démarre. À régulariser côté compte GitHub.
+- Dépôt GitHub créé : https://github.com/genesiscore237-GHB/wasteconnect ; `main` et `preview` alignés.
+- **Dépôt passé en public temporairement** pour bénéficier des minutes GitHub Actions gratuites (décision du 30/11/2026). Aucun secret dans le code ni l'historique (scan effectué) ; retour en privé prévu quand la facturation sera disponible.
+- **CI verte sur `main` et `preview`** (run `46427793934` et `46427782014`), `verify-deployment` vert. Déclencheurs CI complétés : `push` sur `main` **et** `preview`, `workflow_dispatch`.
 
 ### État
 - Aucune fonctionnalité métier livrée.

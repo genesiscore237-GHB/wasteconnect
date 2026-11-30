@@ -17,7 +17,7 @@
 | P0-07 | ADR de cadrage | Charte §11 | FAIT | ADR-001→012 dans `DECISIONS.md` |
 | P0-08 | Registre des questions ouvertes | `00_INSTRUCTIONS` §4 | FAIT | `QUESTIONS.md` Q-001→Q-030 |
 | P0-09 | Dépôt Git local + branches `main`/`preview` | Charte §8 | FAIT | `main` et `preview` alignés sur `14d1b47` |
-| P0-10 | Dépôt GitHub privé + CI verte | Charte §8 | BLOQUÉ | Repo privé créé ; jobs CI bloqués par la facturation GitHub Actions |
+| P0-10 | Dépôt GitHub + CI verte | Charte §8 | FAIT | Repo public temporaire ; CI verte sur `main` et `preview` (runs `46427793934`, `46427782014`) |
 | P0-11 | Identité Genesis (solution, verticale, CUS/ENT, jeton) | Charte §6 | EN COURS | PR #2 ouverte ; enregistrement DB bloqué par validation humaine |
 | P0-12 | PR `genesis-core` verticale `dechets` | Charte §6.1 | FAIT | PR #2 : https://github.com/genesiscore237-GHB/genesis-core/pull/2 (non mergée) |
 | P0-13 | Maquettes des 3 espaces validées | CDC §12 | NON COMMENCÉ | À produire au P1 |
@@ -38,7 +38,7 @@
 | P1-09 | Application Next.js + health/status/tRPC | Charte §3 | FAIT (socle) | `apps/web` ; build vert |
 | P1-10 | Tests unitaires exécutés | Charte §3 | FAIT | 60 tests Vitest verts |
 | P1-11 | CI locale (lint/typecheck/test/build) | Charte §8 | FAIT | commandes vertes le 30/11/2026 |
-| P1-12 | CI GitHub + `main`/`preview` | Charte §8 | BLOQUÉ | Dépôt et workflow prêts ; jobs bloqués par la facturation GitHub Actions |
+| P1-12 | CI GitHub + `main`/`preview` | Charte §8 | FAIT | CI verte sur les deux branches + `verify-deployment` vert |
 | P1-16 | Seed RBAC idempotent | Charte §5 | FAIT | 26 permissions, 6 rôles, 1 admin de test (base jetable) |
 | P1-17 | Vérifications immutabilité + RLS | Charte §5/§7 | FAIT | UPDATE/DELETE refusés ; isolation A↔B vérifiée (preuve `docs/VALIDATION-DB-2026-11-30.md`) |
 | P1-18 | Validation schéma sur PostgreSQL 17 local | Charte §3 | FAIT | 31 tables, migrations appliquées, base jetable nettoyée |

@@ -14,7 +14,7 @@ Notation 0 = absent · 1 = ébauche · 2 = partiel/non vérifié · 3 = complet 
 |---|---|---|---|---|
 | C1 | Dossier + docs obligatoires présents | — | 3 | `README`, `AGENTS`, `CONFORMITE`, `DECISIONS`, `QUESTIONS`, `PROGRESS`, `CHANGELOG`, `PLAN-IMPLEMENTATION`, `04_AUDIT`, `05_PLAN`, `docs/`, `.env.example` |
 | C2 | Identité enregistrée (solution, CUS-, ENT-, jeton) | M-GENESIS | 0 | Non enregistré ; PR Genesis à préparer, jeton non généré |
-| C3 | Monorepo conforme au template, TS strict, scope npm | M-CICD | 2 | Monorepo pnpm/Turbo, TS strict, scope `@wasteconnect/*` ; typecheck 7/7, 51 tests, build et lint verts en local ; CI GitHub à exécuter |
+| C3 | Monorepo conforme au template, TS strict, scope npm | M-CICD | 3 | Monorepo pnpm/Turbo, TS strict, scope `@wasteconnect/*` ; typecheck 7/7, 60 tests, build, lint et CI GitHub verts |
 | C4 | Auth : sessions révocables + 5 échecs + 1 session active | M-AUTH | 1 | Argon2id + verrouillage + politique de session testés ; NextAuth/session DB à brancher |
 | C5 | RBAC en base, guard serveur, refus testés par rôle | M-RBAC | 2 | Permissions/rôles seedés en base (26/6), matrice testée ; guards serveur et refus E2E à faire |
 | C6 | TOTP sur accès distant / rôles sensibles | M-AUTH | 1 | TOTP RFC 6238 + politique par rôle testés ; flux UI/DB à faire |
@@ -26,7 +26,7 @@ Notation 0 = absent · 1 = ébauche · 2 = partiel/non vérifié · 3 = complet 
 | C12 | Connecteur Genesis (context, status, gates, SSO, webhooks) | M-GENESIS | 1 | Connecteur préparé (types/health) ; gates/SSO/webhooks à implémenter |
 | C13 | Plan officiel `PLAN_DEFINITIONS` uniquement | M-BILLING | 1 | Aucune grille locale ; mapping à valider (ADR-006) |
 | C14 | Sauvegarde quotidienne + test de restauration prouvé | M-BACKUP | 0 | À mettre en place au P1 |
-| C15 | CI `main` + livraison `main`/`preview` alignées | M-CICD | 1 | Dépôt privé + `main`/`preview` alignés (`14d1b47`) ; CI bloquée par la facturation GitHub Actions |
+| C15 | CI `main` + livraison `main`/`preview` alignées | M-CICD | 3 | CI verte sur `main` et `preview` (`a2ad9a5`), `verify-deployment` vert, branches alignées |
 | C16 | Hébergement conforme ToS (Vercel Pro si facturé) | M-CICD | 0 | Aucun déploiement ; Vercel Pro avant facturation |
 | C17 | Migrations append-only + sauvegarde pré-migration | M-BACKUP/M-DB | 2 | Migrations `0000` + `0001_rls` appliquées et validées sur PostgreSQL 17 ; sauvegarde pré-migration non branchée |
 | C18 | Aucune suppression physique de données métier | M-SEC | 2 | Règle projet ; aucun modèle de données encore |
@@ -37,7 +37,7 @@ Notation 0 = absent · 1 = ébauche · 2 = partiel/non vérifié · 3 = complet 
 | C23 | Profil edge : outbox idempotente + bandeau “arrêtées à” | M-SYNC | — | **Non applicable** : profil SaaS sans hors ligne (ADR-003/009) |
 | C24 | Perf prouvée sur le jeu de charge du CDC | — | 0 | Seuils à définir (Q-018) |
 
-**Score indicatif : 24/72 (C23 non applicable au profil SaaS) — ÉCART.**
+**Score indicatif : 27/72 (C23 non applicable au profil SaaS) — ÉCART.**
 C'est attendu à ce stade : le socle technique et la base sont validés, mais l'auth
 applicative, le back-office, les sauvegardes et Genesis restent à livrer. Aucun critère
 de sécurité n'est réputé conforme tant que le code et les tests correspondants n'existent pas.
