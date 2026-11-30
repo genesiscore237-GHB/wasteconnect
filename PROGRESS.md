@@ -49,7 +49,7 @@
 | P1-20 | Test d'intégration auth | Charte §5 | FAIT | `apps/web/scripts/check-auth.ts` |
 | P1-21 | Test d'intégration RBAC | Charte §5 | FAIT | `apps/web/scripts/check-rbac.ts` |
 | P1-22 | Test E2E HTTP auth | Charte §5 | FAIT | `apps/web/scripts/e2e-auth-http.mjs` |
-| P1-23 | CI PostgreSQL intégrée | Charte §8 | EN COURS | Job `db-integration` ajouté ; à valider sur GitHub |
+| P1-23 | CI PostgreSQL intégrée | Charte §8 | FAIT | `db-integration` vert : migrations, seed, auth, RBAC, immutabilité, RLS (runs `46439026527`, `46439042538`) |
 
 ## M01 — Authentification et accès
 

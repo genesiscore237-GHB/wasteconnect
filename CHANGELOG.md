@@ -71,6 +71,8 @@ Format : [phase] — date — contenu.
   E2E HTTP réel (login 302, `/gestion` 200, anonyme 307 → `/login`).
 - **CI** : job `db-integration` avec PostgreSQL 17 éphémère — migrations, seed,
   auth, RBAC, immutabilité et RLS.
+- **CI verte sur `main` et `preview`** après P1b : `quality` + `db-integration`
+  (runs `46439026527`, `46439042538`) et `verify-deployment` verts.
 - Documentation : `docs/AUTH-SETUP.md`, `docs/DB-SETUP.md` mis à jour.
 
 ---

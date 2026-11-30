@@ -26,7 +26,7 @@ Notation 0 = absent · 1 = ébauche · 2 = partiel/non vérifié · 3 = complet 
 | C12 | Connecteur Genesis (context, status, gates, SSO, webhooks) | M-GENESIS | 1 | Connecteur préparé (types/health) ; gates/SSO/webhooks à implémenter |
 | C13 | Plan officiel `PLAN_DEFINITIONS` uniquement | M-BILLING | 1 | Aucune grille locale ; mapping à valider (ADR-006) |
 | C14 | Sauvegarde quotidienne + test de restauration prouvé | M-BACKUP | 0 | À mettre en place au P1 |
-| C15 | CI `main` + livraison `main`/`preview` alignées | M-CICD | 3 | CI verte sur `main` et `preview` (`a2ad9a5`), `verify-deployment` vert, branches alignées |
+| C15 | CI `main` + livraison `main`/`preview` alignées | M-CICD | 3 | CI verte sur `main` et `preview`, `db-integration` PostgreSQL + `verify-deployment` verts, branches alignées |
 | C16 | Hébergement conforme ToS (Vercel Pro si facturé) | M-CICD | 0 | Aucun déploiement ; Vercel Pro avant facturation |
 | C17 | Migrations append-only + sauvegarde pré-migration | M-BACKUP/M-DB | 2 | Migrations `0000` + `0001_rls` appliquées et validées sur PostgreSQL 17 ; sauvegarde pré-migration non branchée |
 | C18 | Aucune suppression physique de données métier | M-SEC | 2 | Règle projet ; aucun modèle de données encore |

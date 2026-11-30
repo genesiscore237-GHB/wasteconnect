@@ -41,8 +41,29 @@ La base `wasteconnect_test` et le rôle applicatif de test ont été supprimés 
 la validation. Aucun secret n'a été versionné. Pour recréer un environnement local,
 suivre `docs/DB-SETUP.md` avec ses propres identifiants.
 
+## Validation P1b — authentification et RBAC (30/11/2026)
+
+Sur la même base de test PostgreSQL :
+
+| Contrôle | Résultat |
+|---|---|
+| `auth:check` — bon/mauvais mot de passe | OK |
+| Session opaque + validation en base | OK |
+| 1 seule session active, révocation de la précédente | OK |
+| `tokenVersion` (`token_version_mismatch`) | OK |
+| Verrouillage après 5 échecs | OK |
+| `rbac:check` — admin autorisé | OK |
+| `rbac:check` — client refusé `FORBIDDEN` | OK |
+| E2E HTTP NextAuth — login 302 | OK |
+| E2E HTTP — `/gestion` avec session 200 | OK |
+| E2E HTTP — `/gestion` sans session 307 → `/login` | OK |
+| CI `db-integration` sur PostgreSQL 17 | Vert |
+
+La base et les comptes de test ont été supprimés après validation. Les secrets de
+test n'ont jamais été commités.
+
 ## Limites
 
-- Ce test valide le schéma et les triggers, pas les guards applicatifs (P1).
+- Ce test valide le schéma, les triggers, l'auth et les guards, pas les modules métier.
 - Aucune sauvegarde/restauration n'a encore été prouvée (C14).
 - Aucune donnée métier réelle n'a été créée.
