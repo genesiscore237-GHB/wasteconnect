@@ -1,0 +1,49 @@
+name: backup-db
+
+on:
+  schedule:
+    # Hebdomadaire (lundi 02:00 UTC) : filet de secours Actions — la sauvegarde
+    # principale reste le pg_dump local planifie ; maîtrise du quota Actions
+    # (cf. docs/05-QUOTAS-FREE-TIER.md).
+    - cron: "0 2 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Install PostgreSQL 18 client
+        run: |
+          sudo apt-get update
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y postgresql-common
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y postgresql-client-18
+
+      - name: Dump database
+        env:
+          DATABASE_URL: ${{ secrets.BACKUP_DATABASE_URL }}
+        run: |
+          mkdir -p backups
+          for attempt in 1 2 3; do
+            rm -f backups/*.dump
+            if /usr/lib/postgresql/18/bin/pg_dump "$DATABASE_URL" \
+              --no-owner --no-privileges --format=custom \
+              --lock-wait-timeout=60s \
+              --file="backups/db-$(date -u +%Y%m%d-%H%M).dump"; then
+              exit 0
+            fi
+            echo "pg_dump a echoue (tentative ${attempt}/3), nouvelle tentative..."
+            sleep 15
+          done
+          exit 1
+
+      - name: Upload backup artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: db-${{ github.run_id }}
+          path: backups/*.dump
+          retention-days: 7
+          if-no-files-found: error

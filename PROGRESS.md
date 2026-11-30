@@ -1,0 +1,216 @@
+# PROGRESS.md — Matrice de traçabilité WasteConnect
+
+> Source de vérité de l'avancement. Aucune fonctionnalité n'est “TERMINÉE” sans preuve.
+> Statuts : `FAIT` · `EN COURS` · `NON COMMENCÉ` · `BLOQUÉ` · `N/A`.
+> Dernière mise à jour : 30/11/2026 (P0).
+
+## P0 — Cadrage et fondations documentaires
+
+| ID | Exigence | Source | Statut | Preuve / note |
+|---|---|---|---|---|
+| P0-01 | Dossier renommé `wasteconnect` (minuscule, un mot) | Charte §2 | FAIT | Renommage effectué le 30/11/2026 |
+| P0-02 | Bootstrap monorepo depuis `saas-template` | Charte §3.0 | FAIT | Structure, CI, docs, package.json |
+| P0-03 | Docs obligatoires du groupe | Charte §9 | FAIT | `README`, `AGENTS`, `CONFORMITE`, `DECISIONS`, `QUESTIONS`, `PROGRESS`, `CHANGELOG`, `PLAN-IMPLEMENTATION`, `.env.example` |
+| P0-04 | Audit du point de départ | `00_INSTRUCTIONS` §2 | FAIT | `04_AUDIT_ENVIRONNEMENT_EXISTANT.md` |
+| P0-05 | Plan d'implémentation P0→P5 | `00_INSTRUCTIONS` §6 | FAIT | `05_PLAN_IMPLEMENTATION.md` + `PLAN-IMPLEMENTATION.md` |
+| P0-06 | CDC maître désigné | ADR-001 | FAIT | `01_CAHIER_DES_CHARGES_FONCTIONNEL.md` |
+| P0-07 | ADR de cadrage | Charte §11 | FAIT | ADR-001→012 dans `DECISIONS.md` |
+| P0-08 | Registre des questions ouvertes | `00_INSTRUCTIONS` §4 | FAIT | `QUESTIONS.md` Q-001→Q-030 |
+| P0-09 | Dépôt Git local + branches `main`/`preview` | Charte §8 | EN COURS | `git init` à faire |
+| P0-10 | Dépôt GitHub privé + CI verte | Charte §8 | NON COMMENCÉ | Compte `genesiscore237-GHB` disponible |
+| P0-11 | Identité Genesis (solution, verticale, CUS/ENT, jeton) | Charte §6 | EN COURS | PR #2 ouverte ; enregistrement DB bloqué par validation humaine |
+| P0-12 | PR `genesis-core` verticale `dechets` | Charte §6.1 | FAIT | PR #2 : https://github.com/genesiscore237-GHB/genesis-core/pull/2 (non mergée) |
+| P0-13 | Maquettes des 3 espaces validées | CDC §12 | NON COMMENCÉ | À produire au P1 |
+| P0-14 | Validation client des décisions structurantes | `00_INSTRUCTIONS` §4 | BLOQUÉ | Q-001→Q-020 |
+
+## P1a — Socle technique initial
+
+| ID | Exigence | Source | Statut | Preuve |
+|---|---|---|---|---|
+| P1-01 | Monorepo pnpm/Turborepo + TS strict + scope | Charte §3 | FAIT | `package.json`, `pnpm-workspace.yaml`, `tsconfig.base.json` |
+| P1-02 | Contrats Zod partagés | Charte §3 | FAIT | `packages/contracts/src/index.ts` |
+| P1-03 | Machines à états et règles pures | `02_REFERENTIEL_METIER` | FAIT | `packages/domain/src/*` + 25 tests |
+| P1-04 | RBAC pur + permissions | Charte §5 | FAIT | `packages/rbac/src/index.ts` + 7 tests |
+| P1-05 | Politiques auth (mot de passe, verrouillage, session) | Charte §5 | FAIT | `packages/auth/src/*` + 10 tests |
+| P1-06 | Connecteur Genesis (contexte, gates) | Charte §6 | FAIT | `packages/genesis-connector/src/*` + 9 tests |
+| P1-07 | Schéma PostgreSQL/Drizzle 31 tables | Charte §3 | FAIT | `packages/db/src/schema.ts` |
+| P1-08 | Migrations append-only + RLS/triggers | Charte §5/§7 | FAIT (code) | `packages/db/drizzle/0000_spotty_scourge.sql`, `0001_rls.sql` |
+| P1-09 | Application Next.js + health/status/tRPC | Charte §3 | FAIT (socle) | `apps/web` ; build vert |
+| P1-10 | Tests unitaires exécutés | Charte §3 | FAIT | 51 tests Vitest verts |
+| P1-11 | CI locale (lint/typecheck/test/build) | Charte §8 | FAIT | commandes vertes le 30/11/2026 |
+| P1-12 | CI GitHub + `main`/`preview` | Charte §8 | EN COURS | Dépôt à créer |
+| P1-13 | Auth NextAuth + session DB réelle | Charte §5 | NON COMMENCÉ | Politiques pures seulement |
+| P1-14 | RBAC persisté + guards serveur | Charte §5 | NON COMMENCÉ | Modèle DB prêt, guards à faire |
+| P1-15 | RLS appliquée et testée sur base | ADR-004 | NON COMMENCÉ | Nécessite une base |
+
+## M01 — Authentification et accès
+
+| ID | Exigence | Source | Statut | Preuve |
+|---|---|---|---|---|
+| AUTH-01 | Connexion email/mot de passe, messages génériques | CDC §6 | NON COMMENCÉ | |
+| AUTH-02 | Session en base, 1 seule active, révocation, `tokenVersion` | Charte §5 | NON COMMENCÉ | |
+| AUTH-03 | Verrouillage après 5 échecs, journalisation | Charte §5 | NON COMMENCÉ | |
+| AUTH-04 | TOTP pour rôles sensibles / accès distant | Charte §5 | NON COMMENCÉ | |
+| AUTH-05 | Réinitialisation de mot de passe sécurisée | CDC §11 | NON COMMENCÉ | |
+| AUTH-06 | RBAC en base + `can()` serveur | Charte §5 | NON COMMENCÉ | |
+| AUTH-07 | Isolation par tenant et périmètre | ADR-004 | NON COMMENCÉ | |
+
+## M02 — Référentiels
+
+| ID | Exigence | Source | Statut | Preuve |
+|---|---|---|---|---|
+| REF-01 | Catégories de déchets activables | CDC §5.15 | NON COMMENCÉ | |
+| REF-02 | Zones de service | CDC §5.15 | NON COMMENCÉ | |
+| REF-03 | Points de dépôt et destinations | CDC §5.11 | NON COMMENCÉ | |
+| REF-04 | Collecteurs et prestataires | CDC §5.10 | NON COMMENCÉ | |
+| REF-05 | Tarifs et conditions | CDC §5.6 | NON COMMENCÉ | |
+| REF-06 | Paramètres système + historique | Charte M-PARAMS | NON COMMENCÉ | |
+
+## M03 — Clients et organisations
+
+| ID | Exigence | Source | Statut | Preuve |
+|---|---|---|---|---|
+| CLI-01 | Compte client (particulier/organisation) | CDC §3.1 | NON COMMENCÉ | |
+| CLI-02 | Organisations et rattachement des utilisateurs | CDC §5.9 | NON COMMENCÉ | |
+| CLI-03 | Adresses et lieux de collecte | CDC §3.4 | NON COMMENCÉ | |
+| CLI-04 | Historique des demandes | CDC §3.8 | NON COMMENCÉ | |
+| CLI-05 | Réclamations client | CDC §3.9 | NON COMMENCÉ | |
+
+## M04 — Demandes de collecte
+
+| ID | Exigence | Source | Statut | Preuve |
+|---|---|---|---|---|
+| DEM-01 | Création d'une demande en étapes courtes | CDC §3.4 | NON COMMENCÉ | |
+| DEM-02 | Quantité estimée, unités par catégorie | CDC §3.4 | NON COMMENCÉ | |
+| DEM-03 | Localisation, repère, GPS si autorisé | CDC §3.4 | NON COMMENCÉ | |
+| DEM-04 | Date et créneau disponibles | CDC §3.4 | NON COMMENCÉ | |
+| DEM-05 | Photos et précisions | CDC §3.4 | NON COMMENCÉ | |
+| DEM-06 | Récapitulatif + confirmation serveur | CDC §3.4 | NON COMMENCÉ | |
+| DEM-07 | Cycle de vie des statuts | Réf. §5 | NON COMMENCÉ | |
+| DEM-08 | Devis / proposition tarifaire | CDC §3.6 | NON COMMENCÉ | |
+| DEM-09 | Acceptation / refus du devis | CDC §3.6 | NON COMMENCÉ | |
+| DEM-10 | Annulation et conservation de l'historique | Réf. §12 | NON COMMENCÉ | |
+
+## M05 — Missions et interventions
+
+| ID | Exigence | Source | Statut | Preuve |
+|---|---|---|---|---|
+| MIS-01 | Planification et création de mission | CDC §5.7 | NON COMMENCÉ | |
+| MIS-02 | Affectation compatible (zone, catégorie, capacité) | Réf. §6 | NON COMMENCÉ | |
+| MIS-03 | Acceptation / refus par le collecteur | CDC §4.4 | NON COMMENCÉ | |
+| MIS-04 | Refus, motif et réaffectation | Réf. §6 | NON COMMENCÉ | |
+| MIS-05 | Déroulement d'intervention | CDC §4.7 | NON COMMENCÉ | |
+| MIS-06 | Incidents | CDC §4.9 | NON COMMENCÉ | |
+| MIS-07 | Preuves de collecte | CDC §4.8 | NON COMMENCÉ | |
+| MIS-08 | Collecte partielle / échouée | Réf. §7 | NON COMMENCÉ | |
+
+## M06 — Réception à destination
+
+| ID | Exigence | Source | Statut | Preuve |
+|---|---|---|---|---|
+| REC-01 | Réception au point de dépôt | CDC §4.10 | NON COMMENCÉ | |
+| REC-02 | Réception avec réserve / refus | Réf. §7 | NON COMMENCÉ | |
+| REC-03 | Quantités mesurées et unités | Réf. §7 | NON COMMENCÉ | |
+| REC-04 | Traçabilité collecte ↔ réception | Réf. §7 | NON COMMENCÉ | |
+
+## M07 — Paiements
+
+| ID | Exigence | Source | Statut | Preuve |
+|---|---|---|---|---|
+| PAY-01 | Devis et montant estimé | CDC §3.6 | NON COMMENCÉ | |
+| PAY-02 | Déclaration de paiement | CDC §5.12 | NON COMMENCÉ | |
+| PAY-03 | Rapprochement manuel | CDC §5.12 | NON COMMENCÉ | |
+| PAY-04 | Paiement partiel / échoué / contesté | Réf. §10 | NON COMMENCÉ | |
+| PAY-05 | Rémunération des collecteurs | CDC §4.11 | NON COMMENCÉ | |
+| PAY-06 | Reçus et exports | CDC §5.12 | NON COMMENCÉ | |
+
+## M08 — Réclamations et incidents
+
+| ID | Exigence | Source | Statut | Preuve |
+|---|---|---|---|---|
+| RECL-01 | Création d'une réclamation | CDC §5.13 | NON COMMENCÉ | |
+| RECL-02 | Suivi et affectation | CDC §5.13 | NON COMMENCÉ | |
+| RECL-03 | Résolution et clôture | CDC §5.13 | NON COMMENCÉ | |
+| RECL-04 | Lien avec demande / mission | Réf. §11 | NON COMMENCÉ | |
+
+## M09 — Notifications
+
+| ID | Exigence | Source | Statut | Preuve |
+|---|---|---|---|---|
+| NOT-01 | Notifications in-app | CDC §8 | NON COMMENCÉ | |
+| NOT-02 | Push / SMS / e-mail (fournisseur à valider) | Q-015 | NON COMMENCÉ | |
+| NOT-03 | Modèles de messages | CDC §8 | NON COMMENCÉ | |
+| NOT-04 | Préférences et consentement | CDC §8 | NON COMMENCÉ | |
+
+## M10 — Tableaux de bord et rapports
+
+| ID | Exigence | Source | Statut | Preuve |
+|---|---|---|---|---|
+| RPT-01 | KPI opérationnels | CDC §5.3 | NON COMMENCÉ | |
+| RPT-02 | KPI financiers | CDC §5.3 | NON COMMENCÉ | |
+| RPT-03 | KPI environnementaux | CDC §5.3 | NON COMMENCÉ | |
+| RPT-04 | Filtres et période | CDC §5.14 | NON COMMENCÉ | |
+| RPT-05 | Exports PDF/Excel | CDC §5.14 | NON COMMENCÉ | |
+
+## M11 — Administration et audit
+
+| ID | Exigence | Source | Statut | Preuve |
+|---|---|---|---|---|
+| ADM-01 | Gestion des utilisateurs | CDC §5.15 | NON COMMENCÉ | |
+| ADM-02 | Rôles et permissions | CDC §6 | NON COMMENCÉ | |
+| ADM-03 | Paramètres et référentiels | CDC §5.15 | NON COMMENCÉ | |
+| ADM-04 | Journal d'audit ajout seul | Charte M-AUDIT | NON COMMENCÉ | |
+| ADM-05 | Catégories, zones, destinations | CDC §5.15 | NON COMMENCÉ | |
+| ADM-06 | Conservation et archivage | Réf. §15 | NON COMMENCÉ | |
+
+## M12 — UX/UI et accessibilité
+
+| ID | Exigence | Source | Statut | Preuve |
+|---|---|---|---|---|
+| UX-01 | Tokens Genesis appliqués | Charte §4 | NON COMMENCÉ | |
+| UX-02 | Application client mobile | CDC §3 | NON COMMENCÉ | |
+| UX-03 | PWA collecteur | CDC §4 | NON COMMENCÉ | |
+| UX-04 | Back-office web | CDC §5 | NON COMMENCÉ | |
+| UX-05 | Accessibilité AA + clavier | Charte §4.3 | NON COMMENCÉ | |
+| UX-06 | États loading / vide / erreur / succès | Charte §4.2 | NON COMMENCÉ | |
+| UX-07 | Responsive et appareils | CDC §9 | NON COMMENCÉ | |
+
+## M13 — Sécurité et exploitation
+
+| ID | Exigence | Source | Statut | Preuve |
+|---|---|---|---|---|
+| SEC-01 | Headers HSTS/CSP | Charte §5 | NON COMMENCÉ | |
+| SEC-02 | Rate limiting auth + écritures | Charte §5 | NON COMMENCÉ | |
+| SEC-03 | Secrets hors Git + rotation | Charte §5 | NON COMMENCÉ | |
+| SEC-04 | Audit append-only | Charte §5 | NON COMMENCÉ | |
+| SEC-05 | URLs signées pour preuves | ADR-012 | NON COMMENCÉ | |
+| SEC-06 | PII / GPS / conservation | ADR-012 | NON COMMENCÉ | |
+| SEC-07 | Sauvegardes + test de restauration | Charte §7 | NON COMMENCÉ | |
+
+## M14 — Genesis Core
+
+| ID | Exigence | Source | Statut | Preuve |
+|---|---|---|---|---|
+| GEN-01 | `GET /api/genesis/v1/context` | Charte §6.3 | NON COMMENCÉ | |
+| GEN-02 | `GET /api/genesis/status` | Charte §6.3 | NON COMMENCÉ | |
+| GEN-03 | Gates `GENESIS_ENFORCE_*` | Charte §6.3 | NON COMMENCÉ | |
+| GEN-04 | SSO portail (jeton 5 min) | Charte §6.3 | NON COMMENCÉ | |
+| GEN-05 | Webhooks HMAC | Charte §6.3 | NON COMMENCÉ | |
+| GEN-06 | Plan / sièges / facturation | Charte §6.3 | NON COMMENCÉ | |
+
+## M15 — Tests et recette
+
+| ID | Exigence | Source | Statut | Preuve |
+|---|---|---|---|---|
+| TST-01 | Tests unitaires des règles métier | Charte §3 | NON COMMENCÉ | |
+| TST-02 | Tests d'intégration API/persistance | `00_INSTRUCTIONS` §9 | NON COMMENCÉ | |
+| TST-03 | Tests E2E des 3 espaces | `00_INSTRUCTIONS` §9 | NON COMMENCÉ | |
+| TST-04 | Tests de permissions par rôle | Charte §5 | NON COMMENCÉ | |
+| TST-05 | Scénarios métier 1→20 | CDC §13 | NON COMMENCÉ | |
+| TST-06 | Tests de performance | Q-018 | NON COMMENCÉ | |
+| TST-07 | Test de restauration prouvé | Charte §7 | NON COMMENCÉ | |
+
+## Règle de clôture
+
+Une ligne passe à `FAIT` uniquement avec : code, test exécuté, preuve vérifiable,
+documentation à jour, et absence de régression bloquante. Voir `AGENTS.md`.

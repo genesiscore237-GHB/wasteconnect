@@ -1,0 +1,51 @@
+/*
+ * Tokens Genesis Core — source : libracore-platform/DOC/CHARTE-GRAPHIQUE/design-tokens.json
+ * Aucune ressource externe : les polices DM Sans / Cormorant Garamond / JetBrains Mono
+ * doivent être embarquées localement au P1. En attendant, fallback système.
+ */
+
+:root {
+  --wc-bg: #f6f4ef;
+  --wc-surface: #ffffff;
+  --wc-surface-2: #ece8df;
+  --wc-surface-3: #faf9f6;
+  --wc-ink: #1f2a3a;
+  --wc-muted: #5b6270;
+  --wc-faint: #667085;
+  --wc-line: #dad5c9;
+  --wc-line-2: #e9e5db;
+  --wc-navy: #0f2341;
+  --wc-navy-2: #1b3a66;
+  --wc-navy-ink: #d7dfeb;
+  --wc-navy-dim: #93a4bf;
+  --wc-accent: #1b4f8c;
+  --wc-accent-hover: #143e70;
+  --wc-accent-2: #e5edf8;
+  --wc-accent-ink: #ffffff;
+  --wc-mark: #d9671c;
+  --wc-mark-ink: #9a4a0f;
+  --wc-focus: #1b4f8c;
+  --wc-selection: #dce8f7;
+  --wc-success: #1d8556;
+  --wc-success-bg: #ddf1e6;
+  --wc-success-text: #126b43;
+  --wc-warn: #a86a12;
+  --wc-warn-bg: #f8ecd5;
+  --wc-warn-text: #7a4a00;
+  --wc-crit: #bf3a2f;
+  --wc-crit-bg: #f7dedb;
+  --wc-crit-text: #9b2c22;
+  --wc-info: #0e7490;
+  --wc-info-bg: #daf0f4;
+  --wc-info-text: #0b5c6b;
+
+  --wc-font-sans: "DM Sans", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --wc-font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --wc-font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+  --wc-radius-sm: 6px;
+  --wc-radius-md: 10px;
+  --wc-radius-lg: 14px;
+  --wc-shadow-sm: 0 1px 2px rgba(31, 42, 58, 0.06);
+  --wc-shadow-md: 0 6px 18px rgba(31, 42, 58, 0.08);
+}

@@ -1,0 +1,220 @@
+import { z } from "zod";
+
+/* ------------------------------------------------------------------ */
+/* Statuts métier — source : 02_REFERENTIEL_METIER.md §5→§10           */
+/* ------------------------------------------------------------------ */
+
+export const REQUEST_STATUSES = [
+  "draft",
+  "submitted",
+  "qualification",
+  "waiting_info",
+  "not_eligible",
+  "waiting_quote",
+  "quote_sent",
+  "accepted",
+  "refused",
+  "to_plan",
+  "in_progress",
+  "partially_done",
+  "done",
+  "cancelled",
+  "closed",
+] as const;
+export type RequestStatus = (typeof REQUEST_STATUSES)[number];
+
+export const REQUEST_STATUS_LABELS: Record<RequestStatus, string> = {
+  draft: "Brouillon",
+  submitted: "Soumise",
+  qualification: "À qualifier",
+  waiting_info: "En attente d'informations",
+  not_eligible: "Non éligible",
+  waiting_quote: "En attente de proposition",
+  quote_sent: "Proposition envoyée",
+  accepted: "Acceptée",
+  refused: "Refusée",
+  to_plan: "À planifier / affecter",
+  in_progress: "En cours",
+  partially_done: "Partiellement réalisée",
+  done: "Réalisée",
+  cancelled: "Annulée",
+  closed: "Clôturée",
+};
+
+export const MISSION_STATUSES = [
+  "to_assign",
+  "assigned",
+  "waiting_response",
+  "refused",
+  "accepted",
+  "en_route",
+  "on_site",
+  "collecting",
+  "partially_done",
+  "collected",
+  "failed",
+  "to_verify",
+  "validated",
+  "cancelled",
+] as const;
+export type MissionStatus = (typeof MISSION_STATUSES)[number];
+
+export const MISSION_STATUS_LABELS: Record<MissionStatus, string> = {
+  to_assign: "À affecter",
+  assigned: "Affectée",
+  waiting_response: "En attente de réponse",
+  refused: "Refusée",
+  accepted: "Acceptée",
+  en_route: "En route",
+  on_site: "Sur place",
+  collecting: "En cours de collecte",
+  partially_done: "Partiellement réalisée",
+  collected: "Collectée",
+  failed: "Échec",
+  to_verify: "À vérifier",
+  validated: "Validée",
+  cancelled: "Annulée",
+};
+
+export const COLLECTION_RESULTS = ["done", "partial", "failed", "to_verify"] as const;
+export type CollectionResult = (typeof COLLECTION_RESULTS)[number];
+
+export const COLLECTION_RESULT_LABELS: Record<CollectionResult, string> = {
+  done: "Réalisée",
+  partial: "Partielle",
+  failed: "Échouée",
+  to_verify: "À vérifier",
+};
+
+export const RECEPTION_STATUSES = [
+  "pending",
+  "received",
+  "received_with_reserve",
+  "refused",
+  "not_set",
+] as const;
+export type ReceptionStatus = (typeof RECEPTION_STATUSES)[number];
+
+export const RECEPTION_STATUS_LABELS: Record<ReceptionStatus, string> = {
+  pending: "En attente",
+  received: "Reçue",
+  received_with_reserve: "Reçue avec réserve / écart",
+  refused: "Refusée",
+  not_set: "Non renseignée",
+};
+
+export const PAYMENT_STATUSES = [
+  "pending",
+  "declared",
+  "reconciled",
+  "partial",
+  "failed",
+  "disputed",
+  "refunded",
+] as const;
+export type PaymentStatus = (typeof PAYMENT_STATUSES)[number];
+
+export const PAYMENT_STATUS_LABELS: Record<PaymentStatus, string> = {
+  pending: "En attente",
+  declared: "Déclaré",
+  reconciled: "Rapproché",
+  partial: "Partiel",
+  failed: "Échoué",
+  disputed: "Contesté",
+  refunded: "Remboursé",
+};
+
+export const PAYMENT_METHODS = ["cash", "mobile_money", "bank_transfer", "card"] as const;
+export type PaymentMethod = (typeof PAYMENT_METHODS)[number];
+
+export const PAYMENT_METHOD_LABELS: Record<PaymentMethod, string> = {
+  cash: "Espèces",
+  mobile_money: "Mobile Money",
+  bank_transfer: "Virement",
+  card: "Carte",
+};
+
+export const QUANTITY_UNITS = ["bag", "container", "m3", "kg", "unit"] as const;
+export type QuantityUnit = (typeof QUANTITY_UNITS)[number];
+
+export const QUANTITY_UNIT_LABELS: Record<QuantityUnit, string> = {
+  bag: "Sac",
+  container: "Contenant",
+  m3: "m³",
+  kg: "kg",
+  unit: "Unité",
+};
+
+/* ------------------------------------------------------------------ */
+/* Schémas de saisie — validation serveur obligatoire                  */
+/* ------------------------------------------------------------------ */
+
+export const quantitySchema = z.object({
+  value: z.number().nonnegative("Quantité positive requise"),
+  unit: z.enum(QUANTITY_UNITS),
+  method: z.string().trim().max(80).optional(),
+});
+
+export const addressSchema = z.object({
+  city: z.string().trim().min(1, "Ville requise").max(80),
+  district: z.string().trim().min(1, "Quartier requis").max(120),
+  description: z.string().trim().min(5, "Description du lieu requise").max(500),
+  landmark: z.string().trim().max(200).optional(),
+  latitude: z.number().min(-90).max(90).optional(),
+  longitude: z.number().min(-180).max(180).optional(),
+});
+
+export const requestCreateSchema = z.object({
+  categories: z.array(z.string().trim().min(1)).min(1, "Au moins une catégorie"),
+  estimatedQuantity: quantitySchema,
+  address: addressSchema,
+  slotDate: z.string().trim().min(1, "Date requise"),
+  slotWindow: z.string().trim().min(1, "Créneau requis"),
+  photos: z.array(z.string().url()).max(8).optional(),
+  comment: z.string().trim().max(1000).optional(),
+});
+
+export const quoteSchema = z.object({
+  requestId: z.string().uuid(),
+  amountXaf: z.number().int().nonnegative("Montant positif requis"),
+  validUntil: z.string().trim().min(1, "Échéance requise"),
+  conditions: z.string().trim().max(2000).optional(),
+});
+
+export const missionAssignSchema = z.object({
+  requestId: z.string().uuid(),
+  collectorId: z.string().uuid(),
+  scheduledAt: z.string().trim().min(1, "Date d'intervention requise"),
+  notes: z.string().trim().max(1000).optional(),
+});
+
+export const collectionResultSchema = z.object({
+  missionId: z.string().uuid(),
+  result: z.enum(COLLECTION_RESULTS),
+  collectedQuantity: quantitySchema.optional(),
+  reason: z.string().trim().max(1000).optional(),
+  proofUrls: z.array(z.string().url()).min(1, "Au moins une preuve requise"),
+});
+
+export const receptionSchema = z.object({
+  missionId: z.string().uuid(),
+  destinationId: z.string().uuid(),
+  status: z.enum(RECEPTION_STATUSES),
+  receivedQuantity: quantitySchema.optional(),
+  reserveReason: z.string().trim().max(1000).optional(),
+});
+
+export const paymentDeclareSchema = z.object({
+  requestId: z.string().uuid(),
+  amountXaf: z.number().int().positive("Montant positif requis"),
+  method: z.enum(PAYMENT_METHODS),
+  reference: z.string().trim().max(120).optional(),
+  proofUrl: z.string().url().optional(),
+});
+
+export type RequestCreateInput = z.infer<typeof requestCreateSchema>;
+export type QuoteInput = z.infer<typeof quoteSchema>;
+export type MissionAssignInput = z.infer<typeof missionAssignSchema>;
+export type CollectionResultInput = z.infer<typeof collectionResultSchema>;
+export type ReceptionInput = z.infer<typeof receptionSchema>;
+export type PaymentDeclareInput = z.infer<typeof paymentDeclareSchema>;

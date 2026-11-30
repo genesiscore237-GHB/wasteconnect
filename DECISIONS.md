@@ -1,0 +1,257 @@
+# DECISIONS.md — WasteConnect
+
+> Journal des décisions d'architecture et d'arbitrage (ADR).
+> Format : contexte → options → décision → conséquences.
+> Toute dérogation à la charte doit figurer ici, avec validation humaine.
+> Statuts : `DÉCIDÉ` · `DÉCIDÉ (provisoire)` · `À DÉCIDER` · `BLOQUÉ`.
+
+---
+
+## ADR-001 — CDC maître et annexe technique
+
+**Date** : 30/11/2026 · **Statut** : DÉCIDÉ
+
+**Contexte** : deux cahiers des charges coexistent : `01_CAHIER_DES_CHARGES_FONCTIONNEL.md`
+(série 00→05) et `cdc.md` (version détaillée, orientée technique et phasage).
+
+**Options** :
+- A. Fusionner les deux documents en un seul.
+- B. Désigner `01_…` comme CDC fonctionnel maître et conserver `cdc.md` comme annexe
+  technique détaillée, subordonnée en cas de conflit.
+
+**Décision** : B. `01_CAHIER_DES_CHARGES_FONCTIONNEL.md` fait autorité sur le **quoi**
+et le périmètre MVP. `cdc.md` apporte les détails techniques, les phases et les
+scénarios ; en cas de divergence, le CDC maître prime et l'écart est inscrit ici.
+
+**Conséquences** :
+- Les exigences sont tracées dans `PROGRESS.md` avec des identifiants.
+- Toute divergence future entre les deux documents doit être arbitrée dans ce fichier.
+- Une fusion complète pourra être faite plus tard, sans urgence.
+
+---
+
+## ADR-002 — Identité du projet
+
+**Date** : 30/11/2026 · **Statut** : DÉCIDÉ (provisoire — validation client requise)
+
+**Contexte** : le dossier initial s'appelait `Waste-connect` (majuscule + tiret), ce qui
+violait la charte §2 (“minuscule, un seul mot”).
+
+**Décision** :
+| Champ | Valeur |
+|---|---|
+| Dossier | `wasteconnect` |
+| Code solution | `wasteconnect` |
+| Verticale | `dechets` (nouvelle) |
+| Scope npm | `@wasteconnect/*` |
+| Customer / Tenant | `CUS-WASTECONNECT` / `ENT-WASTECONNECT` (provisoire) |
+| Nom commercial | “WasteConnect” (à confirmer) |
+
+**Conséquences** :
+- Le dossier a été renommé.
+- Une PR sur `genesis-core` est nécessaire pour ajouter la verticale et la solution.
+- Le nom commercial et le code de verticale restent à valider par le porteur.
+
+---
+
+## ADR-003 — Profil de déploiement SaaS
+
+**Date** : 30/11/2026 · **Statut** : DÉCIDÉ
+
+**Contexte** : le CDC impose une connexion Internet pour les trois espaces et exclut
+explicitement le mode métier hors ligne. La charte propose deux profils : SaaS (Vercel +
+Supabase/Neon) et Edge (auto-hébergé avec outbox).
+
+**Options** :
+- A. SaaS : Vercel + PostgreSQL managé.
+- B. Edge : auto-hébergement + PostgreSQL portable + outbox.
+
+**Décision** : A. Le projet est **SaaS**. Aucun module M-SYNC, aucune file outbox
+métier, aucun service Windows.
+
+**Conséquences** :
+- Déploiement Vercel Preview puis Production, Vercel Pro avant facturation.
+- Gestion des pertes de connexion côté UI + idempotence des mutations.
+- Les scripts Edge du template ne sont pas activés.
+
+---
+
+## ADR-004 — Tenancy : mono-opérateur pilote, schéma prêt au multi-tenant
+
+**Date** : 30/11/2026 · **Statut** : DÉCIDÉ (provisoire — validation client requise)
+
+**Contexte** : WasteConnect est une plateforme avec des clients (ménages, organisations),
+des collecteurs et des prestataires. Deux modèles sont possibles : un opérateur unique
+pilote la plateforme, ou la plateforme est vendue à plusieurs sociétés de collecte.
+
+**Options** :
+- A. **Mono-opérateur** : un seul tenant Genesis `ENT-WASTECONNECT` ; les clients,
+  collecteurs et organisations sont des données métier.
+- B. **Multi-opérateur** : chaque société de collecte est un tenant Genesis ; multi-tenant
+  complet avec RLS dès le départ.
+
+**Décision** : A pour le pilote, **mais schéma conçu avec `tenant_id` et RLS
+deny-by-default dès la première migration**, afin de pouvoir passer au multi-opérateur
+sans réécriture. Un seul tenant Genesis est enregistré au démarrage.
+
+**Conséquences** :
+- Toutes les tables métier portent `tenant_id`.
+- Les guards serveur filtrent systématiquement par tenant.
+- Le passage à B sera une décision commerciale, pas une refonte technique.
+
+---
+
+## ADR-005 — Application mobile client : PWA Next.js, wrapper Capacitor si nécessaire
+
+**Date** : 30/11/2026 · **Statut** : DÉCIDÉ (provisoire — validation client requise)
+
+**Contexte** : le CDC exige une **vraie application mobile client** et interdit de
+substituer silencieusement une simple page web responsive. La charte impose Next.js 15
+App Router “sans exception” pour l'interface web. La PWA collecteur est explicitement
+demandée.
+
+**Options** :
+- A. **Next.js 15 PWA** pour les trois espaces ; wrapper **Capacitor** si publication
+  sur les stores obligatoire.
+- B. **React Native / Expo** pour le client + Next.js pour le back-office et la PWA.
+- C. Flutter pour le client.
+
+**Décision** : A par défaut. L'application client est une PWA installable (manifest,
+icône, plein écran, caméra, GPS, notifications push), avec la même base de code et les
+mêmes contrats que le reste. Si le client exige une présence sur l'App Store / Play
+Store, un wrapper Capacitor est ajouté (ADR séparé), sans changer le métier.
+
+**Conséquences** :
+- Un seul stack UI, un seul design system, un seul déploiement.
+- Les fonctionnalités natives (caméra, GPS, push) sont traitées via les API web et,
+  si besoin, via Capacitor.
+- L'option B reste possible mais exige un ADR et une deuxième chaîne de build.
+
+---
+
+## ADR-006 — Plan et facturation : grille Genesis uniquement
+
+**Date** : 30/11/2026 · **Statut** : À DÉCIDER (humain)
+
+**Contexte** : la charte interdit toute grille tarifaire locale. Les plans officiels
+sont `essentiel` (20 000 FCFA/mois), `connecte` (45 000), `premium` (75 000), avec
+installation et sièges supplémentaires. Le modèle WasteConnect comporte aussi des
+tarifs de collecte, une rémunération des collecteurs et des paiements Mobile Money.
+
+**Décision provisoire** :
+- L'**abonnement logiciel** WasteConnect vient exclusivement de `PLAN_DEFINITIONS`.
+- Les **tarifs métier** (prix d'une collecte, rémunération, frais) sont des **données
+  paramétrables de l'application**, pas une deuxième grille logicielle.
+- Le mapping exact (plan de départ, nombre de sièges, modules inclus) reste à valider.
+
+**Conséquences** :
+- Aucun prix officiel ne doit être inventé.
+- Si les plans actuels ne couvrent pas le modèle, une évolution de `PLAN_DEFINITIONS`
+  est nécessaire (PR Genesis + validation humaine).
+
+---
+
+## ADR-007 — Verticale Genesis `dechets`
+
+**Date** : 30/11/2026 · **Statut** : DÉCIDÉ (provisoire — PR à valider)
+
+**Contexte** : `genesis-core/packages/contracts` ne connaît que `libraire`, `garage`,
+`eglise`. WasteConnect ne rentre dans aucune de ces verticales.
+
+**Décision** :
+- Ajouter `dechets` à `VERTICALS`, `VERTICAL_LABELS`, `VERTICAL_PRODUCTS`,
+  `VERTICAL_MODULES`, `VERTICAL_SOLUTION_CODE`.
+- Ajouter `wasteconnect` à `SOLUTION_CATALOG` (URLs Vercel à confirmer).
+- Préparer la PR dans `genesis-core` ; ne pas pousser sur `main` sans validation.
+
+**Conséquences** :
+- La console Genesis doit accepter la nouvelle verticale (formulaire de création).
+- Le mapping “1 verticale → 1 solution” de la charte est à assouplir : `genesis-core`
+  supporte déjà plusieurs solutions par verticale (`solutionsForVertical`).
+
+---
+
+## ADR-008 — Ordre de construction
+
+**Date** : 30/11/2026 · **Statut** : DÉCIDÉ
+
+**Décision** : construire dans l'ordre du CDC :
+1. Socle invariant (auth, RBAC, tenant, params, audit, fichiers, santé, Genesis).
+2. Back-office web (Phase 1).
+3. PWA collecteur (Phase 2).
+4. Application mobile client (Phase 3).
+5. Consolidation et pilote (Phase 4).
+6. Évolutions (Phase 5).
+
+**Conséquences** :
+- Le back-office sert de plateau de validation des règles métier avant les interfaces mobiles.
+- Chaque phase se termine par une porte GO/NO-GO et une mise à jour de `PROGRESS.md`.
+
+---
+
+## ADR-009 — Pas de mode hors ligne métier
+
+**Date** : 30/11/2026 · **Statut** : DÉCIDÉ
+
+**Décision** : aucun mode hors ligne métier, aucune file de synchronisation, aucun
+module M-SYNC. En cas de perte de connexion : état explicite, pas de faux succès,
+idempotence, conservation temporaire des saisies non sensibles si possible.
+
+**Conséquences** :
+- La PWA collecteur reste installable mais nécessite le réseau pour agir.
+- Les écritures sont confirmées par le serveur avant affichage de succès.
+
+---
+
+## ADR-010 — Grille de conformité : 24 critères
+
+**Date** : 30/11/2026 · **Statut** : DÉCIDÉ (provisoire — alignement charte à faire)
+
+**Contexte** : la charte §10 définit 18 critères (max 54) avec un seuil “Conforme ≥ 46/54”.
+Le template et `lipabmont` utilisent 24 critères (max 72) en conservant le seuil 46/54.
+
+**Décision** : utiliser la grille **24 critères** du template pour le suivi interne.
+Le seuil cible est provisoirement **61/72** (≈ 85 %), en attendant l'alignement officiel
+de la charte. Le verdict actuel est “Écart”, ce qui est normal en P0.
+
+**Conséquences** :
+- `CONFORMITE.md` liste C1→C24.
+- La charte devra être mise à jour (18→24) ou distinguer 18 critères de base + 6 bonus.
+
+---
+
+## ADR-011 — Bootstrap depuis le template, sans copier les produits historiques
+
+**Date** : 30/11/2026 · **Statut** : DÉCIDÉ
+
+**Contexte** : le `saas-template` est le point de départ obligatoire, mais il contient
+aujourd'hui les documents, la CI et les manifestes, sans le code des modules invariants.
+Les produits `libracore-platform`, `atelierone` et `church-os` ont des écarts P0 de
+sécurité et d'isolation.
+
+**Décision** :
+- Utiliser `saas-template` pour la structure, les docs, la CI et les conventions.
+- Implémenter les modules invariants dans ce projet, en s'inspirant de `lipabmont`
+  pour les patterns, **sans copier** l'auth/RBAC/tenant des produits historiques.
+- Ne jamais copier de secret, de migration ou de code métier d'un autre client.
+
+**Conséquences** :
+- Le template devra être complété ultérieurement pour éviter les divergences.
+- `lipabmont` reste la référence de patterns, pas une dépendance de code.
+
+---
+
+## ADR-012 — Secrets, données personnelles et conservation
+
+**Date** : 30/11/2026 · **Statut** : DÉCIDÉ
+
+**Décision** :
+- Aucun secret dans Git ; `.env.example` uniquement.
+- Photos, preuves, pièces jointes : stockage objet privé + URLs signées.
+- Données GPS : collecte limitée à la finalité opérationnelle, avec politique de
+  conservation à valider (voir `QUESTIONS.md` Q-026).
+- Journal d'audit en ajout seul ; aucune suppression physique métier.
+
+**Conséquences** :
+- Le stockage des preuves doit être chiffré au repos et accessible par permission.
+- Les exports et suppressions doivent passer par une procédure d'archivage.

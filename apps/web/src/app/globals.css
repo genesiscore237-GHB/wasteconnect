@@ -1,0 +1,36 @@
+@import "tailwindcss";
+@import "@wasteconnect/ui/tokens.css";
+
+@theme {
+  --color-bg: var(--wc-bg);
+  --color-surface: var(--wc-surface);
+  --color-surface-2: var(--wc-surface-2);
+  --color-ink: var(--wc-ink);
+  --color-muted: var(--wc-muted);
+  --color-line: var(--wc-line);
+  --color-accent: var(--wc-accent);
+  --color-accent-hover: var(--wc-accent-hover);
+  --color-mark: var(--wc-mark);
+  --color-success: var(--wc-success);
+  --color-warn: var(--wc-warn);
+  --color-crit: var(--wc-crit);
+  --color-info: var(--wc-info);
+  --font-sans: var(--wc-font-sans);
+  --font-mono: var(--wc-font-mono);
+}
+
+html,
+body {
+  background: var(--wc-bg);
+  color: var(--wc-ink);
+  font-family: var(--wc-font-sans);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+:focus-visible {
+  outline: 3px solid var(--wc-focus);
+  outline-offset: 2px;
+}

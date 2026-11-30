@@ -1,0 +1,31 @@
+name: verify-deployment
+on:
+  workflow_run:
+    workflows: [ci]
+    types: [completed]
+    branches: [main, preview]
+
+jobs:
+  smoke:
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Vérifier la santé du déploiement
+        run: |
+          set -e
+          if [ -z "${{ secrets.PREVIEW_URL }}" ] && [ -z "${{ secrets.PRODUCTION_URL }}" ]; then
+            echo "PREVIEW_URL / PRODUCTION_URL non configures : verification ignoree (a activer au depot Vercel)"
+            exit 0
+          fi
+          for url in "${{ secrets.PREVIEW_URL }}/api/health" "${{ secrets.PRODUCTION_URL }}/api/health"; do
+            [ -n "$url" ] || continue
+            code=$(curl -s -o /dev/null -w "%{http_code}" "$url" || true)
+            echo "$url -> $code"
+            [ "$code" = "200" ] || { echo "ÉCHEC: $url"; exit 1; }
+          done
+          # Statut Genesis si configuré
+          for url in "${{ secrets.PREVIEW_URL }}/api/genesis/status" "${{ secrets.PRODUCTION_URL }}/api/genesis/status"; do
+            [ -n "$url" ] || continue
+            code=$(curl -s -o /dev/null -w "%{http_code}" "$url" || true)
+            echo "$url -> $code"
+          done

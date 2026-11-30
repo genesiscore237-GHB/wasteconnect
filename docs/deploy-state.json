@@ -1,0 +1,8 @@
+{
+  "project": "wasteconnect",
+  "vercelProject": null,
+  "production": { "sha": null, "url": null, "deployedAt": null },
+  "preview": { "sha": null, "url": null, "deployedAt": null },
+  "lastSmokeTest": null,
+  "note": "Aucun déploiement effectué. Voir docs/DEPLOYMENTS.md."
+}

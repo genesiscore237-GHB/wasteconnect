@@ -1,0 +1,50 @@
+# CONFORMITE.md — WasteConnect vs charte Genesis
+
+Évaluation au **30/11/2026** — projet en **P0 (cadrage documentaire)**, aucun code
+métier livré. Grille alignée sur le template (`C1→C24`).
+Notation 0 = absent · 1 = ébauche · 2 = partiel/non vérifié · 3 = complet et testé.
+`—` = non applicable au profil SaaS.
+
+> **Note de gouvernance** : la charte §10 définit 18 critères (max 54) avec un seuil
+> “Conforme ≥ 46/54”. Le template et cette grille utilisent 24 critères (max 72).
+> Le seuil interne retenu est provisoirement **61/72**, en attendant l'alignement
+> officiel (voir `DECISIONS.md` ADR-010).
+
+| # | Critère | Module | Note | Preuve / écart |
+|---|---|---|---|---|
+| C1 | Dossier + docs obligatoires présents | — | 3 | `README`, `AGENTS`, `CONFORMITE`, `DECISIONS`, `QUESTIONS`, `PROGRESS`, `CHANGELOG`, `PLAN-IMPLEMENTATION`, `04_AUDIT`, `05_PLAN`, `docs/`, `.env.example` |
+| C2 | Identité enregistrée (solution, CUS-, ENT-, jeton) | M-GENESIS | 0 | Non enregistré ; PR Genesis à préparer, jeton non généré |
+| C3 | Monorepo conforme au template, TS strict, scope npm | M-CICD | 2 | Monorepo pnpm/Turbo, TS strict, scope `@wasteconnect/*` ; typecheck 7/7, 51 tests, build et lint verts en local ; CI GitHub à exécuter |
+| C4 | Auth : sessions révocables + 5 échecs + 1 session active | M-AUTH | 0 | À implémenter au P1 |
+| C5 | RBAC en base, guard serveur, refus testés par rôle | M-RBAC | 0 | Modèle prévu ; aucun code |
+| C6 | TOTP sur accès distant / rôles sensibles | M-AUTH | 0 | À implémenter au P1 |
+| C7 | Journal d'audit ajout seul (déclencheurs) | M-AUDIT | 0 | Schéma prévu ; aucun code |
+| C8 | Secrets hors Git + `.env.example` + rotation | M-SEC | 2 | `.env.example` placeholders, `.gitignore` ; rotation non planifiée |
+| C9 | Headers HSTS/CSP + rate limiting | M-SEC | 0 | À implémenter au P1 |
+| C10 | Tokens Genesis + UX minimale (sonner, états, recherche) | M-UI | 1 | Tokens prévus dans `packages/ui` ; aucun écran |
+| C11 | Accessibilité AA + clavier + formats d'affichage | M-UI | 0 | À auditer au P1/P3 |
+| C12 | Connecteur Genesis (context, status, gates, SSO, webhooks) | M-GENESIS | 1 | Connecteur préparé (types/health) ; gates/SSO/webhooks à implémenter |
+| C13 | Plan officiel `PLAN_DEFINITIONS` uniquement | M-BILLING | 1 | Aucune grille locale ; mapping à valider (ADR-006) |
+| C14 | Sauvegarde quotidienne + test de restauration prouvé | M-BACKUP | 0 | À mettre en place au P1 |
+| C15 | CI `main` + livraison `main`/`preview` alignées | M-CICD | 1 | `ci.yml` copié ; dépôt GitHub non créé, branches non poussées |
+| C16 | Hébergement conforme ToS (Vercel Pro si facturé) | M-CICD | 0 | Aucun déploiement ; Vercel Pro avant facturation |
+| C17 | Migrations append-only + sauvegarde pré-migration | M-BACKUP/M-DB | 1 | Schéma 31 tables + migrations `0000` et `0001_rls` ; sauvegarde pré-migration non branchée |
+| C18 | Aucune suppression physique de données métier | M-SEC | 2 | Règle projet ; aucun modèle de données encore |
+| C19 | Isolation tenant (RLS deny-by-default) vérifiée | M-TENANT | 1 | `tenant_id` sur les tables métier + policies RLS et triggers dans `0001_rls.sql` ; non appliqué/testé sur une base |
+| C20 | Import/Export avec aperçu + lot annulable | M-IO | 0 | À planifier |
+| C21 | Impression A4 + ticket 58/80 + DUPLICATA | M-PRINT | 0 | Reçus/PDF à planifier |
+| C22 | Assistant d'installation (M-ONBOARD) complet | M-ONBOARD | 0 | À planifier |
+| C23 | Profil edge : outbox idempotente + bandeau “arrêtées à” | M-SYNC | — | **Non applicable** : profil SaaS sans hors ligne (ADR-003/009) |
+| C24 | Perf prouvée sur le jeu de charge du CDC | — | 0 | Seuils à définir (Q-018) |
+
+**Verdict actuel : ÉCART (P0 pré-code).** C'est attendu : aucun critère de sécurité
+n'est réputé conforme tant que le code et les tests correspondants n'existent pas.
+
+**Bloquants avant facturation** : C4, C5, C7, C8, C12, C13, C14.
+
+## Prochaines révisions
+
+1. Fin P0 : identité Genesis, dépôt GitHub, CI verte, ADR validés.
+2. Fin P1 : auth, RBAC, audit, tenant, headers, sauvegardes, connecteur Genesis.
+3. Fin P2/P3 : PWA collecteur, application client, tests E2E.
+4. Avant pilote facturé : grille ≥ 61/72, aucun 0 bloquant, test de restauration prouvé.
