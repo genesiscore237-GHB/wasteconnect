@@ -359,6 +359,23 @@ export const destinationCategories = pgTable(
 /* Demandes, devis et missions                                         */
 /* ------------------------------------------------------------------ */
 
+/**
+ * Compteurs documentaires par tenant/série/année.
+ * La numérotation est attribuée à la validation, dans la transaction.
+ */
+export const documentCounters = pgTable(
+  "document_counters",
+  {
+    tenantId: uuid("tenant_id")
+      .notNull()
+      .references(() => tenants.id, { onDelete: "cascade" }),
+    series: varchar("series", { length: 16 }).notNull(),
+    year: integer("year").notNull(),
+    lastNumber: integer("last_number").notNull().default(0),
+  },
+  (t) => [primaryKey({ columns: [t.tenantId, t.series, t.year] })],
+);
+
 export const requests = pgTable(
   "requests",
   {

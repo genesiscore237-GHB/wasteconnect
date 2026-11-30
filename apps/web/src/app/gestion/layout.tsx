@@ -11,9 +11,9 @@ export const dynamic = "force-dynamic";
 const MODULES: Array<{ label: string; status: string; href?: string }> = [
   { label: "Tableau de bord", status: "Actif", href: "/gestion" },
   { label: "Référentiels", status: "Actif", href: "/gestion/referentiels" },
-  { label: "Demandes & devis", status: "Phase 1 — à livrer" },
+  { label: "Demandes & devis", status: "Actif", href: "/gestion/demandes" },
+  { label: "Clients & organisations", status: "Actif", href: "/gestion/clients" },
   { label: "Missions & affectations", status: "Phase 1 — à livrer" },
-  { label: "Clients & organisations", status: "Phase 1 — à livrer" },
   { label: "Collecteurs & prestataires", status: "Phase 1 — à livrer" },
   { label: "Paiements & rapprochement", status: "Phase 1 — à livrer" },
   { label: "Réclamations", status: "Phase 1 — à livrer" },

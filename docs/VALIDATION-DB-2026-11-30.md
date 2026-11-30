@@ -59,7 +59,9 @@ Sur la même base de test PostgreSQL :
 | E2E HTTP — `/gestion` sans session 307 → `/login` | OK |
 | E2E tRPC — `auth.me` + listes référentiels | OK |
 | `modules:check` — CRUD catégories/zones/destinations | OK |
-| Audit des mutations référentiels | OK |
+| `check-requests` — client, demande, transitions, devis, acceptation | OK |
+| Audit des mutations référentiels/clients/demandes | OK |
+| Migration `0002_document_counters` appliquée | OK |
 | CI `db-integration` sur PostgreSQL 17 | Vert |
 
 La base et les comptes de test ont été supprimés après validation. Les secrets de

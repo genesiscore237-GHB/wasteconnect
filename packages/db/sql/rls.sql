@@ -10,7 +10,7 @@ DECLARE
   tenant_tables text[] := ARRAY[
     'users', 'sessions', 'roles', 'params', 'params_history', 'audit_logs',
     'clients', 'addresses', 'service_zones', 'waste_categories',
-    'collectors', 'destinations', 'requests', 'quotes', 'missions',
+    'collectors', 'destinations', 'document_counters', 'requests', 'quotes', 'missions',
     'mission_assignments', 'collection_results', 'proofs', 'receptions',
     'payments', 'complaints', 'notifications'
   ];

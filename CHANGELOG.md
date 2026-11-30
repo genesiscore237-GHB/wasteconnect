@@ -92,17 +92,39 @@ Format : [phase] — date — contenu.
   `auth.me` et listes de référentiels.
 - CI `db-integration` enrichie avec `modules:check`.
 
+## [P1d] — 30/11/2026 — Clients, demandes et devis
+
+- **Clients & organisations** : CRUD, recherche, activation/désactivation, audit.
+- **Demandes de collecte** : création assistée back-office, référence documentaire
+  `DEM-AAAA-NNNN` via compteur transactionnel, adresse de collecte, catégories,
+  quantité estimée, créneau, statuts contrôlés côté serveur.
+- **Devis** : création, envoi, acceptation/refus assistés, audit, transitions de
+  la demande synchronisées.
+- **UI** : `/gestion/clients`, `/gestion/demandes`, `/gestion/demandes/[id]` avec
+  recherche, filtres, formulaires explicites, toasts, états loading/empty/error.
+- **RBAC renforcé** : séparation des permissions back-office
+  (`requests.read.all`, `requests.create.assisted`) des permissions client
+  (`requests.read`, `requests.create`) pour empêcher un client de lire ou créer
+  des demandes pour autrui.
+- **Migration** `0002_document_counters.sql` (compteurs par tenant/série/année + RLS).
+- Tests : `modules:check` inclut désormais `check-requests` (création, transitions,
+  devis, acceptation, audit, refus client) ; E2E pages clients/demandes.
+
 ## État actuel
 
 - Socle P1b livré et testé. Aucun module métier (demandes, missions, paiements)
   n'est encore développé.
-- `CONFORMITE.md` : score indicatif **35/72**, sous le seuil cible 61/72.
-- Prochaine étape : P1d — clients/organisations, demandes et devis.
+- `CONFORMITE.md` : score indicatif **35/72**, sous le seuil cible 61/72
+  (les modules métier sont suivis dans `PROGRESS.md`, pas dans la grille).
+- Prochaine étape : P1e — collecteurs, missions/affectations, preuves.
 
 ## Non fait / bloqué
 
 - TOTP au login (module prêt, enrollment à brancher).
 - Réinitialisation de mot de passe, rate limiting auth, audit applicatif des connexions.
+- Photos de demande, carnet d'adresses client, portail client.
+- Collecteurs, missions/affectations, preuves, réception.
+- Paiements, réclamations, notifications, rapports.
 - Enregistrement Genesis (PR #2 à merger + base/jeton).
 - Maquettes des trois espaces et validation client (Q-001→Q-020).
 - Sauvegarde/restauration prouvée (C14).

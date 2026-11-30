@@ -54,6 +54,12 @@
 | P1-25 | UI référentiels | Charte §4.2 | FAIT | `/gestion/referentiels` : recherche, formulaires, toasts, états |
 | P1-26 | Test d'intégration référentiels | Charte §5 | FAIT | `check-referentials.ts` : CRUD admin, audit, refus client |
 | P1-27 | Back-office staff-only | Charte §5 | FAIT | `canAccessBackoffice`, clients/collecteurs redirigés |
+| P1-28 | Clients & organisations | CDC §5.9 | FAIT | Router + UI `/gestion/clients`, audit, recherche |
+| P1-29 | Demandes de collecte | CDC §5.5 | FAIT (socle) | Router + UI `/gestion/demandes`, transitions serveur |
+| P1-30 | Devis | CDC §5.6 | FAIT | Création, envoi, acceptation/refus assistés, audit |
+| P1-31 | Compteur documentaire | Charte §7 | FAIT | `document_counters` + `DEM-AAAA-NNNN` transactionnel |
+| P1-32 | Test d'intégration demandes | Charte §5 | FAIT | `check-requests.ts` |
+| P1-33 | E2E pages clients/demandes | Charte §8 | FAIT | `e2e-auth-http.mjs` : pages 200 + tRPC |
 
 ## M01 — Authentification et accès
 
@@ -82,25 +88,25 @@
 
 | ID | Exigence | Source | Statut | Preuve |
 |---|---|---|---|---|
-| CLI-01 | Compte client (particulier/organisation) | CDC §3.1 | NON COMMENCÉ | |
-| CLI-02 | Organisations et rattachement des utilisateurs | CDC §5.9 | NON COMMENCÉ | |
-| CLI-03 | Adresses et lieux de collecte | CDC §3.4 | NON COMMENCÉ | |
-| CLI-04 | Historique des demandes | CDC §3.8 | NON COMMENCÉ | |
+| CLI-01 | Compte client (particulier/organisation) | CDC §3.1 | FAIT (socle) | Fiche client + type individual/organization ; compte portail à faire |
+| CLI-02 | Organisations et rattachement des utilisateurs | CDC §5.9 | FAIT (socle) | Type organisation ; utilisateurs portail à faire |
+| CLI-03 | Adresses et lieux de collecte | CDC §3.4 | EN COURS | Adresse créée avec la demande ; carnet d'adresses à faire |
+| CLI-04 | Historique des demandes | CDC §3.8 | EN COURS | Liste globale back-office ; vue par client à faire |
 | CLI-05 | Réclamations client | CDC §3.9 | NON COMMENCÉ | |
 
 ## M04 — Demandes de collecte
 
 | ID | Exigence | Source | Statut | Preuve |
 |---|---|---|---|---|
-| DEM-01 | Création d'une demande en étapes courtes | CDC §3.4 | NON COMMENCÉ | |
-| DEM-02 | Quantité estimée, unités par catégorie | CDC §3.4 | NON COMMENCÉ | |
-| DEM-03 | Localisation, repère, GPS si autorisé | CDC §3.4 | NON COMMENCÉ | |
-| DEM-04 | Date et créneau disponibles | CDC §3.4 | NON COMMENCÉ | |
+| DEM-01 | Création d'une demande en étapes courtes | CDC §3.4 | FAIT (back-office) | Formulaire assisté `/gestion/demandes` |
+| DEM-02 | Quantité estimée, unités par catégorie | CDC §3.4 | FAIT | Quantité + unité, non pesée |
+| DEM-03 | Localisation, repère, GPS si autorisé | CDC §3.4 | FAIT (socle) | Ville, quartier, description, repère ; GPS à faire |
+| DEM-04 | Date et créneau disponibles | CDC §3.4 | FAIT (socle) | Date + créneau ; disponibilités à brancher |
 | DEM-05 | Photos et précisions | CDC §3.4 | NON COMMENCÉ | |
-| DEM-06 | Récapitulatif + confirmation serveur | CDC §3.4 | NON COMMENCÉ | |
-| DEM-07 | Cycle de vie des statuts | Réf. §5 | NON COMMENCÉ | |
-| DEM-08 | Devis / proposition tarifaire | CDC §3.6 | NON COMMENCÉ | |
-| DEM-09 | Acceptation / refus du devis | CDC §3.6 | NON COMMENCÉ | |
+| DEM-06 | Récapitulatif + confirmation serveur | CDC §3.4 | FAIT | Détail + confirmation serveur |
+| DEM-07 | Cycle de vie des statuts | Réf. §5 | FAIT | Transitions serveur + audit |
+| DEM-08 | Devis / proposition tarifaire | CDC §3.6 | FAIT | Création + envoi |
+| DEM-09 | Acceptation / refus du devis | CDC §3.6 | FAIT (assisté) | Back-office ; portail client à faire |
 | DEM-10 | Annulation et conservation de l'historique | Réf. §12 | NON COMMENCÉ | |
 
 ## M05 — Missions et interventions

@@ -15,6 +15,13 @@
       "when": 1796042177663,
       "tag": "0001_rls",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796053760217,
+      "tag": "0002_document_counters",
+      "breakpoints": true
     }
   ]
 }

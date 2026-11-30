@@ -88,6 +88,18 @@ async function main() {
     throw new Error("Page référentiels inaccessible avec une session valide");
   }
 
+  const clientsPage = await request("/gestion/clients");
+  console.log(`clients avec session: ${clientsPage.status}`);
+  if (clientsPage.status !== 200) {
+    throw new Error("Page clients inaccessible avec une session valide");
+  }
+
+  const requestsPage = await request("/gestion/demandes");
+  console.log(`demandes avec session: ${requestsPage.status}`);
+  if (requestsPage.status !== 200) {
+    throw new Error("Page demandes inaccessible avec une session valide");
+  }
+
   const { createTRPCProxyClient, httpBatchLink } = await import("@trpc/client");
   const superjson = (await import("superjson")).default;
   const trpc = createTRPCProxyClient({

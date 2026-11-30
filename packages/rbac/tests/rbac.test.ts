@@ -54,4 +54,12 @@ describe("RBAC", () => {
     expect(can("operations", "referentials.read")).toBe(true);
     expect(can("client", "referentials.read")).toBe(false);
   });
+
+  it("sépare les permissions back-office des permissions client", () => {
+    expect(can("operations", "requests.read.all")).toBe(true);
+    expect(can("client", "requests.read.all")).toBe(false);
+    expect(can("operations", "requests.create.assisted")).toBe(true);
+    expect(can("client", "requests.create.assisted")).toBe(false);
+    expect(can("client", "requests.create")).toBe(true);
+  });
 });

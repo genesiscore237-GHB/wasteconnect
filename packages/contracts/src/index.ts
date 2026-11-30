@@ -164,8 +164,33 @@ export const addressSchema = z.object({
   longitude: z.number().min(-180).max(180).optional(),
 });
 
+export const CLIENT_TYPES = ["individual", "organization"] as const;
+export type ClientType = (typeof CLIENT_TYPES)[number];
+
+export const CLIENT_TYPE_LABELS: Record<ClientType, string> = {
+  individual: "Particulier",
+  organization: "Organisation",
+};
+
+export const clientCreateSchema = z.object({
+  type: z.enum(CLIENT_TYPES),
+  name: z.string().trim().min(2, "Nom requis").max(160),
+  email: z.string().trim().email("E-mail invalide").max(254).optional().or(z.literal("")),
+  phone: z.string().trim().max(40).optional(),
+});
+
+export const clientUpdateSchema = z.object({
+  id: z.string().uuid(),
+  type: z.enum(CLIENT_TYPES),
+  name: z.string().trim().min(2, "Nom requis").max(160),
+  email: z.string().trim().email("E-mail invalide").max(254).optional().or(z.literal("")),
+  phone: z.string().trim().max(40).optional(),
+  active: z.boolean(),
+});
+
 export const requestCreateSchema = z.object({
-  categories: z.array(z.string().trim().min(1)).min(1, "Au moins une catégorie"),
+  clientId: z.string().uuid(),
+  categories: z.array(z.string().uuid()).min(1, "Au moins une catégorie"),
   estimatedQuantity: quantitySchema,
   address: addressSchema,
   slotDate: z.string().trim().min(1, "Date requise"),
@@ -174,11 +199,21 @@ export const requestCreateSchema = z.object({
   comment: z.string().trim().max(1000).optional(),
 });
 
-export const quoteSchema = z.object({
+export const requestTransitionSchema = z.object({
+  id: z.string().uuid(),
+  to: z.enum(REQUEST_STATUSES),
+});
+
+export const quoteCreateSchema = z.object({
   requestId: z.string().uuid(),
-  amountXaf: z.number().int().nonnegative("Montant positif requis"),
+  amountXaf: z.number().int().positive("Montant positif requis"),
   validUntil: z.string().trim().min(1, "Échéance requise"),
   conditions: z.string().trim().max(2000).optional(),
+});
+
+export const quoteDecisionSchema = z.object({
+  quoteId: z.string().uuid(),
+  decision: z.enum(["accepted", "refused"]),
 });
 
 export const missionAssignSchema = z.object({
@@ -212,8 +247,12 @@ export const paymentDeclareSchema = z.object({
   proofUrl: z.string().url().optional(),
 });
 
+export type ClientCreateInput = z.infer<typeof clientCreateSchema>;
+export type ClientUpdateInput = z.infer<typeof clientUpdateSchema>;
 export type RequestCreateInput = z.infer<typeof requestCreateSchema>;
-export type QuoteInput = z.infer<typeof quoteSchema>;
+export type RequestTransitionInput = z.infer<typeof requestTransitionSchema>;
+export type QuoteCreateInput = z.infer<typeof quoteCreateSchema>;
+export type QuoteDecisionInput = z.infer<typeof quoteDecisionSchema>;
 export type MissionAssignInput = z.infer<typeof missionAssignSchema>;
 export type CollectionResultInput = z.infer<typeof collectionResultSchema>;
 export type ReceptionInput = z.infer<typeof receptionSchema>;

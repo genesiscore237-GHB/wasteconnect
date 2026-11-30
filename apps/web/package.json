@@ -10,6 +10,7 @@
     "check:auth": "tsx scripts/check-auth.ts",
     "check:rbac": "tsx scripts/check-rbac.ts",
     "check:referentials": "tsx scripts/check-referentials.ts",
+    "check:requests": "tsx scripts/check-requests.ts",
     "check:e2e-auth": "node scripts/e2e-auth-http.mjs"
   },
   "dependencies": {
