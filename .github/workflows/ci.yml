@@ -26,7 +26,7 @@ jobs:
       AUTH_SECRET: ci-dummy-auth-secret-0123456789abcdef
       NEXT_PUBLIC_APP_URL: http://localhost:3000
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v4
         with:
           version: 10.19.0
@@ -70,7 +70,7 @@ jobs:
       SEED_ADMIN_PASSWORD: TestWasteConnect2026!
       SEED_TENANT_CODE: ENT-WASTECONNECT
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v4
         with:
           version: 10.19.0
