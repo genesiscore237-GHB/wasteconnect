@@ -143,6 +143,26 @@ Format : [phase] — date — contenu.
   auth, RBAC, référentiels, demandes, immutabilité et RLS.
 - ADR-013 (modèle client) et ADR-014 (contexte tenant RLS).
 
+## [P1d.2] — 30/11/2026 — Garde-fous CDC-first
+
+Suite à l'écart CDC du module Clients, mise en place d'un processus obligatoire :
+
+- `docs/INCIDENTS/2026-11-30-CLIENT-CDC-GAP.md` : post-mortem (cause, impact,
+  correction, actions).
+- `docs/modules/clients/00_D0_CADRAGE.md` : D0 rétroactif avec extraits CDC
+  verbatim, exigences normalisées, mapping et plan de tests.
+- `docs/CDC-TRACEABILITY.md` : matrice exigence → code → preuve → statut pour
+  Clients, Demandes/Devis et modules à venir.
+- `docs/CHECKLIST-MODULE.md` : checklist D0 → G0 → implémentation → audit CDC →
+  clôture.
+- `AGENTS.md` : règle **CDC-first** — aucun code de module sans D0 validé, aucune
+  ligne `FAIT` sans `Conforme` dans la matrice.
+- `PROGRESS.md` : nouveaux statuts `EN ANALYSE (D0)`, `PRÊT À IMPLÉMENTER (G0)`,
+  `IMPLÉMENTÉ — À AUDITER CDC`, `CONFORME CDC`.
+- Tests de non-régression CDC : `packages/contracts/tests/clients.test.ts`
+  (7 types, 4 canaux, téléphone obligatoire, e-mail facultatif, adresse/zone).
+- **79 tests** au total.
+
 ## État actuel
 
 - Socle P1b livré et testé. Aucun module métier (demandes, missions, paiements)
@@ -151,7 +171,9 @@ Format : [phase] — date — contenu.
   (les modules métier sont suivis dans `PROGRESS.md`, pas dans la grille).
 - **Clients désormais alignés sur le CDC** : 7 types, téléphone obligatoire,
   contacts, lieux, historique et snapshot de demande.
-- Prochaine étape : P1e — collecteurs, missions/affectations, preuves.
+- **Processus CDC-first** : D0 + matrice de traçabilité + checklist obligatoires
+  pour chaque module.
+- Prochaine étape : P1e — **D0 collecteurs/missions avant tout code**.
 
 ## Non fait / bloqué
 

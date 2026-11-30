@@ -1,8 +1,16 @@
 # PROGRESS.md — Matrice de traçabilité WasteConnect
 
 > Source de vérité de l'avancement. Aucune fonctionnalité n'est “TERMINÉE” sans preuve.
-> Statuts : `FAIT` · `EN COURS` · `NON COMMENCÉ` · `BLOQUÉ` · `N/A`.
-> Dernière mise à jour : 30/11/2026 (P0).
+> Statuts : `NON COMMENCÉ` · `EN ANALYSE (D0)` · `PRÊT À IMPLÉMENTER (G0)` ·
+> `EN COURS` · `IMPLÉMENTÉ — À AUDITER CDC` · `CONFORME CDC` · `FAIT` · `BLOQUÉ` · `N/A`.
+>
+> **Règle CDC-first (30/11/2026)** : aucune ligne ne passe à `FAIT` sans entrée
+> correspondante `Conforme` dans `docs/CDC-TRACEABILITY.md` et preuve exécutée.
+> Chaque nouveau module commence par `docs/modules/<module>/00_D0_CADRAGE.md` et
+> une validation D0. Voir `docs/CHECKLIST-MODULE.md` et
+> `docs/INCIDENTS/2026-11-30-CLIENT-CDC-GAP.md`.
+>
+> Dernière mise à jour : 30/11/2026 (P1d.1).
 
 ## P0 — Cadrage et fondations documentaires
 
@@ -67,6 +75,12 @@
 | P1-38 | Filtres type/statut/zone + compteurs | UX §6.7 | FAIT | Liste clients : filtres, demandes, dernière activité |
 | P1-39 | Snapshot client/adresse dans la demande | Réf. §4.2 | FAIT | Colonnes snapshot + test de non-réécriture |
 | P1-40 | RLS runtime sous rôle non-superuser | Charte §5 | FAIT | `app.tenant_id` par transaction + guard SSR `withTenant` + tests CI app role + E2E HTTP |
+
+> **P1d.1 — Clients** : `CONFORME CDC` sur le périmètre MVP (7 types, téléphone
+> obligatoire, contacts, adresses/zone, fiche, snapshot). Restent explicitement
+> hors périmètre : paiements/réclamations dans la fiche, documents contractuels,
+> portail multi-utilisateurs. Voir `docs/CDC-TRACEABILITY.md`.
+> **P1e** ne commence qu'après D0 `collectors` + `missions`.
 
 ## M01 — Authentification et accès
 

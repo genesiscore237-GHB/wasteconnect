@@ -45,6 +45,13 @@ que le code et les tests correspondants n'existent pas.
 
 **Bloquants avant facturation** : C4, C5, C7, C8, C12, C13, C14.
 
+## Note — conformité métier CDC
+
+La grille C1–C24 couvre le socle technique et la sécurité, pas la conformité
+fonctionnelle au CDC. Celle-ci est suivie dans `docs/CDC-TRACEABILITY.md` :
+chaque exigence métier a une source CDC, un mapping code et une preuve. Un module
+n'est `FAIT` que si toutes ses lignes sont `Conforme`.
+
 ## Prochaines révisions
 
 1. Fin P0 : identité Genesis, dépôt GitHub, CI verte, ADR validés.

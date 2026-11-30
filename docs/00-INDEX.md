@@ -16,9 +16,13 @@
 | `CONFORMITE.md` | Grille C1→C24 |
 | `DECISIONS.md` | ADR |
 | `QUESTIONS.md` | Questions à arbitrer |
-| `PROGRESS.md` | Matrice de traçabilité |
+| `PROGRESS.md` | Avancement + statuts CDC-first |
 | `CHANGELOG.md` | Journal |
 | `PLAN-IMPLEMENTATION.md` | Plan maître groupe |
+| `docs/CDC-TRACEABILITY.md` | Matrice exigence CDC → code → preuve → statut |
+| `docs/CHECKLIST-MODULE.md` | Checklist D0 → G0 → audit CDC → clôture |
+| `docs/modules/clients/00_D0_CADRAGE.md` | D0 du module Clients |
+| `docs/INCIDENTS/2026-11-30-CLIENT-CDC-GAP.md` | Post-mortem écart CDC clients |
 
 ## Docs d'intégration du template
 

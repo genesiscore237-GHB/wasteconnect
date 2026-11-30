@@ -18,6 +18,30 @@
 En cas de conflit : décision humaine explicite > CDC maître > charte du groupe >
 annexe `cdc.md` > hypothèse de travail. Toute ambiguïté va dans `QUESTIONS.md`.
 
+## Règle CDC-first (obligatoire — incident du 30/11/2026)
+
+Le CDC est la **spécification exécutable** du produit, pas un contexte général.
+
+1. **Aucun code de module** avant un `docs/modules/<module>/00_D0_CADRAGE.md` contenant
+   les extraits CDC **verbatim**, les types/champs/statuts/permissions, les critères
+   d'acceptation et le mapping vers le schéma/API/UI/tests.
+2. **Aucun code** avant validation D0 par le porteur (ou décision écrite de continuer
+   sur les parties non bloquées).
+3. Chaque exigence est reportée dans `docs/CDC-TRACEABILITY.md` avec preuve.
+4. Toute ambiguïté va dans `QUESTIONS.md` **avant** le code. Toute simplification va
+   dans `DECISIONS.md` (ADR) **avant** le code.
+5. Un module suit les statuts :
+   `NON COMMENCÉ` → `EN ANALYSE (D0)` → `PRÊT À IMPLÉMENTER (G0)` → `EN COURS` →
+   `IMPLÉMENTÉ — À AUDITER CDC` → `CONFORME CDC` → `FAIT`.
+   **`FAIT` est interdit** tant que toutes les lignes CDC du module ne sont pas
+   `Conforme` avec une preuve exécutée.
+6. Le porteur doit voir la fiche D0 et la matrice de traçabilité avant chaque module.
+
+Rappel de l'incident : le module Clients avait été livré avec 2 types au lieu des
+types CDC, téléphone optionnel, sans contacts/adresses/historique/snapshot. Le
+post-mortem et les actions sont dans
+`docs/INCIDENTS/2026-11-30-CLIENT-CDC-GAP.md`.
+
 ## Règles non négociables
 
 - **Pile verrouillée** : Next.js 15 + tRPC 11 + Drizzle + PostgreSQL + NextAuth v5 +
@@ -93,4 +117,7 @@ production, secrets, facturation) : demander la permission, attendre le oui, pui
 Un module n'est **TERMINÉ** que si : périmètre couvert, parcours nominal de bout en
 bout, cas d'erreur traités, permissions contrôlées côté serveur, données persistées et
 cohérentes, tests pertinents exécutés, aucune régression bloquante, documentation à
-jour, preuves consignées dans `PROGRESS.md`.
+jour, preuves consignées dans `PROGRESS.md`, **et toutes les lignes CDC du module
+`Conforme` dans `docs/CDC-TRACEABILITY.md`**.
+
+La checklist d'ouverture et de clôture est `docs/CHECKLIST-MODULE.md`.

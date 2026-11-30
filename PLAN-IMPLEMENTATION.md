@@ -4,6 +4,20 @@ Version 1.0 — 30/11/2026.
 Plan détaillé : `05_PLAN_IMPLEMENTATION.md`. Méthode : `00_INSTRUCTIONS_IMPLEMENTATION.md`
 et `AGENTS.md`. Charte : `../CHARTE-CONFORMITE-NOUVEAU-PROJET.md`.
 
+## Méthode par module — CDC-first (obligatoire)
+
+Depuis l'incident CDC du 30/11/2026 (voir `docs/INCIDENTS/2026-11-30-CLIENT-CDC-GAP.md`) :
+
+1. **D0** : `docs/modules/<module>/00_D0_CADRAGE.md` avec extraits CDC verbatim,
+   types/champs/statuts/permissions, critères d'acceptation, mapping et questions.
+2. **Validation D0** par le porteur.
+3. **G0** : plan technique (schéma, migration, routers, UI, tests) validé.
+4. **Implémentation** : statut `IMPLÉMENTÉ — À AUDITER CDC`.
+5. **Audit CDC** : `docs/CDC-TRACEABILITY.md` entièrement `Conforme` avec preuves.
+6. **Clôture** : `CONFORME CDC` puis `FAIT`, CI verte, preuves SHAs.
+
+Aucun module ne démarre sans D0. Le prochain est **Collecteurs & missions**.
+
 ## Phase P0 — Cadrage et fondations (en cours)
 
 | # | Action | Sortie | Statut |

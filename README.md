@@ -41,6 +41,10 @@ explicitement, sans faux succès ni double soumission.
 | `05_PLAN_IMPLEMENTATION.md` | Plan détaillé P0 → P5 |
 | `docs/AUTH-SETUP.md` | NextAuth, sessions, Argon2id, TOTP, tests auth/RBAC |
 | `docs/DB-SETUP.md` | Migrations, seed RBAC, vérifications immutabilité/RLS |
+| `docs/CDC-TRACEABILITY.md` | Matrice exigence CDC → code → preuve → statut |
+| `docs/CHECKLIST-MODULE.md` | Checklist D0 → G0 → audit CDC → clôture |
+| `docs/modules/clients/00_D0_CADRAGE.md` | D0 du module Clients |
+| `docs/INCIDENTS/2026-11-30-CLIENT-CDC-GAP.md` | Post-mortem écart CDC clients |
 | `cdc.md` | Annexe technique détaillée (subordonnée au CDC maître, ADR-001) |
 | `DECISIONS.md` | ADR et arbitrages |
 | `QUESTIONS.md` | Questions ouvertes à décider par l'humain |
