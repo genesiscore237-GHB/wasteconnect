@@ -1,5 +1,19 @@
 {
   "$schema": "https://turbo.build/schema.json",
+  "globalEnv": [
+    "DATABASE_URL",
+    "AUTH_SECRET",
+    "AUTH_URL",
+    "NEXT_PUBLIC_APP_URL",
+    "GENESIS_CONTROL_URL",
+    "GENESIS_SERVICE_TOKEN",
+    "GENESIS_TENANT_CODE",
+    "GENESIS_WEBHOOK_SECRET",
+    "GENESIS_ENFORCE_BILLING",
+    "GENESIS_ENFORCE_MODULES",
+    "GENESIS_ENFORCE_SEATS",
+    "CRON_SECRET"
+  ],
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
