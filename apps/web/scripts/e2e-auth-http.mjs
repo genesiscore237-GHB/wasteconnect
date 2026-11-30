@@ -82,6 +82,42 @@ async function main() {
     throw new Error("Back-office inaccessible avec une session valide");
   }
 
+  const referentialsPage = await request("/gestion/referentiels");
+  console.log(`référentiels avec session: ${referentialsPage.status}`);
+  if (referentialsPage.status !== 200) {
+    throw new Error("Page référentiels inaccessible avec une session valide");
+  }
+
+  const { createTRPCProxyClient, httpBatchLink } = await import("@trpc/client");
+  const superjson = (await import("superjson")).default;
+  const trpc = createTRPCProxyClient({
+    links: [
+      httpBatchLink({
+        url: `${baseUrl}/api/trpc`,
+        transformer: superjson,
+        fetch: (url, options) =>
+          fetch(url, {
+            ...options,
+            headers: {
+              ...(options?.headers ?? {}),
+              cookie: cookieHeader(),
+            },
+          }),
+      }),
+    ],
+  });
+
+  const me = await trpc.auth.me.query();
+  console.log(`trpc auth.me: ${me.user.email} (${me.roleLabel})`);
+  if (me.user.email !== email) throw new Error("auth.me ne correspond pas au compte connecté");
+
+  const categories = await trpc.referentials.categories.list.query();
+  const zones = await trpc.referentials.zones.list.query();
+  const destinations = await trpc.referentials.destinations.list.query();
+  console.log(
+    `trpc référentiels: ${categories.length} catégories, ${zones.length} zones, ${destinations.length} destinations`,
+  );
+
   const anonymous = await fetch(`${baseUrl}/gestion`, { redirect: "manual" });
   const location = anonymous.headers.get("location");
   console.log(`gestion sans session: ${anonymous.status} -> ${location}`);

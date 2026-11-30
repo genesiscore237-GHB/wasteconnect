@@ -33,6 +33,7 @@ export const PERMISSIONS = [
   "clients.write",
   "collectors.read",
   "collectors.write",
+  "referentials.read",
   "requests.read",
   "requests.create",
   "requests.qualify",
@@ -63,6 +64,7 @@ export const PERMISSION_LABELS: Record<Permission, string> = {
   "clients.write": "Créer / modifier les clients",
   "collectors.read": "Consulter les collecteurs",
   "collectors.write": "Gérer les collecteurs",
+  "referentials.read": "Consulter les référentiels",
   "requests.read": "Consulter les demandes",
   "requests.create": "Créer une demande",
   "requests.qualify": "Qualifier une demande",
@@ -92,6 +94,7 @@ export const ROLE_PERMISSIONS: Record<Role, readonly Permission[]> = {
     "clients.write",
     "collectors.read",
     "collectors.write",
+    "referentials.read",
     "requests.read",
     "requests.qualify",
     "quotes.write",
@@ -119,6 +122,7 @@ export const ROLE_PERMISSIONS: Record<Role, readonly Permission[]> = {
   destination: ["missions.read", "reception.write", "complaints.write"],
   support: [
     "clients.read",
+    "referentials.read",
     "requests.read",
     "missions.read",
     "complaints.read",
@@ -127,8 +131,14 @@ export const ROLE_PERMISSIONS: Record<Role, readonly Permission[]> = {
   ],
 };
 
+export const BACKOFFICE_ROLES: readonly Role[] = ["admin", "operations", "support"];
+
 export function isRole(value: string): value is Role {
   return (ROLES as readonly string[]).includes(value);
+}
+
+export function canAccessBackoffice(role: Role): boolean {
+  return BACKOFFICE_ROLES.includes(role);
 }
 
 export function permissionsFor(role: Role): readonly Permission[] {

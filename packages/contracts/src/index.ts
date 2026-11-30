@@ -218,3 +218,5 @@ export type MissionAssignInput = z.infer<typeof missionAssignSchema>;
 export type CollectionResultInput = z.infer<typeof collectionResultSchema>;
 export type ReceptionInput = z.infer<typeof receptionSchema>;
 export type PaymentDeclareInput = z.infer<typeof paymentDeclareSchema>;
+
+export * from "./referentials";

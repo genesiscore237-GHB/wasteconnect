@@ -50,6 +50,10 @@
 | P1-21 | Test d'intégration RBAC | Charte §5 | FAIT | `apps/web/scripts/check-rbac.ts` |
 | P1-22 | Test E2E HTTP auth | Charte §5 | FAIT | `apps/web/scripts/e2e-auth-http.mjs` |
 | P1-23 | CI PostgreSQL intégrée | Charte §8 | FAIT | `db-integration` vert : migrations, seed, auth, RBAC, immutabilité, RLS (runs `46439026527`, `46439042538`) |
+| P1-24 | Router référentiels + audit | CDC §5.15 | FAIT | `referentials.ts` : catégories, zones, destinations, audit |
+| P1-25 | UI référentiels | Charte §4.2 | FAIT | `/gestion/referentiels` : recherche, formulaires, toasts, états |
+| P1-26 | Test d'intégration référentiels | Charte §5 | FAIT | `check-referentials.ts` : CRUD admin, audit, refus client |
+| P1-27 | Back-office staff-only | Charte §5 | FAIT | `canAccessBackoffice`, clients/collecteurs redirigés |
 
 ## M01 — Authentification et accès
 
@@ -67,9 +71,9 @@
 
 | ID | Exigence | Source | Statut | Preuve |
 |---|---|---|---|---|
-| REF-01 | Catégories de déchets activables | CDC §5.15 | NON COMMENCÉ | |
-| REF-02 | Zones de service | CDC §5.15 | NON COMMENCÉ | |
-| REF-03 | Points de dépôt et destinations | CDC §5.11 | NON COMMENCÉ | |
+| REF-01 | Catégories de déchets activables | CDC §5.15 | FAIT | CRUD + UI + audit + test `modules:check` |
+| REF-02 | Zones de service | CDC §5.15 | FAIT | CRUD + UI + audit |
+| REF-03 | Points de dépôt et destinations | CDC §5.11 | FAIT (socle) | CRUD + UI ; liaison catégories↔destinations à compléter |
 | REF-04 | Collecteurs et prestataires | CDC §5.10 | NON COMMENCÉ | |
 | REF-05 | Tarifs et conditions | CDC §5.6 | NON COMMENCÉ | |
 | REF-06 | Paramètres système + historique | Charte M-PARAMS | NON COMMENCÉ | |

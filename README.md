@@ -16,7 +16,7 @@ Composante de l'écosystème **Genesis Core**, construite selon la
 | Profil | **SaaS** (Vercel + PostgreSQL Supabase/Neon) — pas de profil Edge, pas de mode hors ligne métier |
 | Devise / locale | FCFA sans centimes, français, `Africa/Douala` |
 | Plan | `PLAN_DEFINITIONS` uniquement — mapping à valider (voir `DECISIONS.md` ADR-006) |
-| Statut | **P1b — auth, sessions et back-office protégé** (aucun module métier encore livré) |
+| Statut | **P1c — auth, back-office et référentiels** (clients/demandes/missions à venir) |
 
 ## Périmètre produit
 
@@ -101,6 +101,7 @@ pnpm dev
 - `/` : page de statut
 - `/login` : connexion
 - `/gestion` : back-office protégé (redirige vers `/login` sans session)
+- `/gestion/referentiels` : catégories, zones, destinations (recherche, audit, permissions)
 - `/api/health`, `/api/genesis/status`
 
 ### 4. Vérifications
@@ -112,6 +113,7 @@ pnpm test
 pnpm build
 pnpm auth:check   # base requise
 pnpm rbac:check   # base requise
+pnpm modules:check # base requise (référentiels)
 pnpm auth:e2e     # serveur de dev + base requise
 ```
 

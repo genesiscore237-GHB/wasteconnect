@@ -21,7 +21,8 @@ export const protectedProcedure = t.procedure.use(async ({ ctx, next }) => {
     throw new TRPCError({ code: "UNAUTHORIZED", message: "Session absente" });
   }
 
-  const result = await validateSession(getDb(), {
+  const db = getDb();
+  const result = await validateSession(db, {
     userId: ctx.session.user.id,
     sessionId: ctx.session.user.sessionId,
     sessionToken: ctx.session.user.sessionToken,
@@ -35,6 +36,7 @@ export const protectedProcedure = t.procedure.use(async ({ ctx, next }) => {
   return next({
     ctx: {
       ...ctx,
+      db,
       user: result.user,
       tenant: result.tenant,
       dbSession: result.session,

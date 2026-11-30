@@ -77,12 +77,27 @@ Format : [phase] — date — contenu.
 
 ---
 
+## [P1c] — 30/11/2026 — Référentiels métier
+
+- Router tRPC `referentials` : catégories de déchets, zones de service, destinations.
+- CRUD avec validation Zod, contrôle tenant, permissions `referentials.read` /
+  `settings.write`, conflits de code et erreurs `NOT_FOUND`.
+- **Journal d'audit** : création/mise à jour tracées avec acteur, avant/après.
+- **UI `/gestion/referentiels`** : onglets, recherche, formulaires explicites,
+  toasts sonner, états loading/empty/error, archivage/réactivation, permissions
+  sincères (lecture seule pour les rôles non autorisés).
+- **Back-office staff-only** : `admin`, `operations`, `support` ; les clients et
+  collecteurs sont redirigés hors de `/gestion`.
+- Tests : `modules:check` (CRUD admin, audit, refus client) + E2E tRPC
+  `auth.me` et listes de référentiels.
+- CI `db-integration` enrichie avec `modules:check`.
+
 ## État actuel
 
 - Socle P1b livré et testé. Aucun module métier (demandes, missions, paiements)
   n'est encore développé.
-- `CONFORMITE.md` : score indicatif **33/72**, sous le seuil cible 61/72.
-- Prochaine étape : P1c — référentiels, clients, demandes/devis, missions.
+- `CONFORMITE.md` : score indicatif **35/72**, sous le seuil cible 61/72.
+- Prochaine étape : P1d — clients/organisations, demandes et devis.
 
 ## Non fait / bloqué
 

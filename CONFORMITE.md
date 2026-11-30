@@ -18,10 +18,10 @@ Notation 0 = absent · 1 = ébauche · 2 = partiel/non vérifié · 3 = complet 
 | C4 | Auth : sessions révocables + 5 échecs + 1 session active | M-AUTH | 3 | NextAuth v5 + session DB + 1 active + révocation + verrouillage + Argon2id ; `auth:check` et E2E HTTP |
 | C5 | RBAC en base, guard serveur, refus testés par rôle | M-RBAC | 3 | 26 permissions / 6 rôles seedés, `permissionProcedure`, `rbac:check` (admin OK, client FORBIDDEN) |
 | C6 | TOTP sur accès distant / rôles sensibles | M-AUTH | 1 | TOTP RFC 6238 + politique par rôle testés ; enrollment et exigence au login à faire |
-| C7 | Journal d'audit ajout seul (déclencheurs) | M-AUDIT | 2 | Table + triggers testés sur PostgreSQL (UPDATE/DELETE refusés) ; écriture d'audit applicative à brancher |
+| C7 | Journal d'audit ajout seul (déclencheurs) | M-AUDIT | 3 | Triggers testés (UPDATE/DELETE refusés) + écritures d'audit référentiels testées (`modules:check`) |
 | C8 | Secrets hors Git + `.env.example` + rotation | M-SEC | 2 | `.env.example` placeholders, `.gitignore` ; rotation non planifiée |
 | C9 | Headers HSTS/CSP + rate limiting | M-SEC | 1 | HSTS/CSP/X-Frame/Permissions-Policy dans `next.config.ts` ; rate limiting absent |
-| C10 | Tokens Genesis + UX minimale (sonner, états, recherche) | M-UI | 2 | Tokens + login/back-office avec états et focus ; sonner et recherche liste à faire |
+| C10 | Tokens Genesis + UX minimale (sonner, états, recherche) | M-UI | 3 | Tokens + login/back-office + référentiels : recherche, toasts, loading/empty/error, Enregistrer explicite |
 | C11 | Accessibilité AA + clavier + formats d'affichage | M-UI | 1 | Labels, focus visible, formats français ; audit AA complet à faire |
 | C12 | Connecteur Genesis (context, status, gates, SSO, webhooks) | M-GENESIS | 1 | Connecteur préparé (types/health) ; gates/SSO/webhooks à implémenter |
 | C13 | Plan officiel `PLAN_DEFINITIONS` uniquement | M-BILLING | 1 | Aucune grille locale ; mapping à valider (ADR-006) |
@@ -37,11 +37,11 @@ Notation 0 = absent · 1 = ébauche · 2 = partiel/non vérifié · 3 = complet 
 | C23 | Profil edge : outbox idempotente + bandeau “arrêtées à” | M-SYNC | — | **Non applicable** : profil SaaS sans hors ligne (ADR-003/009) |
 | C24 | Perf prouvée sur le jeu de charge du CDC | — | 0 | Seuils à définir (Q-018) |
 
-**Score indicatif : 33/72 (C23 non applicable au profil SaaS) — sous le seuil cible 61/72.**
-Le socle P1b (auth, sessions, RBAC, tenant, back-office) est livré et testé. Les
-modules métier, les sauvegardes, Genesis et le déploiement restent à livrer. Aucun
-critère de sécurité n'est réputé conforme tant que le code et les tests correspondants
-n'existent pas.
+**Score indicatif : 35/72 (C23 non applicable au profil SaaS) — sous le seuil cible 61/72.**
+Le socle P1b/P1c (auth, sessions, RBAC, tenant, back-office, référentiels) est livré
+et testé. Les modules clients/demandes/missions, les sauvegardes, Genesis et le
+déploiement restent à livrer. Aucun critère de sécurité n'est réputé conforme tant
+que le code et les tests correspondants n'existent pas.
 
 **Bloquants avant facturation** : C4, C5, C7, C8, C12, C13, C14.
 

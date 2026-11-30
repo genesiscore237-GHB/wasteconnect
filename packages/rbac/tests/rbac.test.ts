@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   can,
+  canAccessBackoffice,
   isRole,
   PermissionDeniedError,
   permissionsFor,
@@ -39,5 +40,18 @@ describe("RBAC", () => {
 
   it("retourne une matrice stable pour chaque rôle", () => {
     expect(permissionsFor("admin").length).toBeGreaterThan(permissionsFor("client").length);
+  });
+
+  it("réserve le back-office aux rôles staff", () => {
+    expect(canAccessBackoffice("admin")).toBe(true);
+    expect(canAccessBackoffice("operations")).toBe(true);
+    expect(canAccessBackoffice("support")).toBe(true);
+    expect(canAccessBackoffice("client")).toBe(false);
+    expect(canAccessBackoffice("collector")).toBe(false);
+  });
+
+  it("réserve la lecture des référentiels au staff", () => {
+    expect(can("operations", "referentials.read")).toBe(true);
+    expect(can("client", "referentials.read")).toBe(false);
   });
 });

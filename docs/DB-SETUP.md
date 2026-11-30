@@ -61,6 +61,7 @@ Aucune donnée métier de démonstration n'est créée.
 pnpm db:check
 pnpm auth:check
 pnpm rbac:check
+pnpm modules:check
 ```
 
 - `check:immutability` : UPDATE/DELETE sur `audit_logs` doivent être refusés.
@@ -68,6 +69,7 @@ pnpm rbac:check
   Le rôle DB ne doit pas avoir `BYPASSRLS` ; sinon le test est invalide.
 - `auth:check` : Argon2, session, révocation, 1 session active, verrouillage.
 - `rbac:check` : admin autorisé, client refusé côté serveur.
+- `modules:check` : CRUD référentiels, audit, refus client.
 
 Détails auth : `docs/AUTH-SETUP.md`.
 

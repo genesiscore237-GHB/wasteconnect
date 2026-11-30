@@ -25,7 +25,7 @@ structurantes identifiées. Aucune ligne de métier avant.
 
 | Phase | Contenu | Porte |
 |---|---|---|
-| P1 Socle + back-office | Auth, RBAC, tenant, audit, params, fichiers, santé, Genesis, back-office | GATE 1–8, aucun 0 bloquant |
+| P1 Socle + back-office | Auth, RBAC, tenant, audit, params, fichiers, santé, Genesis, back-office, **référentiels livrés** | GATE 1–8, aucun 0 bloquant |
 | P2 PWA collecteur | Missions, intervention, preuves, incidents, réception | GATE 1–8, E2E mobile |
 | P3 Application client | Demande, devis, suivi, paiements, réclamations, notifications | GATE 1–8, E2E client |
 | P4 Consolidation/pilote | Rapports, rapprochement, recette, formation, pilote | Conformité ≥ 61/72, PV signé |

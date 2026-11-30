@@ -92,6 +92,8 @@ jobs:
         run: pnpm auth:check
       - name: RBAC integration
         run: pnpm rbac:check
+      - name: Referentials integration
+        run: pnpm modules:check
       - name: Audit immutability
         run: pnpm --filter @wasteconnect/db check:immutability
       - name: Create non-superuser role for RLS

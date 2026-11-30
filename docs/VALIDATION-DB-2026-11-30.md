@@ -57,6 +57,9 @@ Sur la même base de test PostgreSQL :
 | E2E HTTP NextAuth — login 302 | OK |
 | E2E HTTP — `/gestion` avec session 200 | OK |
 | E2E HTTP — `/gestion` sans session 307 → `/login` | OK |
+| E2E tRPC — `auth.me` + listes référentiels | OK |
+| `modules:check` — CRUD catégories/zones/destinations | OK |
+| Audit des mutations référentiels | OK |
 | CI `db-integration` sur PostgreSQL 17 | Vert |
 
 La base et les comptes de test ont été supprimés après validation. Les secrets de

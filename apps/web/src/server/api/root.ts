@@ -1,7 +1,9 @@
 import { isRole, permissionsFor, ROLE_LABELS } from "@wasteconnect/rbac";
 import { permissionProcedure, protectedProcedure, publicProcedure, router } from "./trpc";
+import { referentialsRouter } from "./routers/referentials";
 
 export const appRouter = router({
+  referentials: referentialsRouter,
   health: router({
     ping: publicProcedure.query(() => ({
       ok: true,
