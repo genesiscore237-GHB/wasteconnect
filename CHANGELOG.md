@@ -1,58 +1,92 @@
 # CHANGELOG — WasteConnect
 
-Format : [version / phase] — date — contenu.
+Format : [phase] — date — contenu.
 
-## [P0] — 30/11/2026
+## [P0] — 30/11/2026 — Cadrage, identité et gouvernance
 
-### Cadrage et identité
+### Identité
 - Renommage du dossier `Waste-connect` → `wasteconnect` (conforme charte §2).
 - Identité provisoire : code solution `wasteconnect`, verticale `dechets`,
   scope npm `@wasteconnect/*`, tenant `ENT-WASTECONNECT`.
 - Décision de profil : **SaaS** (Vercel + PostgreSQL), pas de mode hors ligne.
 
 ### Bootstrap
-- Copie de la structure `saas-template` : `apps/`, `packages/`, `docs/`, `.github/`,
+- Structure issue de `saas-template` : `apps/`, `packages/`, `docs/`, `.github/`,
   `package.json`, `tsconfig.base.json`, `turbo.json`, `.env.example`, `.gitignore`.
 - Scope npm renommé `@template/*` → `@wasteconnect/*`.
-- Ajout de la configuration ESLint, Vitest et TypeScript stricte.
+- ESLint, Vitest et TypeScript strict configurés.
 
 ### Gouvernance
-- Ajout de `README.md`, `AGENTS.md`, `CONFORMITE.md`, `DECISIONS.md`, `QUESTIONS.md`,
+- `README.md`, `AGENTS.md`, `CONFORMITE.md`, `DECISIONS.md`, `QUESTIONS.md`,
   `PROGRESS.md`, `CHANGELOG.md`, `PLAN-IMPLEMENTATION.md`.
-- Ajout de `04_AUDIT_ENVIRONNEMENT_EXISTANT.md` et `05_PLAN_IMPLEMENTATION.md`.
-- Désignation du CDC maître (ADR-001) et rédaction des ADR-002→012.
-- Matrice de traçabilité P0→M15 créée.
+- `04_AUDIT_ENVIRONNEMENT_EXISTANT.md` et `05_PLAN_IMPLEMENTATION.md`.
+- CDC maître désigné (ADR-001) ; ADR-002→012 ; matrice de traçabilité P0→M15.
 
 ### Genesis
-- Préparation de la PR `genesis-core` pour la verticale `dechets` et la solution
-  `wasteconnect` (branche locale).
-- Enregistrement en base, jeton de service et variables de production **non exécutés**
-  (validation humaine et secrets requis).
+- PR `genesis-core` **#2** ouverte : verticale `dechets`, solution `wasteconnect`,
+  modules métier. Non mergée (validation humaine).
 
-### Socle technique (P1a)
+---
+
+## [P1a] — 30/11/2026 — Socle technique et base de données
+
 - Monorepo pnpm/Turborepo opérationnel avec 8 packages/app.
-- Packages créés : `contracts`, `domain`, `rbac`, `auth`, `genesis-connector`, `db`, `ui`, `web`.
-- Schéma PostgreSQL/Drizzle : **31 tables** (tenant, identité, RBAC, audit, référentiels, demandes, missions, preuves, réception, paiements, réclamations, notifications).
-- Migration `0000_spotty_scourge.sql` générée ; migration custom `0001_rls.sql` (RLS deny-by-default + triggers append-only).
-- Machines à états demande/mission/paiement, éligibilité collecteur, quantités, politiques de mot de passe/session/verrouillage, RBAC pur, connecteur Genesis (contexte + gates).
-- Auth : hachage **Argon2id** (OWASP), **TOTP RFC 6238**, politique 2FA par rôle.
-- Application Next.js 15 : page de statut, `/api/health`, `/api/genesis/status`, contexte/SSO en 503/501 explicites, endpoint tRPC `health.ping`.
-- **60 tests Vitest passent**, `pnpm typecheck` 7/7, `pnpm lint` vert, `pnpm build` Next.js vert.
-- Outillage DB : seed RBAC idempotent, vérification d'immutabilité `audit_logs`, test d'isolation RLS, guide `docs/DB-SETUP.md`.
-- **Validation réelle sur PostgreSQL 17.6 local** (base jetable) : 2 migrations appliquées, 31 tables, 26 permissions, 6 rôles, immutabilité UPDATE/DELETE refusée, isolation RLS vérifiée dans les deux sens. Preuves : `docs/VALIDATION-DB-2026-11-30.md`.
-- PR Genesis Core **#2** ouverte : verticale `dechets` + solution `wasteconnect` + modules.
-- Dépôt GitHub créé : https://github.com/genesiscore237-GHB/wasteconnect ; `main` et `preview` alignés.
-- **Dépôt passé en public temporairement** pour bénéficier des minutes GitHub Actions gratuites (décision du 30/11/2026). Aucun secret dans le code ni l'historique (scan effectué) ; retour en privé prévu quand la facturation sera disponible.
-- **CI verte sur `main` et `preview`** (run `46427793934` et `46427782014`), `verify-deployment` vert. Déclencheurs CI complétés : `push` sur `main` **et** `preview`, `workflow_dispatch`.
+- `contracts`, `domain`, `rbac`, `auth`, `genesis-connector`, `db`, `ui`, `web`.
+- Schéma PostgreSQL/Drizzle : **31 tables** (tenant, identité, RBAC, audit,
+  référentiels, demandes, missions, preuves, réception, paiements, réclamations,
+  notifications).
+- Migration `0000_spotty_scourge.sql` + migration custom `0001_rls.sql`
+  (RLS deny-by-default + triggers append-only).
+- Machines à états demande/mission/paiement, éligibilité collecteur, quantités,
+  politiques de mot de passe/session/verrouillage, RBAC pur, connecteur Genesis.
+- Argon2id (OWASP) et TOTP RFC 6238.
+- Next.js 15 : page de statut, `/api/health`, `/api/genesis/status`,
+  contexte/SSO explicites, tRPC `health.ping`.
+- Seed RBAC idempotent, scripts `check:immutability` et `check:rls`, guide DB.
+- **Validation PostgreSQL 17.6** : 2 migrations, 31 tables, 26 permissions,
+  6 rôles ; UPDATE/DELETE sur `audit_logs` refusés ; RLS vérifiée A↔B.
+  Preuve : `docs/VALIDATION-DB-2026-11-30.md`.
+- Dépôt GitHub : https://github.com/genesiscore237-GHB/wasteconnect
+  (`main` + `preview`, CI verte).
+- **Dépôt public temporaire** pour les minutes GitHub Actions gratuites.
+  Scan secrets effectué : aucun secret réel dans le code ni l'historique.
 
-### État
-- Aucune fonctionnalité métier livrée.
-- `CONFORMITE.md` : verdict **Écart** (normal en P0/P1 pré-code métier).
-- Prochaine étape : P1 — auth/RBAC/tenant réels, back-office et base de données.
+---
 
-### Non fait / bloqué
-- CI GitHub verte : dépôt et workflow créés, mais jobs bloqués par la facturation GitHub Actions.
-- Validation client des décisions structurantes : Q-001→Q-020.
-- Maquettes des trois espaces : à produire au P1.
-- Enregistrement Genesis : bloqué par validation humaine et secrets.
-- Application des migrations et test RLS : nécessite une base et une validation humaine.
+## [P1b] — 30/11/2026 — Authentification, sessions et back-office
+
+- **NextAuth v5 + Credentials** : login serveur, Argon2id, session PostgreSQL.
+- **Session opaque hachée SHA-256**, expiration absolue 24 h, inactivité 60 min,
+  **1 seule session active** (les précédentes sont révoquées), `tokenVersion`.
+- **Verrouillage 5 échecs / 15 min**, `failed_attempts` et `locked_until` en base.
+- **Déconnexion** : révocation de la session en base + suppression du cookie.
+- **Page `/login`** : tenant, e-mail, mot de passe, états loading/erreur,
+  messages de session expirée/révoquée.
+- **Back-office `/gestion`** : shell réel, protégé côté serveur, tenant/rôle/session
+  affichés, aucune donnée métier simulée.
+- **tRPC** : `protectedProcedure` (revalidation session en base),
+  `permissionProcedure` (RBAC serveur), `auth.me`, `admin.ping`.
+- **Tests** : 64 tests unitaires ; `auth:check` (Argon2, session, révocation,
+  verrouillage) ; `rbac:check` (admin autorisé / client refusé FORBIDDEN) ;
+  E2E HTTP réel (login 302, `/gestion` 200, anonyme 307 → `/login`).
+- **CI** : job `db-integration` avec PostgreSQL 17 éphémère — migrations, seed,
+  auth, RBAC, immutabilité et RLS.
+- Documentation : `docs/AUTH-SETUP.md`, `docs/DB-SETUP.md` mis à jour.
+
+---
+
+## État actuel
+
+- Socle P1b livré et testé. Aucun module métier (demandes, missions, paiements)
+  n'est encore développé.
+- `CONFORMITE.md` : score indicatif **33/72**, sous le seuil cible 61/72.
+- Prochaine étape : P1c — référentiels, clients, demandes/devis, missions.
+
+## Non fait / bloqué
+
+- TOTP au login (module prêt, enrollment à brancher).
+- Réinitialisation de mot de passe, rate limiting auth, audit applicatif des connexions.
+- Enregistrement Genesis (PR #2 à merger + base/jeton).
+- Maquettes des trois espaces et validation client (Q-001→Q-020).
+- Sauvegarde/restauration prouvée (C14).
+- Déploiement Vercel (aucun).

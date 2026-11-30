@@ -16,7 +16,10 @@
     "db:migrate": "pnpm --filter @wasteconnect/db exec drizzle-kit migrate",
     "db:studio": "pnpm --filter @wasteconnect/db exec drizzle-kit studio",
     "db:seed": "pnpm --filter @wasteconnect/db seed",
-    "db:check": "pnpm --filter @wasteconnect/db check:immutability && pnpm --filter @wasteconnect/db check:rls"
+    "db:check": "pnpm --filter @wasteconnect/db check:immutability && pnpm --filter @wasteconnect/db check:rls",
+    "auth:check": "pnpm --filter @wasteconnect/web check:auth",
+    "auth:e2e": "pnpm --filter @wasteconnect/web check:e2e-auth",
+    "rbac:check": "pnpm --filter @wasteconnect/web check:rbac"
   },
   "devDependencies": {
     "@eslint/js": "^9.15.0",

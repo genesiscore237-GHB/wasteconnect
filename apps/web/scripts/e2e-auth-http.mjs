@@ -1,0 +1,98 @@
+/**
+ * Test E2E HTTP de l'authentification NextAuth.
+ * Prérequis : serveur `pnpm dev` lancé + base seedée.
+ * Variables : E2E_EMAIL, E2E_PASSWORD, TENANT_CODE (optionnel), BASE_URL.
+ */
+
+const baseUrl = process.env.BASE_URL ?? "http://localhost:3000";
+const tenantCode = process.env.TENANT_CODE ?? "ENT-WASTECONNECT";
+const email = process.env.E2E_EMAIL;
+const password = process.env.E2E_PASSWORD;
+
+if (!email || !password) {
+  console.error("E2E_EMAIL et E2E_PASSWORD sont requis.");
+  process.exit(1);
+}
+
+const jar = new Map();
+
+function storeCookies(response) {
+  const setCookies = response.headers.getSetCookie?.() ?? [];
+  for (const raw of setCookies) {
+    const first = raw.split(";")[0];
+    const index = first.indexOf("=");
+    if (index > 0) {
+      jar.set(first.slice(0, index), first.slice(index + 1));
+    }
+  }
+}
+
+function cookieHeader() {
+  return [...jar.entries()].map(([name, value]) => `${name}=${value}`).join("; ");
+}
+
+async function request(path, init = {}) {
+  const headers = { ...(init.headers ?? {}) };
+  if (jar.size > 0) headers.cookie = cookieHeader();
+  const response = await fetch(`${baseUrl}${path}`, {
+    ...init,
+    headers,
+    redirect: "manual",
+  });
+  storeCookies(response);
+  return response;
+}
+
+async function main() {
+  const health = await request("/api/health");
+  console.log(`health: ${health.status}`);
+  if (health.status !== 200) throw new Error("Health indisponible");
+
+  const csrfResponse = await request("/api/auth/csrf");
+  const csrfBody = await csrfResponse.json();
+  console.log(`csrf: ${csrfResponse.status}`);
+  if (!csrfBody.csrfToken) throw new Error("CSRF token absent");
+
+  const body = new URLSearchParams({
+    csrfToken: csrfBody.csrfToken,
+    email,
+    password,
+    tenantCode,
+    callbackUrl: `${baseUrl}/gestion`,
+    json: "true",
+  });
+
+  const login = await request("/api/auth/callback/credentials", {
+    method: "POST",
+    headers: { "content-type": "application/x-www-form-urlencoded" },
+    body,
+  });
+  console.log(`login: ${login.status} -> ${login.headers.get("location") ?? "(json)"}`);
+
+  const sessionCookie = [...jar.keys()].find((name) => name.includes("session-token"));
+  if (!sessionCookie) {
+    console.error("Cookies reçus :", [...jar.keys()]);
+    throw new Error("Cookie de session absent");
+  }
+
+  const gestion = await request("/gestion");
+  const html = await gestion.text();
+  console.log(`gestion avec session: ${gestion.status}`);
+  if (gestion.status !== 200 || !html.includes("Bonjour")) {
+    throw new Error("Back-office inaccessible avec une session valide");
+  }
+
+  const anonymous = await fetch(`${baseUrl}/gestion`, { redirect: "manual" });
+  const location = anonymous.headers.get("location");
+  console.log(`gestion sans session: ${anonymous.status} -> ${location}`);
+  if (![302, 303, 307, 308].includes(anonymous.status)) {
+    throw new Error("Le back-office est accessible sans session");
+  }
+
+  console.log("E2E auth OK — login, cookie, back-office protégé.");
+}
+
+main().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});

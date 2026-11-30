@@ -16,7 +16,7 @@ Composante de l'écosystème **Genesis Core**, construite selon la
 | Profil | **SaaS** (Vercel + PostgreSQL Supabase/Neon) — pas de profil Edge, pas de mode hors ligne métier |
 | Devise / locale | FCFA sans centimes, français, `Africa/Douala` |
 | Plan | `PLAN_DEFINITIONS` uniquement — mapping à valider (voir `DECISIONS.md` ADR-006) |
-| Statut | **P0 — cadrage et socle documentaire** (aucune fonctionnalité métier livrée) |
+| Statut | **P1b — auth, sessions et back-office protégé** (aucun module métier encore livré) |
 
 ## Périmètre produit
 
@@ -39,6 +39,8 @@ explicitement, sans faux succès ni double soumission.
 | `03_SPECIFICATIONS_UX_UI.md` | Écrans, design system, accessibilité |
 | `04_AUDIT_ENVIRONNEMENT_EXISTANT.md` | Audit du point de départ (docs-only) |
 | `05_PLAN_IMPLEMENTATION.md` | Plan détaillé P0 → P5 |
+| `docs/AUTH-SETUP.md` | NextAuth, sessions, Argon2id, TOTP, tests auth/RBAC |
+| `docs/DB-SETUP.md` | Migrations, seed RBAC, vérifications immutabilité/RLS |
 | `cdc.md` | Annexe technique détaillée (subordonnée au CDC maître, ADR-001) |
 | `DECISIONS.md` | ADR et arbitrages |
 | `QUESTIONS.md` | Questions ouvertes à décider par l'humain |
@@ -65,13 +67,56 @@ ressources externes à l'exécution (CDN, polices, scripts).
 
 ## Démarrage
 
-```bash
-pnpm install
-pnpm lint && pnpm typecheck && pnpm test && pnpm build
+### 1. Environnement local
+
+Créer **`apps/web/.env.local`** à partir de `.env.example` et renseigner :
+
+```env
+DATABASE_URL=postgres://user:password@host:5432/wasteconnect
+AUTH_SECRET=REPLACE_WITH_32_CHARACTERS_MINIMUM
+AUTH_URL=http://localhost:3000
+NEXT_PUBLIC_APP_URL=http://localhost:3000
+GENESIS_TENANT_CODE=ENT-WASTECONNECT
 ```
 
-Le socle applicatif est en cours de construction au P1. Les commandes ci-dessus
-doivent rester vertes à chaque livraison.
+### 2. Base et compte admin
+
+```bash
+pnpm install
+pnpm db:migrate
+SEED_ADMIN_EMAIL=admin@example.cm \
+SEED_ADMIN_PASSWORD='UnMotDePasseFort!2026' \
+SEED_TENANT_CODE=ENT-WASTECONNECT \
+pnpm db:seed
+```
+
+Aucun mot de passe par défaut n'est créé.
+
+### 3. Lancer
+
+```bash
+pnpm dev
+```
+
+- `/` : page de statut
+- `/login` : connexion
+- `/gestion` : back-office protégé (redirige vers `/login` sans session)
+- `/api/health`, `/api/genesis/status`
+
+### 4. Vérifications
+
+```bash
+pnpm lint
+pnpm typecheck
+pnpm test
+pnpm build
+pnpm auth:check   # base requise
+pnpm rbac:check   # base requise
+pnpm auth:e2e     # serveur de dev + base requise
+```
+
+La CI exécute `quality` (lint/typecheck/tests/build) et `db-integration`
+(PostgreSQL 17 : migrations, seed, auth, RBAC, immutabilité, RLS).
 
 ## Règle de livraison
 

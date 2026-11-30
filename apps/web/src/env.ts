@@ -9,7 +9,8 @@ import { z } from "zod";
 export const env = createEnv({
   server: {
     DATABASE_URL: z.string().url().optional(),
-    AUTH_SECRET: z.string().min(32).optional(),
+    AUTH_SECRET: z.string().min(32),
+    AUTH_URL: z.string().url().optional(),
     GENESIS_CONTROL_URL: z.string().url().default("https://console.genesiscore.cm"),
     GENESIS_SERVICE_TOKEN: z.string().optional(),
     GENESIS_TENANT_CODE: z.string().default("ENT-WASTECONNECT"),
@@ -25,6 +26,7 @@ export const env = createEnv({
   runtimeEnv: {
     DATABASE_URL: process.env.DATABASE_URL,
     AUTH_SECRET: process.env.AUTH_SECRET,
+    AUTH_URL: process.env.AUTH_URL,
     GENESIS_CONTROL_URL: process.env.GENESIS_CONTROL_URL,
     GENESIS_SERVICE_TOKEN: process.env.GENESIS_SERVICE_TOKEN,
     GENESIS_TENANT_CODE: process.env.GENESIS_TENANT_CODE,

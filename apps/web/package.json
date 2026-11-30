@@ -6,16 +6,23 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "check:auth": "tsx scripts/check-auth.ts",
+    "check:rbac": "tsx scripts/check-rbac.ts",
+    "check:e2e-auth": "node scripts/e2e-auth-http.mjs"
   },
   "dependencies": {
     "@t3-oss/env-nextjs": "^0.12.0",
     "@trpc/server": "^11.18.0",
+    "@wasteconnect/auth": "workspace:*",
     "@wasteconnect/contracts": "workspace:*",
     "@wasteconnect/db": "workspace:*",
     "@wasteconnect/genesis-connector": "workspace:*",
+    "@wasteconnect/rbac": "workspace:*",
     "@wasteconnect/ui": "workspace:*",
+    "drizzle-orm": "^0.45.2",
     "next": "^15.2.3",
+    "next-auth": "5.0.0-beta.32",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "superjson": "^2.2.2",
@@ -26,7 +33,9 @@
     "@types/node": "^22.20.5",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "dotenv": "^16.4.7",
     "tailwindcss": "^4.0.0",
+    "tsx": "^4.19.2",
     "typescript": "^5.8.0"
   }
 }

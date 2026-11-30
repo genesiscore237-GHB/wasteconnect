@@ -6,17 +6,27 @@
 
 ## 1. Variables
 
-Créer un fichier local non commité `.env.local` (ou `.env`) à partir de
+Créer **`apps/web/.env.local`** (lu par Next.js, ignoré par Git) à partir de
 `.env.example` :
 
 ```env
 DATABASE_URL=postgres://user:password@host:5432/wasteconnect
-AUTH_SECRET=...
+AUTH_SECRET=REPLACE_WITH_32_CHARACTERS_MINIMUM
+AUTH_URL=http://localhost:3000
+NEXT_PUBLIC_APP_URL=http://localhost:3000
 SEED_TENANT_CODE=ENT-WASTECONNECT
 SEED_TENANT_NAME=WasteConnect Pilote
 # Optionnel, jamais de mot de passe par défaut :
 SEED_ADMIN_EMAIL=...
 SEED_ADMIN_PASSWORD=...
+```
+
+Les scripts DB (`drizzle-kit`, seed, checks) lisent les variables du shell.
+Sur Windows PowerShell :
+
+```powershell
+$env:DATABASE_URL="postgres://user:password@host:5432/wasteconnect"
+$env:AUTH_SECRET="REPLACE_WITH_32_CHARACTERS_MINIMUM"
 ```
 
 ## 2. Migrations
@@ -49,11 +59,17 @@ Aucune donnée métier de démonstration n'est créée.
 
 ```bash
 pnpm db:check
+pnpm auth:check
+pnpm rbac:check
 ```
 
 - `check:immutability` : UPDATE/DELETE sur `audit_logs` doivent être refusés.
 - `check:rls` : un tenant ne doit jamais voir les données d'un autre tenant.
   Le rôle DB ne doit pas avoir `BYPASSRLS` ; sinon le test est invalide.
+- `auth:check` : Argon2, session, révocation, 1 session active, verrouillage.
+- `rbac:check` : admin autorisé, client refusé côté serveur.
+
+Détails auth : `docs/AUTH-SETUP.md`.
 
 ## 5. Règles
 

@@ -15,14 +15,14 @@ Notation 0 = absent · 1 = ébauche · 2 = partiel/non vérifié · 3 = complet 
 | C1 | Dossier + docs obligatoires présents | — | 3 | `README`, `AGENTS`, `CONFORMITE`, `DECISIONS`, `QUESTIONS`, `PROGRESS`, `CHANGELOG`, `PLAN-IMPLEMENTATION`, `04_AUDIT`, `05_PLAN`, `docs/`, `.env.example` |
 | C2 | Identité enregistrée (solution, CUS-, ENT-, jeton) | M-GENESIS | 0 | Non enregistré ; PR Genesis à préparer, jeton non généré |
 | C3 | Monorepo conforme au template, TS strict, scope npm | M-CICD | 3 | Monorepo pnpm/Turbo, TS strict, scope `@wasteconnect/*` ; typecheck 7/7, 60 tests, build, lint et CI GitHub verts |
-| C4 | Auth : sessions révocables + 5 échecs + 1 session active | M-AUTH | 1 | Argon2id + verrouillage + politique de session testés ; NextAuth/session DB à brancher |
-| C5 | RBAC en base, guard serveur, refus testés par rôle | M-RBAC | 2 | Permissions/rôles seedés en base (26/6), matrice testée ; guards serveur et refus E2E à faire |
-| C6 | TOTP sur accès distant / rôles sensibles | M-AUTH | 1 | TOTP RFC 6238 + politique par rôle testés ; flux UI/DB à faire |
+| C4 | Auth : sessions révocables + 5 échecs + 1 session active | M-AUTH | 3 | NextAuth v5 + session DB + 1 active + révocation + verrouillage + Argon2id ; `auth:check` et E2E HTTP |
+| C5 | RBAC en base, guard serveur, refus testés par rôle | M-RBAC | 3 | 26 permissions / 6 rôles seedés, `permissionProcedure`, `rbac:check` (admin OK, client FORBIDDEN) |
+| C6 | TOTP sur accès distant / rôles sensibles | M-AUTH | 1 | TOTP RFC 6238 + politique par rôle testés ; enrollment et exigence au login à faire |
 | C7 | Journal d'audit ajout seul (déclencheurs) | M-AUDIT | 2 | Table + triggers testés sur PostgreSQL (UPDATE/DELETE refusés) ; écriture d'audit applicative à brancher |
 | C8 | Secrets hors Git + `.env.example` + rotation | M-SEC | 2 | `.env.example` placeholders, `.gitignore` ; rotation non planifiée |
-| C9 | Headers HSTS/CSP + rate limiting | M-SEC | 0 | À implémenter au P1 |
-| C10 | Tokens Genesis + UX minimale (sonner, états, recherche) | M-UI | 1 | Tokens prévus dans `packages/ui` ; aucun écran |
-| C11 | Accessibilité AA + clavier + formats d'affichage | M-UI | 0 | À auditer au P1/P3 |
+| C9 | Headers HSTS/CSP + rate limiting | M-SEC | 1 | HSTS/CSP/X-Frame/Permissions-Policy dans `next.config.ts` ; rate limiting absent |
+| C10 | Tokens Genesis + UX minimale (sonner, états, recherche) | M-UI | 2 | Tokens + login/back-office avec états et focus ; sonner et recherche liste à faire |
+| C11 | Accessibilité AA + clavier + formats d'affichage | M-UI | 1 | Labels, focus visible, formats français ; audit AA complet à faire |
 | C12 | Connecteur Genesis (context, status, gates, SSO, webhooks) | M-GENESIS | 1 | Connecteur préparé (types/health) ; gates/SSO/webhooks à implémenter |
 | C13 | Plan officiel `PLAN_DEFINITIONS` uniquement | M-BILLING | 1 | Aucune grille locale ; mapping à valider (ADR-006) |
 | C14 | Sauvegarde quotidienne + test de restauration prouvé | M-BACKUP | 0 | À mettre en place au P1 |
@@ -37,10 +37,11 @@ Notation 0 = absent · 1 = ébauche · 2 = partiel/non vérifié · 3 = complet 
 | C23 | Profil edge : outbox idempotente + bandeau “arrêtées à” | M-SYNC | — | **Non applicable** : profil SaaS sans hors ligne (ADR-003/009) |
 | C24 | Perf prouvée sur le jeu de charge du CDC | — | 0 | Seuils à définir (Q-018) |
 
-**Score indicatif : 27/72 (C23 non applicable au profil SaaS) — ÉCART.**
-C'est attendu à ce stade : le socle technique et la base sont validés, mais l'auth
-applicative, le back-office, les sauvegardes et Genesis restent à livrer. Aucun critère
-de sécurité n'est réputé conforme tant que le code et les tests correspondants n'existent pas.
+**Score indicatif : 33/72 (C23 non applicable au profil SaaS) — sous le seuil cible 61/72.**
+Le socle P1b (auth, sessions, RBAC, tenant, back-office) est livré et testé. Les
+modules métier, les sauvegardes, Genesis et le déploiement restent à livrer. Aucun
+critère de sécurité n'est réputé conforme tant que le code et les tests correspondants
+n'existent pas.
 
 **Bloquants avant facturation** : C4, C5, C7, C8, C12, C13, C14.
 

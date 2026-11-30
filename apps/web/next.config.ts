@@ -40,6 +40,28 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  // Modules natifs / drivers : ne pas bundler côté serveur.
+  serverExternalPackages: [
+    "@node-rs/argon2",
+    "@node-rs/argon2-win32-x64-msvc",
+    "@node-rs/argon2-win32-arm64-msvc",
+    "@node-rs/argon2-linux-x64-gnu",
+    "@node-rs/argon2-linux-x64-musl",
+    "@node-rs/argon2-linux-arm64-gnu",
+    "@node-rs/argon2-linux-arm64-musl",
+    "postgres",
+  ],
+  webpack: (config, { isServer }) => {
+    if (isServer) {
+      const existing = Array.isArray(config.externals)
+        ? config.externals
+        : config.externals
+          ? [config.externals]
+          : [];
+      config.externals = [...existing, "@node-rs/argon2", "postgres"];
+    }
+    return config;
+  },
   transpilePackages: [
     "@wasteconnect/auth",
     "@wasteconnect/contracts",

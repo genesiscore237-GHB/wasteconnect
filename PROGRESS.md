@@ -36,27 +36,32 @@
 | P1-07 | Schéma PostgreSQL/Drizzle 31 tables | Charte §3 | FAIT | `packages/db/src/schema.ts` |
 | P1-08 | Migrations append-only + RLS/triggers | Charte §5/§7 | FAIT | `0000_spotty_scourge.sql`, `0001_rls.sql` appliquées sur PostgreSQL 17 |
 | P1-09 | Application Next.js + health/status/tRPC | Charte §3 | FAIT (socle) | `apps/web` ; build vert |
-| P1-10 | Tests unitaires exécutés | Charte §3 | FAIT | 60 tests Vitest verts |
+| P1-10 | Tests unitaires exécutés | Charte §3 | FAIT | 64 tests Vitest verts |
 | P1-11 | CI locale (lint/typecheck/test/build) | Charte §8 | FAIT | commandes vertes le 30/11/2026 |
 | P1-12 | CI GitHub + `main`/`preview` | Charte §8 | FAIT | CI verte sur les deux branches + `verify-deployment` vert |
 | P1-16 | Seed RBAC idempotent | Charte §5 | FAIT | 26 permissions, 6 rôles, 1 admin de test (base jetable) |
 | P1-17 | Vérifications immutabilité + RLS | Charte §5/§7 | FAIT | UPDATE/DELETE refusés ; isolation A↔B vérifiée (preuve `docs/VALIDATION-DB-2026-11-30.md`) |
 | P1-18 | Validation schéma sur PostgreSQL 17 local | Charte §3 | FAIT | 31 tables, migrations appliquées, base jetable nettoyée |
-| P1-13 | Auth NextAuth + session DB réelle | Charte §5 | NON COMMENCÉ | Politiques pures seulement |
-| P1-14 | RBAC persisté + guards serveur | Charte §5 | NON COMMENCÉ | Modèle DB prêt, guards à faire |
-| P1-15 | RLS appliquée et testée sur base | ADR-004 | NON COMMENCÉ | Nécessite une base |
+| P1-13 | Auth NextAuth + session DB réelle | Charte §5 | FAIT | `apps/web/src/auth.ts`, service, `auth:check`, E2E HTTP |
+| P1-14 | RBAC persisté + guards serveur | Charte §5 | FAIT | `permissionProcedure`, `admin.ping`, `rbac:check` (client → FORBIDDEN) |
+| P1-15 | RLS appliquée et testée sur base | ADR-004 | FAIT | `check-rls.ts` + CI `db-integration` |
+| P1-19 | Login + back-office protégé | CDC §5 | FAIT | `/login`, `/gestion`, déconnexion avec révocation |
+| P1-20 | Test d'intégration auth | Charte §5 | FAIT | `apps/web/scripts/check-auth.ts` |
+| P1-21 | Test d'intégration RBAC | Charte §5 | FAIT | `apps/web/scripts/check-rbac.ts` |
+| P1-22 | Test E2E HTTP auth | Charte §5 | FAIT | `apps/web/scripts/e2e-auth-http.mjs` |
+| P1-23 | CI PostgreSQL intégrée | Charte §8 | EN COURS | Job `db-integration` ajouté ; à valider sur GitHub |
 
 ## M01 — Authentification et accès
 
 | ID | Exigence | Source | Statut | Preuve |
 |---|---|---|---|---|
-| AUTH-01 | Connexion email/mot de passe, messages génériques | CDC §6 | NON COMMENCÉ | |
-| AUTH-02 | Session en base, 1 seule active, révocation, `tokenVersion` | Charte §5 | NON COMMENCÉ | |
-| AUTH-03 | Verrouillage après 5 échecs, journalisation | Charte §5 | NON COMMENCÉ | |
-| AUTH-04 | TOTP pour rôles sensibles / accès distant | Charte §5 | NON COMMENCÉ | |
+| AUTH-01 | Connexion email/mot de passe, messages génériques | CDC §6 | FAIT | NextAuth credentials + `/login` + E2E |
+| AUTH-02 | Session en base, 1 seule active, révocation, `tokenVersion` | Charte §5 | FAIT | `sessions`, `auth:check`, `tokenVersion`, logout |
+| AUTH-03 | Verrouillage après 5 échecs, journalisation | Charte §5 | EN COURS | Verrouillage testé ; audit des tentatives à brancher |
+| AUTH-04 | TOTP pour rôles sensibles / accès distant | Charte §5 | EN COURS | Module RFC 6238 + politique ; enrollment/flux login à faire |
 | AUTH-05 | Réinitialisation de mot de passe sécurisée | CDC §11 | NON COMMENCÉ | |
-| AUTH-06 | RBAC en base + `can()` serveur | Charte §5 | NON COMMENCÉ | |
-| AUTH-07 | Isolation par tenant et périmètre | ADR-004 | NON COMMENCÉ | |
+| AUTH-06 | RBAC en base + `can()` serveur | Charte §5 | FAIT | 26 permissions, 6 rôles, `permissionProcedure`, refus testé |
+| AUTH-07 | Isolation par tenant et périmètre | ADR-004 | FAIT | `tenant_id` + RLS + contexte serveur |
 
 ## M02 — Référentiels
 

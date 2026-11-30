@@ -1,5 +1,5 @@
 import "dotenv/config";
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { hashSecret } from "@wasteconnect/auth";
 import {
   PERMISSIONS,
@@ -9,7 +9,14 @@ import {
   ROLES,
 } from "@wasteconnect/rbac";
 import { createDatabase } from "../src/client";
-import { permissions, rolePermissions, roles, tenants, users } from "../src/schema";
+import {
+  permissions,
+  rolePermissions,
+  roles,
+  tenants,
+  userRoles,
+  users,
+} from "../src/schema";
 
 /**
  * Seed idempotent du socle :
@@ -86,11 +93,11 @@ try {
 
   if (adminEmail && adminPassword) {
     const passwordHash = await hashSecret(adminPassword);
-    await db
+    const [admin] = await db
       .insert(users)
       .values({
         tenantId: tenant.id,
-        email: adminEmail,
+        email: adminEmail.toLowerCase(),
         name: process.env.SEED_ADMIN_NAME ?? "Administrateur",
         passwordHash,
         role: "admin",
@@ -99,7 +106,24 @@ try {
       .onConflictDoUpdate({
         target: [users.tenantId, users.email],
         set: { passwordHash, active: true, name: process.env.SEED_ADMIN_NAME ?? "Administrateur" },
-      });
+      })
+      .returning({ id: users.id });
+
+    if (admin) {
+      const [adminRole] = await db
+        .select({ id: roles.id })
+        .from(roles)
+        .where(and(eq(roles.tenantId, tenant.id), eq(roles.code, "admin")))
+        .limit(1);
+
+      if (adminRole) {
+        await db
+          .insert(userRoles)
+          .values({ userId: admin.id, roleId: adminRole.id })
+          .onConflictDoNothing();
+      }
+    }
+
     console.log(`Compte admin créé/mis à jour : ${adminEmail}`);
   } else {
     console.log(
