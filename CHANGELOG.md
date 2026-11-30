@@ -39,6 +39,7 @@ Format : [version / phase] — date — contenu.
 - Application Next.js 15 : page de statut, `/api/health`, `/api/genesis/status`, contexte/SSO en 503/501 explicites, endpoint tRPC `health.ping`.
 - **60 tests Vitest passent**, `pnpm typecheck` 7/7, `pnpm lint` vert, `pnpm build` Next.js vert.
 - Outillage DB : seed RBAC idempotent, vérification d'immutabilité `audit_logs`, test d'isolation RLS, guide `docs/DB-SETUP.md`.
+- **Validation réelle sur PostgreSQL 17.6 local** (base jetable) : 2 migrations appliquées, 31 tables, 26 permissions, 6 rôles, immutabilité UPDATE/DELETE refusée, isolation RLS vérifiée dans les deux sens. Preuves : `docs/VALIDATION-DB-2026-11-30.md`.
 - PR Genesis Core **#2** ouverte : verticale `dechets` + solution `wasteconnect` + modules.
 - Dépôt GitHub privé créé : https://github.com/genesiscore237-GHB/wasteconnect ; `main` et `preview` alignés sur `14d1b47`.
 - CI GitHub **bloquée par la facturation GitHub Actions** (spending limit) — le workflow est présent, mais aucun job ne démarre. À régulariser côté compte GitHub.

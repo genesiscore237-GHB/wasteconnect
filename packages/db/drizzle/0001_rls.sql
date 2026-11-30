@@ -6,7 +6,7 @@
 
 DO $$
 DECLARE
-  t record;
+  t text;
   tenant_tables text[] := ARRAY[
     'users', 'sessions', 'roles', 'params', 'params_history', 'audit_logs',
     'clients', 'addresses', 'service_zones', 'waste_categories',

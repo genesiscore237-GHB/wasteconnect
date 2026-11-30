@@ -20,6 +20,7 @@ if (!url) {
 const { db, client } = createDatabase(url);
 const suffix = Date.now().toString(36);
 const tenantBCode = `ENT-WASTECONNECT-RLS-${suffix}`;
+let tenantAId: string | null = null;
 let tenantBId: string | null = null;
 let clientAId: string | null = null;
 let clientBId: string | null = null;
@@ -42,6 +43,7 @@ try {
       .limit(1);
 
     if (!tenantA) throw new Error("Tenant A absent : exécuter pnpm db:seed");
+    tenantAId = tenantA.id;
 
     const [tenantB] = await db
       .insert(tenants)
@@ -85,8 +87,10 @@ try {
   }
 } finally {
   try {
-    if (clientAId) {
-      await db.execute(sql`delete from clients where id = ${clientAId}`);
+    if (clientAId && tenantAId) {
+      await withTenant(db, tenantAId, (tx) =>
+        tx.execute(sql`delete from clients where id = ${clientAId}`),
+      );
     }
     if (clientBId && tenantBId) {
       await withTenant(db, tenantBId, (tx) =>
@@ -97,6 +101,7 @@ try {
       await db.execute(sql`delete from tenants where id = ${tenantBId}`);
     }
   } catch (cleanupError) {
+    process.exitCode = 1;
     console.error(
       "Nettoyage RLS incomplet :",
       cleanupError instanceof Error ? cleanupError.message : cleanupError,

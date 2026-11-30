@@ -34,13 +34,14 @@
 | P1-05 | Politiques auth (mot de passe, verrouillage, session) | Charte §5 | FAIT | `packages/auth/src/*` + Argon2id/TOTP, 19 tests |
 | P1-06 | Connecteur Genesis (contexte, gates) | Charte §6 | FAIT | `packages/genesis-connector/src/*` + 9 tests |
 | P1-07 | Schéma PostgreSQL/Drizzle 31 tables | Charte §3 | FAIT | `packages/db/src/schema.ts` |
-| P1-08 | Migrations append-only + RLS/triggers | Charte §5/§7 | FAIT (code) | `packages/db/drizzle/0000_spotty_scourge.sql`, `0001_rls.sql` |
+| P1-08 | Migrations append-only + RLS/triggers | Charte §5/§7 | FAIT | `0000_spotty_scourge.sql`, `0001_rls.sql` appliquées sur PostgreSQL 17 |
 | P1-09 | Application Next.js + health/status/tRPC | Charte §3 | FAIT (socle) | `apps/web` ; build vert |
 | P1-10 | Tests unitaires exécutés | Charte §3 | FAIT | 60 tests Vitest verts |
 | P1-11 | CI locale (lint/typecheck/test/build) | Charte §8 | FAIT | commandes vertes le 30/11/2026 |
 | P1-12 | CI GitHub + `main`/`preview` | Charte §8 | BLOQUÉ | Dépôt et workflow prêts ; jobs bloqués par la facturation GitHub Actions |
-| P1-16 | Seed RBAC idempotent | Charte §5 | FAIT (code) | `packages/db/scripts/seed.ts` ; à exécuter sur base |
-| P1-17 | Vérifications immutabilité + RLS | Charte §5/§7 | FAIT (code) | `check-immutability.ts`, `check-rls.ts` ; à exécuter sur base |
+| P1-16 | Seed RBAC idempotent | Charte §5 | FAIT | 26 permissions, 6 rôles, 1 admin de test (base jetable) |
+| P1-17 | Vérifications immutabilité + RLS | Charte §5/§7 | FAIT | UPDATE/DELETE refusés ; isolation A↔B vérifiée (preuve `docs/VALIDATION-DB-2026-11-30.md`) |
+| P1-18 | Validation schéma sur PostgreSQL 17 local | Charte §3 | FAIT | 31 tables, migrations appliquées, base jetable nettoyée |
 | P1-13 | Auth NextAuth + session DB réelle | Charte §5 | NON COMMENCÉ | Politiques pures seulement |
 | P1-14 | RBAC persisté + guards serveur | Charte §5 | NON COMMENCÉ | Modèle DB prêt, guards à faire |
 | P1-15 | RLS appliquée et testée sur base | ADR-004 | NON COMMENCÉ | Nécessite une base |

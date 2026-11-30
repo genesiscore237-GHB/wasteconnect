@@ -30,6 +30,7 @@
 | `docs/04-CI-CD-ET-EXPLOITATION.md` | Pipelines, livraison, maintenance |
 | `docs/05-QUOTAS-FREE-TIER.md` | Quotas gratuits et garde-fous |
 | `docs/DB-SETUP.md` | Migrations, seed RBAC, vérifications immutabilité/RLS |
+| `docs/VALIDATION-DB-2026-11-30.md` | Preuve d'application des migrations, seed, immutabilité et RLS |
 | `docs/DEPLOYMENTS.md` | Journal des déploiements Vercel |
 | `docs/deploy-state.json` | État courant des environnements |
 

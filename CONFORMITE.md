@@ -16,9 +16,9 @@ Notation 0 = absent · 1 = ébauche · 2 = partiel/non vérifié · 3 = complet 
 | C2 | Identité enregistrée (solution, CUS-, ENT-, jeton) | M-GENESIS | 0 | Non enregistré ; PR Genesis à préparer, jeton non généré |
 | C3 | Monorepo conforme au template, TS strict, scope npm | M-CICD | 2 | Monorepo pnpm/Turbo, TS strict, scope `@wasteconnect/*` ; typecheck 7/7, 51 tests, build et lint verts en local ; CI GitHub à exécuter |
 | C4 | Auth : sessions révocables + 5 échecs + 1 session active | M-AUTH | 1 | Argon2id + verrouillage + politique de session testés ; NextAuth/session DB à brancher |
-| C5 | RBAC en base, guard serveur, refus testés par rôle | M-RBAC | 1 | Matrice pure + tests ; persistance DB et guards serveur à faire |
+| C5 | RBAC en base, guard serveur, refus testés par rôle | M-RBAC | 2 | Permissions/rôles seedés en base (26/6), matrice testée ; guards serveur et refus E2E à faire |
 | C6 | TOTP sur accès distant / rôles sensibles | M-AUTH | 1 | TOTP RFC 6238 + politique par rôle testés ; flux UI/DB à faire |
-| C7 | Journal d'audit ajout seul (déclencheurs) | M-AUDIT | 0 | Schéma prévu ; aucun code |
+| C7 | Journal d'audit ajout seul (déclencheurs) | M-AUDIT | 2 | Table + triggers testés sur PostgreSQL (UPDATE/DELETE refusés) ; écriture d'audit applicative à brancher |
 | C8 | Secrets hors Git + `.env.example` + rotation | M-SEC | 2 | `.env.example` placeholders, `.gitignore` ; rotation non planifiée |
 | C9 | Headers HSTS/CSP + rate limiting | M-SEC | 0 | À implémenter au P1 |
 | C10 | Tokens Genesis + UX minimale (sonner, états, recherche) | M-UI | 1 | Tokens prévus dans `packages/ui` ; aucun écran |
@@ -28,9 +28,9 @@ Notation 0 = absent · 1 = ébauche · 2 = partiel/non vérifié · 3 = complet 
 | C14 | Sauvegarde quotidienne + test de restauration prouvé | M-BACKUP | 0 | À mettre en place au P1 |
 | C15 | CI `main` + livraison `main`/`preview` alignées | M-CICD | 1 | Dépôt privé + `main`/`preview` alignés (`14d1b47`) ; CI bloquée par la facturation GitHub Actions |
 | C16 | Hébergement conforme ToS (Vercel Pro si facturé) | M-CICD | 0 | Aucun déploiement ; Vercel Pro avant facturation |
-| C17 | Migrations append-only + sauvegarde pré-migration | M-BACKUP/M-DB | 1 | Schéma 31 tables + migrations `0000` et `0001_rls` ; sauvegarde pré-migration non branchée |
+| C17 | Migrations append-only + sauvegarde pré-migration | M-BACKUP/M-DB | 2 | Migrations `0000` + `0001_rls` appliquées et validées sur PostgreSQL 17 ; sauvegarde pré-migration non branchée |
 | C18 | Aucune suppression physique de données métier | M-SEC | 2 | Règle projet ; aucun modèle de données encore |
-| C19 | Isolation tenant (RLS deny-by-default) vérifiée | M-TENANT | 1 | `tenant_id` + policies RLS + triggers dans `0001_rls.sql` + script `check-rls.ts` ; non exécuté sur une base |
+| C19 | Isolation tenant (RLS deny-by-default) vérifiée | M-TENANT | 3 | RLS active + `check-rls.ts` exécuté avec un rôle non-superuser : aucune fuite A→B/B→A (preuve `docs/VALIDATION-DB-2026-11-30.md`) |
 | C20 | Import/Export avec aperçu + lot annulable | M-IO | 0 | À planifier |
 | C21 | Impression A4 + ticket 58/80 + DUPLICATA | M-PRINT | 0 | Reçus/PDF à planifier |
 | C22 | Assistant d'installation (M-ONBOARD) complet | M-ONBOARD | 0 | À planifier |
