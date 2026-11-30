@@ -66,7 +66,7 @@
 | P1-37 | Fiche client + historique | UX §6.7 | FAIT | `/gestion/clients/[id]` |
 | P1-38 | Filtres type/statut/zone + compteurs | UX §6.7 | FAIT | Liste clients : filtres, demandes, dernière activité |
 | P1-39 | Snapshot client/adresse dans la demande | Réf. §4.2 | FAIT | Colonnes snapshot + test de non-réécriture |
-| P1-40 | RLS runtime sous rôle non-superuser | Charte §5 | FAIT | `app.tenant_id` par transaction + tests CI app role |
+| P1-40 | RLS runtime sous rôle non-superuser | Charte §5 | FAIT | `app.tenant_id` par transaction + guard SSR `withTenant` + tests CI app role + E2E HTTP |
 
 ## M01 — Authentification et accès
 

@@ -113,6 +113,29 @@ jobs:
           pnpm rbac:check
           pnpm modules:check
           pnpm --filter @wasteconnect/db check:immutability
+      - name: E2E HTTP under RLS role
+        env:
+          DATABASE_URL: postgres://wasteconnect_app:app@localhost:5432/wasteconnect_test
+          AUTH_SECRET: ci-dummy-auth-secret-0123456789abcdef
+          NEXT_PUBLIC_APP_URL: http://localhost:3000
+          GENESIS_TENANT_CODE: ENT-WASTECONNECT
+          BASE_URL: http://localhost:3000
+          TENANT_CODE: ENT-WASTECONNECT
+          E2E_EMAIL: admin@wasteconnect.local
+          E2E_PASSWORD: TestWasteConnect2026!
+        run: |
+          trap 'kill "$(cat /tmp/next-e2e.pid)" 2>/dev/null || true' EXIT
+          pnpm --filter @wasteconnect/web dev > /tmp/next-e2e.log 2>&1 &
+          echo $! > /tmp/next-e2e.pid
+          for i in $(seq 1 90); do
+            if curl -sf http://localhost:3000/api/health > /dev/null; then
+              echo "Next dev ready"
+              break
+            fi
+            sleep 2
+          done
+          curl -sf http://localhost:3000/api/health > /dev/null
+          pnpm auth:e2e
       - name: RLS isolation
         env:
           DATABASE_URL: postgres://wasteconnect_app:app@localhost:5432/wasteconnect_test

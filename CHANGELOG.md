@@ -133,7 +133,10 @@ Format : [phase] — date — contenu.
   ultérieure du profil.
 - **RLS runtime** : `protectedProcedure` ouvre une transaction et pose
   `app.tenant_id`; l'authentification fait de même après résolution du tenant.
-  Les scripts utilisent `withTenant`.
+  Le guard SSR `requireSession` utilise aussi `withTenant`. Les scripts utilisent
+  `withTenant`.
+- **E2E HTTP sous rôle RLS** : login, `/gestion`, `/gestion/referentiels`,
+  `/gestion/clients`, `/gestion/demandes`, tRPC `auth.me`.
 - **Migration** `0003_client_compliance.sql` (types, téléphone, contacts,
   zones d'adresse, snapshots).
 - Tests d'intégration exécutés avec un rôle PostgreSQL **non-superuser** :

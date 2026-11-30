@@ -27,9 +27,9 @@ annexe `cdc.md` > hypothèse de travail. Toute ambiguïté va dans `QUESTIONS.md
   `docs/02-MODULES-INVARIANTS.md` ; consommer `packages/*`.
 - Toute logique métier dans `packages/domain` (pure, testée, sans E/S).
 - Aucune autorisation côté client : guard serveur obligatoire, refus testés par rôle.
-- **RLS runtime** : toute procédure tRPC protégée s'exécute dans une transaction avec
-  `app.tenant_id`; tout script hors tRPC doit utiliser `withTenant`. Le rôle applicatif
-  ne doit pas avoir `BYPASSRLS`.
+- **RLS runtime** : toute procédure tRPC protégée et tout guard SSR (`requireSession`)
+  s'exécutent avec `app.tenant_id`; tout script hors tRPC doit utiliser `withTenant`.
+  Le rôle applicatif ne doit pas avoir `BYPASSRLS`.
 - Aucune suppression physique de données métier : archivage ou mouvement inverse.
 - Aucun secret dans Git ; `.env.example` avec placeholders uniquement.
 - Aucun texte en dur (`packages/i18n/fr.json`) ; aucune couleur/taille en dur (tokens).

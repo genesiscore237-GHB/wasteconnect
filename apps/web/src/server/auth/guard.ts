@@ -1,5 +1,6 @@
 import { cache } from "react";
 import { redirect } from "next/navigation";
+import { withTenant } from "@wasteconnect/db";
 import { auth } from "../../auth";
 import { getDb } from "../db";
 import { validateSession } from "./session";
@@ -14,12 +15,14 @@ export const requireSession = cache(async () => {
     redirect("/login");
   }
 
-  const result = await validateSession(getDb(), {
-    userId: session.user.id,
-    sessionId: session.user.sessionId,
-    sessionToken: session.user.sessionToken,
-    tokenVersion: session.user.tokenVersion,
-  });
+  const result = await withTenant(getDb(), session.user.tenantId, (tx) =>
+    validateSession(tx, {
+      userId: session.user.id,
+      sessionId: session.user.sessionId,
+      sessionToken: session.user.sessionToken,
+      tokenVersion: session.user.tokenVersion,
+    }),
+  );
 
   if (!result.ok) {
     redirect(`/login?reason=${encodeURIComponent(result.reason)}`);

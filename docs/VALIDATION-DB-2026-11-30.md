@@ -66,6 +66,7 @@ Sur la même base de test PostgreSQL :
 | 7 types clients + téléphone obligatoire + contacts + adresses/zone | OK |
 | Snapshot client/adresse non réécrit après modification du profil | OK |
 | Auth/RBAC/modules avec rôle **non-superuser** (RLS) | OK |
+| E2E HTTP login + `/gestion` + référentiels/clients/demandes sous rôle RLS | OK |
 | CI `db-integration` sur PostgreSQL 17 | Vert |
 
 La base et les comptes de test ont été supprimés après validation. Les secrets de

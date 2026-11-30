@@ -77,7 +77,9 @@ async function main() {
 
   const gestion = await request("/gestion");
   const html = await gestion.text();
-  console.log(`gestion avec session: ${gestion.status}`);
+  console.log(
+    `gestion avec session: ${gestion.status} -> ${gestion.headers.get("location") ?? ""}`,
+  );
   if (gestion.status !== 200 || !html.includes("Bonjour")) {
     throw new Error("Back-office inaccessible avec une session valide");
   }
