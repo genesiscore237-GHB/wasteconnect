@@ -156,35 +156,93 @@ export const quantitySchema = z.object({
 });
 
 export const addressSchema = z.object({
+  zoneId: z.string().uuid().optional(),
   city: z.string().trim().min(1, "Ville requise").max(80),
   district: z.string().trim().min(1, "Quartier requis").max(120),
   description: z.string().trim().min(5, "Description du lieu requise").max(500),
   landmark: z.string().trim().max(200).optional(),
+  accessInstructions: z.string().trim().max(1000).optional(),
+  siteContactName: z.string().trim().max(160).optional(),
+  siteContactPhone: z.string().trim().max(40).optional(),
   latitude: z.number().min(-90).max(90).optional(),
   longitude: z.number().min(-180).max(180).optional(),
 });
 
-export const CLIENT_TYPES = ["individual", "organization"] as const;
+export const CLIENT_TYPES = [
+  "individual",
+  "household",
+  "business",
+  "company",
+  "organization",
+  "institution",
+  "building",
+] as const;
 export type ClientType = (typeof CLIENT_TYPES)[number];
 
 export const CLIENT_TYPE_LABELS: Record<ClientType, string> = {
   individual: "Particulier",
+  household: "Ménage",
+  business: "Commerce",
+  company: "Entreprise",
   organization: "Organisation",
+  institution: "Institution",
+  building: "Immeuble",
+};
+
+export const NOTIFICATION_CHANNELS = ["email", "sms", "whatsapp", "none"] as const;
+export type NotificationChannel = (typeof NOTIFICATION_CHANNELS)[number];
+
+export const NOTIFICATION_CHANNEL_LABELS: Record<NotificationChannel, string> = {
+  email: "E-mail",
+  sms: "SMS",
+  whatsapp: "WhatsApp",
+  none: "Aucune",
 };
 
 export const clientCreateSchema = z.object({
   type: z.enum(CLIENT_TYPES),
-  name: z.string().trim().min(2, "Nom requis").max(160),
+  name: z.string().trim().min(2, "Nom ou raison sociale requis").max(160),
+  phone: z.string().trim().min(6, "Téléphone requis").max(40),
   email: z.string().trim().email("E-mail invalide").max(254).optional().or(z.literal("")),
-  phone: z.string().trim().max(40).optional(),
+  notificationPreference: z.enum(NOTIFICATION_CHANNELS).default("email"),
+  contactName: z.string().trim().max(160).optional(),
+  contactRole: z.string().trim().max(80).optional(),
 });
 
 export const clientUpdateSchema = z.object({
   id: z.string().uuid(),
   type: z.enum(CLIENT_TYPES),
-  name: z.string().trim().min(2, "Nom requis").max(160),
+  name: z.string().trim().min(2, "Nom ou raison sociale requis").max(160),
+  phone: z.string().trim().min(6, "Téléphone requis").max(40),
   email: z.string().trim().email("E-mail invalide").max(254).optional().or(z.literal("")),
+  notificationPreference: z.enum(NOTIFICATION_CHANNELS),
+  active: z.boolean(),
+});
+
+export const clientAddressCreateSchema = addressSchema.extend({
+  clientId: z.string().uuid(),
+});
+
+export const clientAddressUpdateSchema = addressSchema.extend({
+  id: z.string().uuid(),
+});
+
+export const clientContactCreateSchema = z.object({
+  clientId: z.string().uuid(),
+  name: z.string().trim().min(2, "Nom du contact requis").max(160),
+  role: z.string().trim().max(80).optional(),
   phone: z.string().trim().max(40).optional(),
+  email: z.string().trim().email("E-mail invalide").max(254).optional().or(z.literal("")),
+  isPrimary: z.boolean().default(false),
+});
+
+export const clientContactUpdateSchema = z.object({
+  id: z.string().uuid(),
+  name: z.string().trim().min(2, "Nom du contact requis").max(160),
+  role: z.string().trim().max(80).optional(),
+  phone: z.string().trim().max(40).optional(),
+  email: z.string().trim().email("E-mail invalide").max(254).optional().or(z.literal("")),
+  isPrimary: z.boolean(),
   active: z.boolean(),
 });
 
@@ -249,6 +307,10 @@ export const paymentDeclareSchema = z.object({
 
 export type ClientCreateInput = z.infer<typeof clientCreateSchema>;
 export type ClientUpdateInput = z.infer<typeof clientUpdateSchema>;
+export type ClientAddressCreateInput = z.infer<typeof clientAddressCreateSchema>;
+export type ClientAddressUpdateInput = z.infer<typeof clientAddressUpdateSchema>;
+export type ClientContactCreateInput = z.infer<typeof clientContactCreateSchema>;
+export type ClientContactUpdateInput = z.infer<typeof clientContactUpdateSchema>;
 export type RequestCreateInput = z.infer<typeof requestCreateSchema>;
 export type RequestTransitionInput = z.infer<typeof requestTransitionSchema>;
 export type QuoteCreateInput = z.infer<typeof quoteCreateSchema>;

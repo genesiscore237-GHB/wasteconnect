@@ -73,7 +73,18 @@ pnpm modules:check
 
 Détails auth : `docs/AUTH-SETUP.md`.
 
-## 5. Règles
+## 5. Rôle applicatif et RLS runtime
+
+- Le rôle applicatif doit être **non-superuser** et ne pas avoir `BYPASSRLS`.
+- `protectedProcedure` ouvre une transaction et pose
+  `select set_config('app.tenant_id', <tenant>, true)` avant toute requête.
+- `authenticateCredentials` résout le tenant par code, puis pose le même contexte
+  avant de lire `users`/`sessions`.
+- Les scripts hors tRPC utilisent `withTenant`.
+- La CI exécute auth, RBAC, référentiels, demandes et immutabilité avec un rôle
+  non-superuser, puis le test d'isolation RLS.
+
+## 6. Règles
 
 - Migrations **append-only** : ne jamais modifier une migration déjà appliquée.
 - Sauvegarde avant chaque migration en production.

@@ -1,23 +1,37 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { toast } from "sonner";
 import { api } from "@/trpc/client";
+import {
+  CLIENT_TYPE_LABELS,
+  NOTIFICATION_CHANNEL_LABELS,
+  type ClientType,
+  type NotificationChannel,
+} from "@/lib/client-labels";
 
 interface ClientRow {
   id: string;
   type: string;
   name: string;
   email: string | null;
-  phone: string | null;
+  phone: string;
+  notificationPreference: string;
   active: boolean;
+  requestCount: number;
+  lastActivityAt: Date | string | null;
+  zones: string[];
 }
 
 const EMPTY = {
   type: "individual",
   name: "",
-  email: "",
   phone: "",
+  email: "",
+  notificationPreference: "email",
+  contactName: "",
+  contactRole: "",
 };
 
 const INPUT =
@@ -29,15 +43,13 @@ const SECONDARY =
 const DANGER =
   "rounded-md border border-[var(--wc-crit)] px-3 py-1.5 text-xs font-medium text-[var(--wc-crit)] hover:bg-[var(--wc-crit-bg)]";
 
-const TYPE_LABELS: Record<string, string> = {
-  individual: "Particulier",
-  organization: "Organisation",
-};
-
 export function ClientsManager({ canWrite }: { canWrite: boolean }) {
   const utils = api.useUtils();
   const clients = api.clients.list.useQuery();
   const [search, setSearch] = useState("");
+  const [typeFilter, setTypeFilter] = useState("all");
+  const [statusFilter, setStatusFilter] = useState("all");
+  const [zoneFilter, setZoneFilter] = useState("all");
   const [formOpen, setFormOpen] = useState(false);
   const [draft, setDraft] = useState(EMPTY);
   const [editing, setEditing] = useState<ClientRow | null>(null);
@@ -65,14 +77,22 @@ export function ClientsManager({ canWrite }: { canWrite: boolean }) {
     onError: (error) => toast.error(error.message),
   });
 
+  const zones = Array.from(
+    new Set((clients.data ?? []).flatMap((row) => row.zones ?? [])),
+  ).sort();
+
   const filtered = (clients.data ?? []).filter((row) => {
     const term = search.trim().toLowerCase();
-    if (!term) return true;
-    return (
+    const matchesTerm =
+      !term ||
       row.name.toLowerCase().includes(term) ||
       (row.email ?? "").toLowerCase().includes(term) ||
-      (row.phone ?? "").toLowerCase().includes(term)
-    );
+      row.phone.toLowerCase().includes(term);
+    const matchesType = typeFilter === "all" || row.type === typeFilter;
+    const matchesStatus =
+      statusFilter === "all" || (statusFilter === "active" ? row.active : !row.active);
+    const matchesZone = zoneFilter === "all" || (row.zones ?? []).includes(zoneFilter);
+    return matchesTerm && matchesType && matchesStatus && matchesZone;
   });
 
   const pending = createClient.isPending || updateClient.isPending;
@@ -82,21 +102,66 @@ export function ClientsManager({ canWrite }: { canWrite: boolean }) {
       <header className="flex flex-col gap-2">
         <h2 className="text-2xl font-bold text-ink">Clients & organisations</h2>
         <p className="max-w-3xl text-sm leading-relaxed text-muted">
-          Particuliers et organisations desservis par le tenant. Les adresses de collecte
-          sont créées avec les demandes ; la fiche client reste le point d'entrée.
+          Types CDC : particulier, ménage, commerce, entreprise, organisation,
+          institution (et immeuble selon le référentiel). Chaque client peut avoir
+          plusieurs lieux de collecte et plusieurs contacts.
         </p>
       </header>
 
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <label className="flex w-full max-w-sm flex-col gap-1 text-xs font-medium text-muted">
-          Rechercher
-          <input
-            className={INPUT}
-            value={search}
-            onChange={(event) => setSearch(event.target.value)}
-            placeholder="Nom, e-mail ou téléphone…"
-          />
-        </label>
+        <div className="flex flex-wrap gap-3">
+          <label className="flex w-full max-w-xs flex-col gap-1 text-xs font-medium text-muted">
+            Rechercher
+            <input
+              className={INPUT}
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+              placeholder="Nom, e-mail ou téléphone…"
+            />
+          </label>
+          <label className="flex w-full max-w-[10rem] flex-col gap-1 text-xs font-medium text-muted">
+            Type
+            <select
+              className={INPUT}
+              value={typeFilter}
+              onChange={(event) => setTypeFilter(event.target.value)}
+            >
+              <option value="all">Tous</option>
+              {Object.entries(CLIENT_TYPE_LABELS).map(([value, label]) => (
+                <option key={value} value={value}>
+                  {label}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="flex w-full max-w-[9rem] flex-col gap-1 text-xs font-medium text-muted">
+            Statut
+            <select
+              className={INPUT}
+              value={statusFilter}
+              onChange={(event) => setStatusFilter(event.target.value)}
+            >
+              <option value="all">Tous</option>
+              <option value="active">Actifs</option>
+              <option value="inactive">Inactifs</option>
+            </select>
+          </label>
+          <label className="flex w-full max-w-[10rem] flex-col gap-1 text-xs font-medium text-muted">
+            Zone
+            <select
+              className={INPUT}
+              value={zoneFilter}
+              onChange={(event) => setZoneFilter(event.target.value)}
+            >
+              <option value="all">Toutes</option>
+              {zones.map((zone) => (
+                <option key={zone} value={zone}>
+                  {zone}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
         {canWrite ? (
           <button
             type="button"
@@ -121,18 +186,22 @@ export function ClientsManager({ canWrite }: { canWrite: boolean }) {
             if (editing) {
               updateClient.mutate({
                 id: editing.id,
-                type: draft.type as "individual" | "organization",
+                type: draft.type as ClientType,
                 name: draft.name,
+                phone: draft.phone,
                 email: draft.email || "",
-                phone: draft.phone || undefined,
+                notificationPreference: draft.notificationPreference as NotificationChannel,
                 active: editing.active,
               });
             } else {
               createClient.mutate({
-                type: draft.type as "individual" | "organization",
+                type: draft.type as ClientType,
                 name: draft.name,
+                phone: draft.phone,
                 email: draft.email || "",
-                phone: draft.phone || undefined,
+                notificationPreference: draft.notificationPreference as NotificationChannel,
+                contactName: draft.contactName || undefined,
+                contactRole: draft.contactRole || undefined,
               });
             }
           }}
@@ -144,12 +213,15 @@ export function ClientsManager({ canWrite }: { canWrite: boolean }) {
               value={draft.type}
               onChange={(event) => setDraft({ ...draft, type: event.target.value })}
             >
-              <option value="individual">Particulier</option>
-              <option value="organization">Organisation</option>
+              {Object.entries(CLIENT_TYPE_LABELS).map(([value, label]) => (
+                <option key={value} value={value}>
+                  {label}
+                </option>
+              ))}
             </select>
           </label>
           <label className="flex flex-col gap-1 text-xs font-medium text-muted">
-            Nom
+            Nom ou raison sociale
             <input
               className={INPUT}
               value={draft.name}
@@ -158,7 +230,17 @@ export function ClientsManager({ canWrite }: { canWrite: boolean }) {
             />
           </label>
           <label className="flex flex-col gap-1 text-xs font-medium text-muted">
-            E-mail
+            Téléphone
+            <input
+              className={INPUT}
+              required
+              minLength={6}
+              value={draft.phone}
+              onChange={(event) => setDraft({ ...draft, phone: event.target.value })}
+            />
+          </label>
+          <label className="flex flex-col gap-1 text-xs font-medium text-muted">
+            E-mail (facultatif)
             <input
               className={INPUT}
               type="email"
@@ -167,13 +249,41 @@ export function ClientsManager({ canWrite }: { canWrite: boolean }) {
             />
           </label>
           <label className="flex flex-col gap-1 text-xs font-medium text-muted">
-            Téléphone
-            <input
+            Préférence de notification
+            <select
               className={INPUT}
-              value={draft.phone}
-              onChange={(event) => setDraft({ ...draft, phone: event.target.value })}
-            />
+              value={draft.notificationPreference}
+              onChange={(event) =>
+                setDraft({ ...draft, notificationPreference: event.target.value })
+              }
+            >
+              {Object.entries(NOTIFICATION_CHANNEL_LABELS).map(([value, label]) => (
+                <option key={value} value={value}>
+                  {label}
+                </option>
+              ))}
+            </select>
           </label>
+          {!editing ? (
+            <>
+              <label className="flex flex-col gap-1 text-xs font-medium text-muted">
+                Contact principal (facultatif)
+                <input
+                  className={INPUT}
+                  value={draft.contactName}
+                  onChange={(event) => setDraft({ ...draft, contactName: event.target.value })}
+                />
+              </label>
+              <label className="flex flex-col gap-1 text-xs font-medium text-muted">
+                Fonction du contact
+                <input
+                  className={INPUT}
+                  value={draft.contactRole}
+                  onChange={(event) => setDraft({ ...draft, contactRole: event.target.value })}
+                />
+              </label>
+            </>
+          ) : null}
           <div className="flex gap-2 md:col-span-2">
             <button type="submit" className={PRIMARY} disabled={pending}>
               {pending ? "Enregistrement…" : "Enregistrer"}
@@ -203,7 +313,7 @@ export function ClientsManager({ canWrite }: { canWrite: boolean }) {
           <p>
             {clients.data?.length === 0
               ? "Aucun client pour ce tenant."
-              : "Aucun client ne correspond à la recherche."}
+              : "Aucun client ne correspond aux filtres."}
           </p>
           {canWrite && clients.data?.length === 0 ? (
             <button
@@ -220,9 +330,12 @@ export function ClientsManager({ canWrite }: { canWrite: boolean }) {
           <table className="min-w-full text-sm">
             <thead className="bg-[var(--wc-surface-2)] text-left text-xs uppercase text-muted">
               <tr>
-                <th className="px-4 py-3">Nom</th>
+                <th className="px-4 py-3">Identité</th>
                 <th className="px-4 py-3">Type</th>
                 <th className="px-4 py-3">Contact</th>
+                <th className="px-4 py-3">Zones</th>
+                <th className="px-4 py-3">Demandes</th>
+                <th className="px-4 py-3">Dernière activité</th>
                 <th className="px-4 py-3">Statut</th>
                 <th className="px-4 py-3">Actions</th>
               </tr>
@@ -230,12 +343,30 @@ export function ClientsManager({ canWrite }: { canWrite: boolean }) {
             <tbody>
               {filtered.map((row) => (
                 <tr key={row.id} className="border-t border-line">
-                  <td className="px-4 py-3 font-medium text-ink">{row.name}</td>
-                  <td className="px-4 py-3">{TYPE_LABELS[row.type] ?? row.type}</td>
+                  <td className="px-4 py-3">
+                    <Link
+                      href={`/gestion/clients/${row.id}`}
+                      className="font-medium text-accent underline"
+                    >
+                      {row.name}
+                    </Link>
+                  </td>
+                  <td className="px-4 py-3">
+                    {CLIENT_TYPE_LABELS[row.type as ClientType] ?? row.type}
+                  </td>
                   <td className="px-4 py-3 text-muted">
-                    {row.email ?? "—"}
+                    {row.phone}
                     <br />
-                    {row.phone ?? ""}
+                    {row.email ?? "—"}
+                  </td>
+                  <td className="px-4 py-3 text-muted">
+                    {(row.zones ?? []).length > 0 ? row.zones.join(", ") : "—"}
+                  </td>
+                  <td className="px-4 py-3">{row.requestCount ?? 0}</td>
+                  <td className="px-4 py-3 text-muted">
+                    {row.lastActivityAt
+                      ? new Date(row.lastActivityAt).toLocaleDateString("fr-FR")
+                      : "—"}
                   </td>
                   <td className="px-4 py-3">
                     <span
@@ -260,8 +391,11 @@ export function ClientsManager({ canWrite }: { canWrite: boolean }) {
                               setDraft({
                                 type: row.type,
                                 name: row.name,
+                                phone: row.phone,
                                 email: row.email ?? "",
-                                phone: row.phone ?? "",
+                                notificationPreference: row.notificationPreference,
+                                contactName: "",
+                                contactRole: "",
                               });
                               setFormOpen(true);
                             }}
@@ -274,10 +408,12 @@ export function ClientsManager({ canWrite }: { canWrite: boolean }) {
                             onClick={() =>
                               updateClient.mutate({
                                 id: row.id,
-                                type: row.type as "individual" | "organization",
+                                type: row.type as ClientType,
                                 name: row.name,
+                                phone: row.phone,
                                 email: row.email ?? "",
-                                phone: row.phone ?? undefined,
+                                notificationPreference:
+                                  row.notificationPreference as NotificationChannel,
                                 active: !row.active,
                               })
                             }

@@ -105,6 +105,14 @@ jobs:
           GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO wasteconnect_app;
           GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO wasteconnect_app;
           SQL
+      - name: Auth / RBAC / modules under RLS role
+        env:
+          DATABASE_URL: postgres://wasteconnect_app:app@localhost:5432/wasteconnect_test
+        run: |
+          pnpm auth:check
+          pnpm rbac:check
+          pnpm modules:check
+          pnpm --filter @wasteconnect/db check:immutability
       - name: RLS isolation
         env:
           DATABASE_URL: postgres://wasteconnect_app:app@localhost:5432/wasteconnect_test

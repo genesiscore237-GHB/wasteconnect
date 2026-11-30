@@ -1,4 +1,4 @@
-import type { Database } from "@wasteconnect/db";
+import type { Database, Transaction } from "@wasteconnect/db";
 import { auditLogs } from "@wasteconnect/db";
 
 export interface AuditEntry {
@@ -17,7 +17,10 @@ export interface AuditEntry {
  * Journal d'audit en ajout seul. Toute mutation sensible doit passer par ici.
  * L'acteur vient toujours de la session validée, jamais du client.
  */
-export async function writeAudit(db: Database, entry: AuditEntry): Promise<void> {
+export async function writeAudit(
+  db: Database | Transaction,
+  entry: AuditEntry,
+): Promise<void> {
   await db.insert(auditLogs).values({
     tenantId: entry.tenantId,
     actorId: entry.actorId ?? null,

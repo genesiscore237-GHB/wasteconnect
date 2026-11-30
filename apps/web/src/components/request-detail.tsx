@@ -19,6 +19,17 @@ const SECONDARY =
 const DANGER =
   "rounded-md border border-[var(--wc-crit)] px-3 py-1.5 text-xs font-medium text-[var(--wc-crit)] hover:bg-[var(--wc-crit-bg)]";
 
+interface AddressSnapshot {
+  zoneName?: string | null;
+  city?: string;
+  district?: string;
+  description?: string;
+  landmark?: string | null;
+  accessInstructions?: string | null;
+  siteContactName?: string | null;
+  siteContactPhone?: string | null;
+}
+
 function nextDate(days: number): string {
   return new Date(Date.now() + days * 86_400_000).toISOString().slice(0, 10);
 }
@@ -89,6 +100,7 @@ export function RequestDetail({ id, canManage }: { id: string; canManage: boolea
 
   const request = detail.data;
   const quote = request.quote;
+  const addressSnapshot = (request.addressSnapshot ?? {}) as AddressSnapshot;
   const statusLabel = REQUEST_STATUS_LABELS[request.status] ?? request.status;
   const unitLabel = QUANTITY_UNIT_LABELS[request.quantityUnit] ?? request.quantityUnit;
   const canCreateQuote =
@@ -112,11 +124,22 @@ export function RequestDetail({ id, canManage }: { id: string; canManage: boolea
 
       <section className="grid gap-4 md:grid-cols-2">
         <article className="rounded-xl border border-line bg-surface p-5">
-          <p className="text-xs font-semibold uppercase tracking-wide text-muted">Client</p>
-          <p className="mt-2 text-lg font-semibold text-ink">{request.client.name}</p>
-          <p className="text-sm text-muted">
-            {request.client.email ?? "Pas d'e-mail"} · {request.client.phone ?? "Pas de téléphone"}
+          <p className="text-xs font-semibold uppercase tracking-wide text-muted">
+            Client (au moment de la demande)
           </p>
+          <p className="mt-2 text-lg font-semibold text-ink">
+            {request.clientNameSnapshot}
+          </p>
+          <p className="text-sm text-muted">
+            {request.clientPhoneSnapshot}
+            {request.clientEmailSnapshot ? ` · ${request.clientEmailSnapshot}` : ""}
+          </p>
+          <Link
+            href={`/gestion/clients/${request.client.id}`}
+            className="mt-2 inline-block text-xs font-medium text-accent underline"
+          >
+            Voir la fiche client actuelle
+          </Link>
         </article>
         <article className="rounded-xl border border-line bg-surface p-5">
           <p className="text-xs font-semibold uppercase tracking-wide text-muted">Quantité estimée</p>
@@ -151,20 +174,32 @@ export function RequestDetail({ id, canManage }: { id: string; canManage: boolea
       </section>
 
       <section className="rounded-xl border border-line bg-surface p-5">
-        <p className="text-xs font-semibold uppercase tracking-wide text-muted">Adresse de collecte</p>
-        {request.address ? (
-          <div className="mt-2 text-sm leading-relaxed text-ink">
-            <p>
-              {request.address.district}, {request.address.city}
+        <p className="text-xs font-semibold uppercase tracking-wide text-muted">
+          Adresse de collecte (instantané)
+        </p>
+        <div className="mt-2 text-sm leading-relaxed text-ink">
+          <p>
+            {addressSnapshot.district ?? "—"}, {addressSnapshot.city ?? "—"}
+            {addressSnapshot.zoneName ? ` · ${addressSnapshot.zoneName}` : ""}
+          </p>
+          <p>{addressSnapshot.description ?? "Description non renseignée."}</p>
+          {addressSnapshot.landmark ? (
+            <p className="text-muted">Repère : {addressSnapshot.landmark}</p>
+          ) : null}
+          {addressSnapshot.accessInstructions ? (
+            <p className="text-muted">Accès : {addressSnapshot.accessInstructions}</p>
+          ) : null}
+          {addressSnapshot.siteContactName || addressSnapshot.siteContactPhone ? (
+            <p className="text-muted">
+              Sur place : {addressSnapshot.siteContactName ?? ""}{" "}
+              {addressSnapshot.siteContactPhone ?? ""}
             </p>
-            <p>{request.address.description}</p>
-            {request.address.landmark ? (
-              <p className="text-muted">Repère : {request.address.landmark}</p>
-            ) : null}
-          </div>
-        ) : (
-          <p className="mt-2 text-sm text-muted">Adresse non renseignée.</p>
-        )}
+          ) : null}
+        </div>
+        <p className="mt-2 text-xs text-muted">
+          Ces informations sont figées à la création de la demande : une modification
+          ultérieure de la fiche client ne réécrit pas l'historique.
+        </p>
         {request.comment ? (
           <p className="mt-3 text-sm text-muted">Commentaire : {request.comment}</p>
         ) : null}

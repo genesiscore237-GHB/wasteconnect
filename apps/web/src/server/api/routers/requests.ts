@@ -15,6 +15,7 @@ import {
   quotes,
   requestCategories,
   requests,
+  serviceZones,
   wasteCategories,
   type Transaction,
 } from "@wasteconnect/db";
@@ -116,7 +117,13 @@ export const requestsRouter = router({
     .input(requestCreateSchema)
     .mutation(async ({ ctx, input }) => {
       const [client] = await ctx.db
-        .select({ id: clients.id, active: clients.active })
+        .select({
+          id: clients.id,
+          active: clients.active,
+          name: clients.name,
+          phone: clients.phone,
+          email: clients.email,
+        })
         .from(clients)
         .where(and(eq(clients.id, input.clientId), eq(clients.tenantId, ctx.tenant.id)))
         .limit(1);
@@ -136,16 +143,48 @@ export const requestsRouter = router({
         badRequest("Une ou plusieurs catégories sont invalides");
       }
 
+      let zoneName: string | null = null;
+      if (input.address.zoneId) {
+        const [zone] = await ctx.db
+          .select({ id: serviceZones.id, name: serviceZones.name })
+          .from(serviceZones)
+          .where(
+            and(
+              eq(serviceZones.tenantId, ctx.tenant.id),
+              eq(serviceZones.id, input.address.zoneId),
+            ),
+          )
+          .limit(1);
+        if (!zone) badRequest("Zone de service invalide");
+        zoneName = zone.name;
+      }
+
+      const addressSnapshot = {
+        zoneId: input.address.zoneId ?? null,
+        zoneName,
+        city: input.address.city,
+        district: input.address.district,
+        description: input.address.description,
+        landmark: input.address.landmark ?? null,
+        accessInstructions: input.address.accessInstructions ?? null,
+        siteContactName: input.address.siteContactName ?? null,
+        siteContactPhone: input.address.siteContactPhone ?? null,
+      };
+
       const created = await ctx.db.transaction(async (tx) => {
         const [address] = await tx
           .insert(addresses)
           .values({
             tenantId: ctx.tenant.id,
             clientId: client.id,
+            zoneId: input.address.zoneId ?? null,
             city: input.address.city,
             district: input.address.district,
             description: input.address.description,
             landmark: input.address.landmark ?? null,
+            accessInstructions: input.address.accessInstructions ?? null,
+            siteContactName: input.address.siteContactName ?? null,
+            siteContactPhone: input.address.siteContactPhone ?? null,
             latitude: input.address.latitude?.toString() ?? null,
             longitude: input.address.longitude?.toString() ?? null,
           })
@@ -164,6 +203,10 @@ export const requestsRouter = router({
             estimatedQuantity: input.estimatedQuantity.value.toString(),
             quantityUnit: input.estimatedQuantity.unit,
             addressId: address.id,
+            clientNameSnapshot: client.name,
+            clientPhoneSnapshot: client.phone,
+            clientEmailSnapshot: client.email,
+            addressSnapshot,
             slotDate: input.slotDate,
             slotWindow: input.slotWindow,
             comment: input.comment ?? null,

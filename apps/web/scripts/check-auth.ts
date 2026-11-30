@@ -1,7 +1,7 @@
 import "dotenv/config";
 import assert from "node:assert/strict";
 import { eq } from "drizzle-orm";
-import { createDatabase, sessions, users } from "@wasteconnect/db";
+import { createDatabase, sessions, users, withTenant } from "@wasteconnect/db";
 import { hashSecret } from "@wasteconnect/auth";
 import { authenticateCredentials } from "../src/server/auth/service";
 import { revokeSession, validateSession } from "../src/server/auth/session";
@@ -27,6 +27,7 @@ async function main() {
   }
 
   const { db, client } = createDatabase(url);
+  let tenantId: string | null = null;
   let testUserId: string | null = null;
   let adminId: string | null = null;
 
@@ -47,6 +48,7 @@ async function main() {
     });
     assert.equal(good.ok, true, "Le bon mot de passe a été refusé");
     adminId = good.user.id;
+    tenantId = good.tenant.id;
 
     const claims = {
       userId: good.user.id,
@@ -55,13 +57,17 @@ async function main() {
       tokenVersion: good.user.tokenVersion,
     };
 
-    const valid = await validateSession(db, claims);
+    const valid = await withTenant(db, good.tenant.id, (tx) =>
+      validateSession(tx, claims),
+    );
     assert.equal(valid.ok, true, "La session valide a été refusée");
 
-    const badToken = await validateSession(db, {
-      ...claims,
-      sessionToken: "x".repeat(43),
-    });
+    const badToken = await withTenant(db, good.tenant.id, (tx) =>
+      validateSession(tx, {
+        ...claims,
+        sessionToken: "x".repeat(43),
+      }),
+    );
     assert.equal(badToken.ok, false);
     assert.equal(badToken.reason, "session_token_invalid");
 
@@ -73,7 +79,9 @@ async function main() {
     });
     assert.equal(second.ok, true, "La seconde connexion a échoué");
 
-    const firstAfter = await validateSession(db, claims);
+    const firstAfter = await withTenant(db, good.tenant.id, (tx) =>
+      validateSession(tx, claims),
+    );
     assert.equal(firstAfter.ok, false);
     assert.equal(firstAfter.reason, "session_revoked");
 
@@ -83,27 +91,35 @@ async function main() {
       sessionToken: second.sessionToken,
       tokenVersion: second.user.tokenVersion,
     };
-    const secondValid = await validateSession(db, secondClaims);
+    const secondValid = await withTenant(db, good.tenant.id, (tx) =>
+      validateSession(tx, secondClaims),
+    );
     assert.equal(secondValid.ok, true, "La seconde session devrait être active");
 
-    await revokeSession(db, second.session.id);
-    const secondAfter = await validateSession(db, secondClaims);
+    await withTenant(db, good.tenant.id, (tx) =>
+      revokeSession(tx, second.session.id),
+    );
+    const secondAfter = await withTenant(db, good.tenant.id, (tx) =>
+      validateSession(tx, secondClaims),
+    );
     assert.equal(secondAfter.ok, false);
     assert.equal(secondAfter.reason, "session_revoked");
 
     const testEmail = `auth-check-${Date.now()}@wasteconnect.local`;
     const passwordHash = await hashSecret("TestAuth2026!");
-    const [testUser] = await db
-      .insert(users)
-      .values({
-        tenantId: good.tenant.id,
-        email: testEmail,
-        name: "Auth Check",
-        passwordHash,
-        role: "client",
-        active: true,
-      })
-      .returning({ id: users.id });
+    const [testUser] = await withTenant(db, good.tenant.id, (tx) =>
+      tx
+        .insert(users)
+        .values({
+          tenantId: good.tenant.id,
+          email: testEmail,
+          name: "Auth Check",
+          passwordHash,
+          role: "client",
+          active: true,
+        })
+        .returning({ id: users.id }),
+    );
     testUserId = testUser?.id ?? null;
     assert.ok(testUserId, "Utilisateur de test non créé");
 
@@ -129,11 +145,15 @@ async function main() {
       "Auth OK — mot de passe, session, révocation, 1 session active, verrouillage.",
     );
   } finally {
-    if (testUserId) {
-      await db.delete(users).where(eq(users.id, testUserId));
-    }
-    if (adminId) {
-      await db.delete(sessions).where(eq(sessions.userId, adminId));
+    if (tenantId) {
+      await withTenant(db, tenantId, async (tx) => {
+        if (adminId) {
+          await tx.delete(sessions).where(eq(sessions.userId, adminId));
+        }
+        if (testUserId) {
+          await tx.delete(users).where(eq(users.id, testUserId));
+        }
+      });
     }
     await client.end();
   }

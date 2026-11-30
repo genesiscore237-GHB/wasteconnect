@@ -204,10 +204,13 @@ export const clients = pgTable(
     tenantId: uuid("tenant_id")
       .notNull()
       .references(() => tenants.id, { onDelete: "restrict" }),
-    type: varchar("type", { length: 24 }).notNull().default("individual"),
+    type: varchar("type", { length: 32 }).notNull().default("individual"),
     name: varchar("name", { length: 160 }).notNull(),
     email: varchar("email", { length: 254 }),
-    phone: varchar("phone", { length: 40 }),
+    phone: varchar("phone", { length: 40 }).notNull(),
+    notificationPreference: varchar("notification_preference", { length: 16 })
+      .notNull()
+      .default("email"),
     active: boolean("active").notNull().default(true),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
@@ -228,8 +231,8 @@ export const clientUsers = pgTable(
   (t) => [primaryKey({ columns: [t.clientId, t.userId] })],
 );
 
-export const addresses = pgTable(
-  "addresses",
+export const clientContacts = pgTable(
+  "client_contacts",
   {
     id: uuid("id").primaryKey().defaultRandom(),
     tenantId: uuid("tenant_id")
@@ -238,15 +241,15 @@ export const addresses = pgTable(
     clientId: uuid("client_id")
       .notNull()
       .references(() => clients.id, { onDelete: "cascade" }),
-    city: varchar("city", { length: 80 }).notNull(),
-    district: varchar("district", { length: 120 }).notNull(),
-    description: text("description").notNull(),
-    landmark: varchar("landmark", { length: 200 }),
-    latitude: numeric("latitude", { precision: 9, scale: 6 }),
-    longitude: numeric("longitude", { precision: 9, scale: 6 }),
+    name: varchar("name", { length: 160 }).notNull(),
+    role: varchar("role", { length: 80 }),
+    phone: varchar("phone", { length: 40 }),
+    email: varchar("email", { length: 254 }),
+    isPrimary: boolean("is_primary").notNull().default(false),
+    active: boolean("active").notNull().default(true),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
-  (t) => [index("addresses_tenant_client_idx").on(t.tenantId, t.clientId)],
+  (t) => [index("client_contacts_tenant_client_idx").on(t.tenantId, t.clientId)],
 );
 
 export const serviceZones = pgTable(
@@ -261,6 +264,31 @@ export const serviceZones = pgTable(
     active: boolean("active").notNull().default(true),
   },
   (t) => [uniqueIndex("service_zones_tenant_code_uq").on(t.tenantId, t.code)],
+);
+
+export const addresses = pgTable(
+  "addresses",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    tenantId: uuid("tenant_id")
+      .notNull()
+      .references(() => tenants.id, { onDelete: "cascade" }),
+    clientId: uuid("client_id")
+      .notNull()
+      .references(() => clients.id, { onDelete: "cascade" }),
+    zoneId: uuid("zone_id").references(() => serviceZones.id, { onDelete: "set null" }),
+    city: varchar("city", { length: 80 }).notNull(),
+    district: varchar("district", { length: 120 }).notNull(),
+    description: text("description").notNull(),
+    landmark: varchar("landmark", { length: 200 }),
+    accessInstructions: text("access_instructions"),
+    siteContactName: varchar("site_contact_name", { length: 160 }),
+    siteContactPhone: varchar("site_contact_phone", { length: 40 }),
+    latitude: numeric("latitude", { precision: 9, scale: 6 }),
+    longitude: numeric("longitude", { precision: 9, scale: 6 }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("addresses_tenant_client_idx").on(t.tenantId, t.clientId)],
 );
 
 export const wasteCategories = pgTable(
@@ -391,6 +419,12 @@ export const requests = pgTable(
     estimatedQuantity: numeric("estimated_quantity", { precision: 12, scale: 3 }).notNull(),
     quantityUnit: varchar("quantity_unit", { length: 16 }).notNull(),
     addressId: uuid("address_id").references(() => addresses.id, { onDelete: "set null" }),
+    // Instantané des informations opérationnelles au moment de la demande
+    // (Réf. §4.2 : une modification du profil ne doit pas réécrire l'historique).
+    clientNameSnapshot: varchar("client_name_snapshot", { length: 160 }).notNull(),
+    clientPhoneSnapshot: varchar("client_phone_snapshot", { length: 40 }).notNull(),
+    clientEmailSnapshot: varchar("client_email_snapshot", { length: 254 }),
+    addressSnapshot: jsonb("address_snapshot").notNull(),
     slotDate: date("slot_date"),
     slotWindow: varchar("slot_window", { length: 40 }),
     comment: text("comment"),

@@ -241,6 +241,63 @@ sécurité et d'isolation.
 
 ---
 
+## ADR-013 — Modèle client aligné sur le CDC
+
+**Date** : 30/11/2026 · **Statut** : DÉCIDÉ
+
+**Contexte** : l'audit du CDC (`cdc.md` §3.10 et §5.9, `02_REFERENTIEL_METIER.md`
+§4.2, `03_SPECIFICATIONS_UX_UI.md` §6.7) montre que la première implémentation
+P1d était trop simplifiée : deux types seulement, téléphone optionnel, pas de
+contacts multiples, pas de carnet d'adresses, pas d'historique par client et pas
+de snapshot des informations dans la demande.
+
+**Décision** :
+- Types modélisés : `particulier`, `ménage`, `commerce`, `entreprise`,
+  `organisation`, `institution` (CDC §5.9) + `immeuble` (référentiel §4.2).
+- Champs obligatoires : nom ou raison sociale, **téléphone** ; e-mail facultatif ;
+  préférence de notification (`email`, `sms`, `whatsapp`, `none`).
+- Contacts : contact principal à la création + contacts multiples dans la fiche.
+- Lieux : adresses multiples par client, avec zone de service, repère,
+  instructions d'accès et contact sur place.
+- Fiche client : identité, contacts, adresses, historique des demandes, statut.
+- Liste clients : recherche + filtres type/statut/zone + nombre de demandes +
+  dernière activité.
+- **Snapshot** : la demande conserve le nom/téléphone/e-mail du client et
+  l'adresse opérationnelle au moment de sa création (Réf. §4.2).
+- `clients.type = organization` reste le compte de service ; l'évolution
+  multi-utilisateurs passera par `client_users` et un éventuel objet
+  `organizations` distinct (voir Q-032).
+
+**Conséquences** :
+- Migration `0003_client_compliance.sql`.
+- Les modifications ultérieures du profil ne réécrivent pas l'historique.
+- Les scripts hors tRPC doivent utiliser `withTenant` pour respecter la RLS.
+
+---
+
+## ADR-014 — Contexte tenant RLS par transaction
+
+**Date** : 30/11/2026 · **Statut** : DÉCIDÉ
+
+**Contexte** : les requêtes tRPC s'exécutaient sans `app.tenant_id`; en local le
+superutilisateur contournait la RLS, mais un rôle applicatif réel aurait bloqué
+l'authentification et les lectures.
+
+**Décision** :
+- `protectedProcedure` ouvre une transaction, pose `app.tenant_id` depuis le JWT
+  signé, puis valide la session en base dans cette transaction.
+- `authenticateCredentials` résout le tenant par code (table `tenants` sans RLS),
+  puis pose `app.tenant_id` avant toute lecture de `users`/`sessions`.
+- Les scripts de test utilisent `withTenant` pour toute table tenant.
+- Le rôle applicatif ne doit **jamais** avoir `BYPASSRLS`.
+
+**Conséquences** :
+- La CI exécute auth, RBAC, référentiels, demandes et immutabilité avec un rôle
+  non-superuser, en plus du test d'isolation RLS.
+- Toute nouvelle procédure tRPC protégée hérite automatiquement du contexte.
+
+---
+
 ## ADR-012 — Secrets, données personnelles et conservation
 
 **Date** : 30/11/2026 · **Statut** : DÉCIDÉ

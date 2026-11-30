@@ -1,5 +1,5 @@
 import { and, eq, isNull } from "drizzle-orm";
-import type { Database } from "@wasteconnect/db";
+import type { Database, Transaction } from "@wasteconnect/db";
 import { sessions, tenants, users } from "@wasteconnect/db";
 import { DEFAULT_SESSION_POLICY, sessionTokenMatches } from "@wasteconnect/auth";
 
@@ -25,7 +25,7 @@ export type SessionValidation =
   | { ok: false; reason: string };
 
 export async function validateSession(
-  db: Database,
+  db: Database | Transaction,
   claims: SessionClaims,
   now: Date = new Date(),
 ): Promise<SessionValidation> {
@@ -75,7 +75,7 @@ export async function validateSession(
 }
 
 export async function revokeSession(
-  db: Database,
+  db: Database | Transaction,
   sessionId: string,
   now: Date = new Date(),
 ): Promise<void> {
@@ -83,7 +83,7 @@ export async function revokeSession(
 }
 
 export async function revokeAllSessionsForUser(
-  db: Database,
+  db: Database | Transaction,
   userId: string,
   now: Date = new Date(),
 ): Promise<void> {

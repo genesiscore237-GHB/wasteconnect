@@ -23,10 +23,14 @@ const EMPTY_FORM = {
   categoryIds: [] as string[],
   qtyValue: "1",
   qtyUnit: "bag",
+  zoneId: "",
   city: "",
   district: "",
   description: "",
   landmark: "",
+  accessInstructions: "",
+  siteContactName: "",
+  siteContactPhone: "",
   slotDate: "",
   slotWindow: "08:00-10:00",
   comment: "",
@@ -38,6 +42,7 @@ export function RequestsManager({ canCreate }: { canCreate: boolean }) {
   const requests = api.requests.list.useQuery();
   const clients = api.clients.list.useQuery();
   const categories = api.referentials.categories.list.useQuery();
+  const zones = api.referentials.zones.list.useQuery();
 
   const [formOpen, setFormOpen] = useState(false);
   const [form, setForm] = useState(EMPTY_FORM);
@@ -155,10 +160,14 @@ export function RequestsManager({ canCreate }: { canCreate: boolean }) {
                 unit: form.qtyUnit as "bag" | "container" | "m3" | "kg" | "unit",
               },
               address: {
+                zoneId: form.zoneId || undefined,
                 city: form.city,
                 district: form.district,
                 description: form.description,
                 landmark: form.landmark || undefined,
+                accessInstructions: form.accessInstructions || undefined,
+                siteContactName: form.siteContactName || undefined,
+                siteContactPhone: form.siteContactPhone || undefined,
               },
               slotDate: form.slotDate,
               slotWindow: form.slotWindow,
@@ -231,6 +240,23 @@ export function RequestsManager({ canCreate }: { canCreate: boolean }) {
             </div>
           </label>
           <label className="flex flex-col gap-1 text-xs font-medium text-muted">
+            Zone de service
+            <select
+              className={INPUT}
+              value={form.zoneId}
+              onChange={(event) => setForm({ ...form, zoneId: event.target.value })}
+            >
+              <option value="">Non précisée</option>
+              {(zones.data ?? [])
+                .filter((zone) => zone.active)
+                .map((zone) => (
+                  <option key={zone.id} value={zone.id}>
+                    {zone.name}
+                  </option>
+                ))}
+            </select>
+          </label>
+          <label className="flex flex-col gap-1 text-xs font-medium text-muted">
             Date souhaitée
             <input
               className={INPUT}
@@ -283,6 +309,37 @@ export function RequestsManager({ canCreate }: { canCreate: boolean }) {
               className={INPUT}
               value={form.landmark}
               onChange={(event) => setForm({ ...form, landmark: event.target.value })}
+            />
+          </label>
+          <label className="flex flex-col gap-1 text-xs font-medium text-muted md:col-span-2">
+            Instructions d'accès
+            <textarea
+              className={INPUT}
+              rows={2}
+              value={form.accessInstructions}
+              onChange={(event) =>
+                setForm({ ...form, accessInstructions: event.target.value })
+              }
+            />
+          </label>
+          <label className="flex flex-col gap-1 text-xs font-medium text-muted">
+            Contact sur place
+            <input
+              className={INPUT}
+              value={form.siteContactName}
+              onChange={(event) =>
+                setForm({ ...form, siteContactName: event.target.value })
+              }
+            />
+          </label>
+          <label className="flex flex-col gap-1 text-xs font-medium text-muted">
+            Téléphone sur place
+            <input
+              className={INPUT}
+              value={form.siteContactPhone}
+              onChange={(event) =>
+                setForm({ ...form, siteContactPhone: event.target.value })
+              }
             />
           </label>
           <label className="flex flex-col gap-1 text-xs font-medium text-muted md:col-span-2">

@@ -1,6 +1,6 @@
 import "dotenv/config";
 import { sql } from "drizzle-orm";
-import { createDatabase } from "../src/client";
+import { createDatabase, withTenant } from "../src/client";
 
 /**
  * Vérifie que les registres append-only refusent UPDATE et DELETE.
@@ -23,7 +23,7 @@ async function expectRefusal(
   tenantId: string,
 ): Promise<void> {
   try {
-    await db.transaction(async (tx) => {
+    await withTenant(db, tenantId, async (tx) => {
       const rows = await tx.execute(
         sql`insert into audit_logs (tenant_id, action, entity)
             values (${tenantId}, 'TEST_IMMUTABILITY', 'test')

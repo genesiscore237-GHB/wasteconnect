@@ -1,4 +1,4 @@
-import { and, eq, isNull } from "drizzle-orm";
+import { and, eq, isNull, sql } from "drizzle-orm";
 import type { Database } from "@wasteconnect/db";
 import { sessions, tenants, users } from "@wasteconnect/db";
 import {
@@ -14,6 +14,10 @@ import {
  * Authentification credentials — service serveur unique, testable sans NextAuth.
  * Règles : 1 session active par utilisateur, verrouillage 5 échecs, session en base,
  * jeton opaque haché, expiration absolue + inactivité.
+ *
+ * RLS : le tenant est d'abord résolu par son code (table tenants sans RLS),
+ * puis `app.tenant_id` est injecté dans la transaction avant toute lecture
+ * de users/sessions.
  */
 
 export interface AuthInput {
@@ -59,45 +63,47 @@ export async function authenticateCredentials(input: AuthInput): Promise<AuthRes
   // Message générique : ne pas révéler l'existence du tenant ou du compte.
   if (!tenant) return { ok: false, reason: "INVALID_CREDENTIALS" };
 
-  const [user] = await db
-    .select()
-    .from(users)
-    .where(and(eq(users.tenantId, tenant.id), eq(users.email, email)))
-    .limit(1);
+  return db.transaction(async (tx) => {
+    await tx.execute(sql`select set_config('app.tenant_id', ${tenant.id}, true)`);
 
-  if (!user) return { ok: false, reason: "INVALID_CREDENTIALS" };
-  if (!user.active) return { ok: false, reason: "INACTIVE" };
+    const [user] = await tx
+      .select()
+      .from(users)
+      .where(and(eq(users.tenantId, tenant.id), eq(users.email, email)))
+      .limit(1);
 
-  const lockState = {
-    failedAttempts: user.failedAttempts,
-    lockedUntil: user.lockedUntil,
-  };
+    if (!user) return { ok: false, reason: "INVALID_CREDENTIALS" };
+    if (!user.active) return { ok: false, reason: "INACTIVE" };
 
-  if (isLocked(lockState, now)) {
-    return { ok: false, reason: "LOCKED", lockedUntil: user.lockedUntil };
-  }
-
-  const valid = await verifySecret(user.passwordHash, password);
-  if (!valid) {
-    const next = registerFailure(lockState, now);
-    await db
-      .update(users)
-      .set({ failedAttempts: next.failedAttempts, lockedUntil: next.lockedUntil })
-      .where(eq(users.id, user.id));
-    return {
-      ok: false,
-      reason: next.lockedUntil ? "LOCKED" : "INVALID_CREDENTIALS",
-      lockedUntil: next.lockedUntil,
+    const lockState = {
+      failedAttempts: user.failedAttempts,
+      lockedUntil: user.lockedUntil,
     };
-  }
 
-  const sessionToken = generateSessionToken();
-  const tokenHash = hashSessionToken(sessionToken);
-  const expiresAt = new Date(
-    now.getTime() + DEFAULT_SESSION_POLICY.absoluteHours * 3_600_000,
-  );
+    if (isLocked(lockState, now)) {
+      return { ok: false, reason: "LOCKED", lockedUntil: user.lockedUntil };
+    }
 
-  const session = await db.transaction(async (tx) => {
+    const valid = await verifySecret(user.passwordHash, password);
+    if (!valid) {
+      const next = registerFailure(lockState, now);
+      await tx
+        .update(users)
+        .set({ failedAttempts: next.failedAttempts, lockedUntil: next.lockedUntil })
+        .where(eq(users.id, user.id));
+      return {
+        ok: false,
+        reason: next.lockedUntil ? "LOCKED" : "INVALID_CREDENTIALS",
+        lockedUntil: next.lockedUntil,
+      };
+    }
+
+    const sessionToken = generateSessionToken();
+    const tokenHash = hashSessionToken(sessionToken);
+    const expiresAt = new Date(
+      now.getTime() + DEFAULT_SESSION_POLICY.absoluteHours * 3_600_000,
+    );
+
     await tx
       .update(users)
       .set({ failedAttempts: 0, lockedUntil: null })
@@ -109,7 +115,7 @@ export async function authenticateCredentials(input: AuthInput): Promise<AuthRes
       .set({ revokedAt: now })
       .where(and(eq(sessions.userId, user.id), isNull(sessions.revokedAt)));
 
-    const [created] = await tx
+    const [session] = await tx
       .insert(sessions)
       .values({
         tenantId: tenant.id,
@@ -121,9 +127,8 @@ export async function authenticateCredentials(input: AuthInput): Promise<AuthRes
       })
       .returning();
 
-    if (!created) throw new Error("Session non créée");
-    return created;
-  });
+    if (!session) throw new Error("Session non créée");
 
-  return { ok: true, tenant, user, session, sessionToken };
+    return { ok: true, tenant, user, session, sessionToken };
+  });
 }

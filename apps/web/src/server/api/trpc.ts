@@ -1,3 +1,4 @@
+import { sql } from "drizzle-orm";
 import { initTRPC, TRPCError } from "@trpc/server";
 import superjson from "superjson";
 import { can, isRole, type Permission } from "@wasteconnect/rbac";
@@ -22,25 +23,37 @@ export const protectedProcedure = t.procedure.use(async ({ ctx, next }) => {
   }
 
   const db = getDb();
-  const result = await validateSession(db, {
-    userId: ctx.session.user.id,
-    sessionId: ctx.session.user.sessionId,
-    sessionToken: ctx.session.user.sessionToken,
-    tokenVersion: ctx.session.user.tokenVersion,
-  });
-
-  if (!result.ok) {
-    throw new TRPCError({ code: "UNAUTHORIZED", message: result.reason });
+  const sessionUser = ctx.session.user;
+  const tenantId = sessionUser.tenantId;
+  if (!tenantId) {
+    throw new TRPCError({ code: "UNAUTHORIZED", message: "Tenant absent" });
   }
 
-  return next({
-    ctx: {
-      ...ctx,
-      db,
-      user: result.user,
-      tenant: result.tenant,
-      dbSession: result.session,
-    },
+  // RLS deny-by-default : le tenant courant est injecté dans la transaction.
+  // Toutes les requêtes du resolver s'exécutent dans ce contexte.
+  return db.transaction(async (tx) => {
+    await tx.execute(sql`select set_config('app.tenant_id', ${tenantId}, true)`);
+
+    const result = await validateSession(tx, {
+      userId: sessionUser.id,
+      sessionId: sessionUser.sessionId,
+      sessionToken: sessionUser.sessionToken,
+      tokenVersion: sessionUser.tokenVersion,
+    });
+
+    if (!result.ok) {
+      throw new TRPCError({ code: "UNAUTHORIZED", message: result.reason });
+    }
+
+    return next({
+      ctx: {
+        ...ctx,
+        db: tx,
+        user: result.user,
+        tenant: result.tenant,
+        dbSession: result.session,
+      },
+    });
   });
 });
 

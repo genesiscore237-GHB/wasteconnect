@@ -56,10 +56,16 @@ try {
     const nameB = `RLS-B-${suffix}`;
 
     const [createdA] = await withTenant(db, tenantA.id, (tx) =>
-      tx.insert(clients).values({ tenantId: tenantA.id, name: nameA }).returning({ id: clients.id }),
+      tx
+        .insert(clients)
+        .values({ tenantId: tenantA.id, name: nameA, phone: "+237600000001" })
+        .returning({ id: clients.id }),
     );
     const [createdB] = await withTenant(db, tenantB.id, (tx) =>
-      tx.insert(clients).values({ tenantId: tenantB.id, name: nameB }).returning({ id: clients.id }),
+      tx
+        .insert(clients)
+        .values({ tenantId: tenantB.id, name: nameB, phone: "+237600000002" })
+        .returning({ id: clients.id }),
     );
 
     clientAId = createdA?.id ?? null;

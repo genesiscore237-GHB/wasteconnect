@@ -22,6 +22,13 @@
       "when": 1796053760217,
       "tag": "0002_document_counters",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796057003742,
+      "tag": "0003_client_compliance",
+      "breakpoints": true
     }
   ]
 }

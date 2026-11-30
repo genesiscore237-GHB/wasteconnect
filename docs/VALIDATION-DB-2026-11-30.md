@@ -62,6 +62,10 @@ Sur la même base de test PostgreSQL :
 | `check-requests` — client, demande, transitions, devis, acceptation | OK |
 | Audit des mutations référentiels/clients/demandes | OK |
 | Migration `0002_document_counters` appliquée | OK |
+| Migration `0003_client_compliance` appliquée | OK |
+| 7 types clients + téléphone obligatoire + contacts + adresses/zone | OK |
+| Snapshot client/adresse non réécrit après modification du profil | OK |
+| Auth/RBAC/modules avec rôle **non-superuser** (RLS) | OK |
 | CI `db-integration` sur PostgreSQL 17 | Vert |
 
 La base et les comptes de test ont été supprimés après validation. Les secrets de
@@ -69,6 +73,9 @@ test n'ont jamais été commités.
 
 ## Limites
 
-- Ce test valide le schéma, les triggers, l'auth et les guards, pas les modules métier.
+- Ce test valide le schéma, les triggers, l'auth, les guards, les clients et les
+  demandes/devis, pas les missions/paiements.
 - Aucune sauvegarde/restauration n'a encore été prouvée (C14).
 - Aucune donnée métier réelle n'a été créée.
+- Le rôle `wasteconnect_app` utilisé pour les preuves RLS est local et ne doit
+  jamais être réutilisé en production avec ce mot de passe.

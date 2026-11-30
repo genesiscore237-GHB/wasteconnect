@@ -16,7 +16,7 @@ Composante de l'écosystème **Genesis Core**, construite selon la
 | Profil | **SaaS** (Vercel + PostgreSQL Supabase/Neon) — pas de profil Edge, pas de mode hors ligne métier |
 | Devise / locale | FCFA sans centimes, français, `Africa/Douala` |
 | Plan | `PLAN_DEFINITIONS` uniquement — mapping à valider (voir `DECISIONS.md` ADR-006) |
-| Statut | **P1d — auth, back-office, référentiels, clients et demandes/devis** (missions à venir) |
+| Statut | **P1d.1 — clients conformes CDC, demandes/devis, RLS runtime** (missions à venir) |
 
 ## Périmètre produit
 
@@ -102,8 +102,10 @@ pnpm dev
 - `/login` : connexion
 - `/gestion` : back-office protégé (redirige vers `/login` sans session)
 - `/gestion/referentiels` : catégories, zones, destinations (recherche, audit, permissions)
-- `/gestion/clients` : particuliers et organisations
+- `/gestion/clients` : 7 types CDC, filtres, contacts et lieux de collecte
+- `/gestion/clients/[id]` : fiche client, contacts, adresses, historique
 - `/gestion/demandes` : demandes, statuts, devis, acceptation/refus
+- `/gestion/demandes/[id]` : détail avec snapshot client/adresse
 - `/api/health`, `/api/genesis/status`
 
 ### 4. Vérifications

@@ -60,6 +60,13 @@
 | P1-31 | Compteur documentaire | Charte §7 | FAIT | `document_counters` + `DEM-AAAA-NNNN` transactionnel |
 | P1-32 | Test d'intégration demandes | Charte §5 | FAIT | `check-requests.ts` |
 | P1-33 | E2E pages clients/demandes | Charte §8 | FAIT | `e2e-auth-http.mjs` : pages 200 + tRPC |
+| P1-34 | Types clients CDC (7) + téléphone obligatoire | CDC §5.9 | FAIT | `CLIENT_TYPES`, Zod, UI, migration 0003 |
+| P1-35 | Contacts multiples + préférence notification | CDC §3.10 | FAIT | `client_contacts`, notification_preference, fiche client |
+| P1-36 | Adresses multiples + zone/accès/contact | CDC §5.9 | FAIT | `addresses.zone_id`, instructions, contact sur place |
+| P1-37 | Fiche client + historique | UX §6.7 | FAIT | `/gestion/clients/[id]` |
+| P1-38 | Filtres type/statut/zone + compteurs | UX §6.7 | FAIT | Liste clients : filtres, demandes, dernière activité |
+| P1-39 | Snapshot client/adresse dans la demande | Réf. §4.2 | FAIT | Colonnes snapshot + test de non-réécriture |
+| P1-40 | RLS runtime sous rôle non-superuser | Charte §5 | FAIT | `app.tenant_id` par transaction + tests CI app role |
 
 ## M01 — Authentification et accès
 
@@ -88,10 +95,10 @@
 
 | ID | Exigence | Source | Statut | Preuve |
 |---|---|---|---|---|
-| CLI-01 | Compte client (particulier/organisation) | CDC §3.1 | FAIT (socle) | Fiche client + type individual/organization ; compte portail à faire |
-| CLI-02 | Organisations et rattachement des utilisateurs | CDC §5.9 | FAIT (socle) | Type organisation ; utilisateurs portail à faire |
-| CLI-03 | Adresses et lieux de collecte | CDC §3.4 | EN COURS | Adresse créée avec la demande ; carnet d'adresses à faire |
-| CLI-04 | Historique des demandes | CDC §3.8 | EN COURS | Liste globale back-office ; vue par client à faire |
+| CLI-01 | Compte client (particulier/organisation) | CDC §3.1 | FAIT | 7 types CDC/référentiel, téléphone obligatoire, préférence notification |
+| CLI-02 | Organisations et rattachement des utilisateurs | CDC §5.9 | FAIT (socle) | Type organisation, contacts multiples, lieux multiples ; portail multi-utilisateurs à faire |
+| CLI-03 | Adresses et lieux de collecte | CDC §3.4 | FAIT | Carnet d'adresses avec zone, accès et contact sur place |
+| CLI-04 | Historique des demandes | CDC §3.8 | FAIT | Historique dans la fiche client |
 | CLI-05 | Réclamations client | CDC §3.9 | NON COMMENCÉ | |
 
 ## M04 — Demandes de collecte
@@ -100,10 +107,10 @@
 |---|---|---|---|---|
 | DEM-01 | Création d'une demande en étapes courtes | CDC §3.4 | FAIT (back-office) | Formulaire assisté `/gestion/demandes` |
 | DEM-02 | Quantité estimée, unités par catégorie | CDC §3.4 | FAIT | Quantité + unité, non pesée |
-| DEM-03 | Localisation, repère, GPS si autorisé | CDC §3.4 | FAIT (socle) | Ville, quartier, description, repère ; GPS à faire |
+| DEM-03 | Localisation, repère, GPS si autorisé | CDC §3.4 | FAIT | Zone, ville, quartier, description, repère, accès, contact sur place ; GPS à faire |
 | DEM-04 | Date et créneau disponibles | CDC §3.4 | FAIT (socle) | Date + créneau ; disponibilités à brancher |
 | DEM-05 | Photos et précisions | CDC §3.4 | NON COMMENCÉ | |
-| DEM-06 | Récapitulatif + confirmation serveur | CDC §3.4 | FAIT | Détail + confirmation serveur |
+| DEM-06 | Récapitulatif + confirmation serveur | CDC §3.4 | FAIT | Détail + confirmation serveur + snapshot |
 | DEM-07 | Cycle de vie des statuts | Réf. §5 | FAIT | Transitions serveur + audit |
 | DEM-08 | Devis / proposition tarifaire | CDC §3.6 | FAIT | Création + envoi |
 | DEM-09 | Acceptation / refus du devis | CDC §3.6 | FAIT (assisté) | Back-office ; portail client à faire |

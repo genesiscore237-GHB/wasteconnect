@@ -110,12 +110,44 @@ Format : [phase] — date — contenu.
 - Tests : `modules:check` inclut désormais `check-requests` (création, transitions,
   devis, acceptation, audit, refus client) ; E2E pages clients/demandes.
 
+## [P1d.1] — 30/11/2026 — Correction conformité clients (audit CDC)
+
+> La première version P1d des clients était une simplification (2 types, téléphone
+> optionnel, pas de contacts/adresses/historique/snapshot). Audit CDC effectué et
+> écarts corrigés.
+
+- **Types clients** : particulier, ménage, commerce, entreprise, organisation,
+  institution (CDC §5.9) + immeuble (référentiel §4.2).
+- **Téléphone obligatoire**, e-mail facultatif, préférence de notification
+  (`email`/`sms`/`whatsapp`/`none`).
+- **Contacts multiples** : contact principal à la création, puis contacts
+  additionnels dans la fiche client.
+- **Adresses multiples** : zone de service, repère, instructions d'accès,
+  contact sur place.
+- **Fiche client** `/gestion/clients/[id]` : identité, contacts, lieux,
+  historique des demandes, statut.
+- **Liste clients** : filtres type/statut/zone, nombre de demandes, dernière
+  activité.
+- **Snapshot de demande** : nom/téléphone/e-mail du client et adresse
+  opérationnelle figés à la création (Réf. §4.2), testés par modification
+  ultérieure du profil.
+- **RLS runtime** : `protectedProcedure` ouvre une transaction et pose
+  `app.tenant_id`; l'authentification fait de même après résolution du tenant.
+  Les scripts utilisent `withTenant`.
+- **Migration** `0003_client_compliance.sql` (types, téléphone, contacts,
+  zones d'adresse, snapshots).
+- Tests d'intégration exécutés avec un rôle PostgreSQL **non-superuser** :
+  auth, RBAC, référentiels, demandes, immutabilité et RLS.
+- ADR-013 (modèle client) et ADR-014 (contexte tenant RLS).
+
 ## État actuel
 
 - Socle P1b livré et testé. Aucun module métier (demandes, missions, paiements)
   n'est encore développé.
 - `CONFORMITE.md` : score indicatif **35/72**, sous le seuil cible 61/72
   (les modules métier sont suivis dans `PROGRESS.md`, pas dans la grille).
+- **Clients désormais alignés sur le CDC** : 7 types, téléphone obligatoire,
+  contacts, lieux, historique et snapshot de demande.
 - Prochaine étape : P1e — collecteurs, missions/affectations, preuves.
 
 ## Non fait / bloqué

@@ -10,6 +10,7 @@ import {
   sessions,
   users,
   wasteCategories,
+  withTenant,
 } from "@wasteconnect/db";
 import { hashSecret } from "@wasteconnect/auth";
 import { authenticateCredentials, type AuthResult } from "../src/server/auth/service";
@@ -57,6 +58,7 @@ async function main() {
   const destinationName = `Check Destination ${suffix}`;
   const clientEmail = `referentials-check-${suffix}@wasteconnect.local`;
 
+  let tenantId: string | null = null;
   let categoryId: string | null = null;
   let zoneId: string | null = null;
   let destinationId: string | null = null;
@@ -72,6 +74,7 @@ async function main() {
     });
     assert.equal(adminAuth.ok, true, "Connexion admin impossible");
     adminUserId = adminAuth.user.id;
+    tenantId = adminAuth.tenant.id;
 
     const adminCaller = appRouter.createCaller({ session: toSession(adminAuth) });
 
@@ -114,15 +117,17 @@ async function main() {
     });
     assert.equal(updated.name, "Catégorie de test modifiée");
 
-    const auditRows = await db
-      .select({ id: auditLogs.id })
-      .from(auditLogs)
-      .where(
-        and(
-          eq(auditLogs.tenantId, adminAuth.tenant.id),
-          eq(auditLogs.entityId, category.id),
+    const auditRows = await withTenant(db, adminAuth.tenant.id, (tx) =>
+      tx
+        .select({ id: auditLogs.id })
+        .from(auditLogs)
+        .where(
+          and(
+            eq(auditLogs.tenantId, adminAuth.tenant.id),
+            eq(auditLogs.entityId, category.id),
+          ),
         ),
-      );
+    );
     assert.ok(auditRows.length >= 2, "Journal d'audit non écrit pour les référentiels");
 
     const zones = await adminCaller.referentials.zones.list();
@@ -132,17 +137,19 @@ async function main() {
     assert.equal(dests.some((row) => row.id === destinationId), true);
 
     const passwordHash = await hashSecret("TestClient2026!");
-    const [clientUser] = await db
-      .insert(users)
-      .values({
-        tenantId: adminAuth.tenant.id,
-        email: clientEmail,
-        name: "Client Referentials Check",
-        passwordHash,
-        role: "client",
-        active: true,
-      })
-      .returning({ id: users.id });
+    const [clientUser] = await withTenant(db, adminAuth.tenant.id, (tx) =>
+      tx
+        .insert(users)
+        .values({
+          tenantId: adminAuth.tenant.id,
+          email: clientEmail,
+          name: "Client Referentials Check",
+          passwordHash,
+          role: "client",
+          active: true,
+        })
+        .returning({ id: users.id }),
+    );
     clientUserId = clientUser?.id ?? null;
     assert.ok(clientUserId, "Utilisateur client non créé");
 
@@ -165,16 +172,19 @@ async function main() {
 
     console.log("Référentiels OK — CRUD admin, audit, refus client.");
   } finally {
-    if (categoryId) await db.delete(wasteCategories).where(eq(wasteCategories.id, categoryId));
-    if (zoneId) await db.delete(serviceZones).where(eq(serviceZones.id, zoneId));
-    if (destinationId) await db.delete(destinations).where(eq(destinations.id, destinationId));
-
-    const ids = [clientUserId, adminUserId].filter((id): id is string => Boolean(id));
-    if (ids.length > 0) {
-      await db.delete(sessions).where(inArray(sessions.userId, ids));
-    }
-    if (clientUserId) {
-      await db.delete(users).where(eq(users.id, clientUserId));
+    if (tenantId) {
+      const ids = [clientUserId, adminUserId].filter((id): id is string => Boolean(id));
+      await withTenant(db, tenantId, async (tx) => {
+        if (categoryId) await tx.delete(wasteCategories).where(eq(wasteCategories.id, categoryId));
+        if (zoneId) await tx.delete(serviceZones).where(eq(serviceZones.id, zoneId));
+        if (destinationId) await tx.delete(destinations).where(eq(destinations.id, destinationId));
+        if (ids.length > 0) {
+          await tx.delete(sessions).where(inArray(sessions.userId, ids));
+        }
+        if (clientUserId) {
+          await tx.delete(users).where(eq(users.id, clientUserId));
+        }
+      });
     }
     await client.end();
   }

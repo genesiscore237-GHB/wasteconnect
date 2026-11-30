@@ -16,9 +16,9 @@ Notation 0 = absent · 1 = ébauche · 2 = partiel/non vérifié · 3 = complet 
 | C2 | Identité enregistrée (solution, CUS-, ENT-, jeton) | M-GENESIS | 0 | Non enregistré ; PR Genesis à préparer, jeton non généré |
 | C3 | Monorepo conforme au template, TS strict, scope npm | M-CICD | 3 | Monorepo pnpm/Turbo, TS strict, scope `@wasteconnect/*` ; typecheck 7/7, 60 tests, build, lint et CI GitHub verts |
 | C4 | Auth : sessions révocables + 5 échecs + 1 session active | M-AUTH | 3 | NextAuth v5 + session DB + 1 active + révocation + verrouillage + Argon2id ; `auth:check` et E2E HTTP |
-| C5 | RBAC en base, guard serveur, refus testés par rôle | M-RBAC | 3 | 26 permissions / 6 rôles seedés, `permissionProcedure`, `rbac:check` (admin OK, client FORBIDDEN) |
+| C5 | RBAC en base, guard serveur, refus testés par rôle | M-RBAC | 3 | 26+ permissions / 6 rôles seedés, `permissionProcedure`, `rbac:check`, runtime sous rôle RLS non-superuser |
 | C6 | TOTP sur accès distant / rôles sensibles | M-AUTH | 1 | TOTP RFC 6238 + politique par rôle testés ; enrollment et exigence au login à faire |
-| C7 | Journal d'audit ajout seul (déclencheurs) | M-AUDIT | 3 | Triggers testés (UPDATE/DELETE refusés) + écritures d'audit référentiels testées (`modules:check`) |
+| C7 | Journal d'audit ajout seul (déclencheurs) | M-AUDIT | 3 | Triggers testés + écritures d'audit référentiels/clients/contacts/adresses/demandes testées |
 | C8 | Secrets hors Git + `.env.example` + rotation | M-SEC | 2 | `.env.example` placeholders, `.gitignore` ; rotation non planifiée |
 | C9 | Headers HSTS/CSP + rate limiting | M-SEC | 1 | HSTS/CSP/X-Frame/Permissions-Policy dans `next.config.ts` ; rate limiting absent |
 | C10 | Tokens Genesis + UX minimale (sonner, états, recherche) | M-UI | 3 | Tokens + login/back-office + référentiels : recherche, toasts, loading/empty/error, Enregistrer explicite |
@@ -30,7 +30,7 @@ Notation 0 = absent · 1 = ébauche · 2 = partiel/non vérifié · 3 = complet 
 | C16 | Hébergement conforme ToS (Vercel Pro si facturé) | M-CICD | 0 | Aucun déploiement ; Vercel Pro avant facturation |
 | C17 | Migrations append-only + sauvegarde pré-migration | M-BACKUP/M-DB | 2 | Migrations `0000` + `0001_rls` appliquées et validées sur PostgreSQL 17 ; sauvegarde pré-migration non branchée |
 | C18 | Aucune suppression physique de données métier | M-SEC | 2 | Règle projet ; aucun modèle de données encore |
-| C19 | Isolation tenant (RLS deny-by-default) vérifiée | M-TENANT | 3 | RLS active + `check-rls.ts` exécuté avec un rôle non-superuser : aucune fuite A→B/B→A (preuve `docs/VALIDATION-DB-2026-11-30.md`) |
+| C19 | Isolation tenant (RLS deny-by-default) vérifiée | M-TENANT | 3 | RLS active + contexte `app.tenant_id` par transaction + auth/RBAC/modules exécutés avec un rôle non-superuser (aucune fuite A↔B) |
 | C20 | Import/Export avec aperçu + lot annulable | M-IO | 0 | À planifier |
 | C21 | Impression A4 + ticket 58/80 + DUPLICATA | M-PRINT | 0 | Reçus/PDF à planifier |
 | C22 | Assistant d'installation (M-ONBOARD) complet | M-ONBOARD | 0 | À planifier |
