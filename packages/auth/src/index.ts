@@ -21,3 +21,15 @@ export {
   type SessionPolicy,
   type SessionTimestamps,
 } from "./session-policy";
+export { hashSecret, verifySecret } from "./argon2";
+export {
+  generateTotp,
+  generateTotpSecret,
+  totpUri,
+  verifyTotp,
+} from "./totp";
+export {
+  requiresTotp,
+  TOTP_REQUIRED_ROLES,
+  totpSatisfied,
+} from "./remote-policy";

@@ -53,6 +53,35 @@ export const PERMISSIONS = [
 ] as const;
 export type Permission = (typeof PERMISSIONS)[number];
 
+export const PERMISSION_LABELS: Record<Permission, string> = {
+  "users.read": "Consulter les utilisateurs",
+  "users.write": "Créer / modifier les utilisateurs",
+  "roles.write": "Gérer les rôles et permissions",
+  "params.write": "Modifier les paramètres",
+  "audit.read": "Consulter le journal d'audit",
+  "clients.read": "Consulter les clients",
+  "clients.write": "Créer / modifier les clients",
+  "collectors.read": "Consulter les collecteurs",
+  "collectors.write": "Gérer les collecteurs",
+  "requests.read": "Consulter les demandes",
+  "requests.create": "Créer une demande",
+  "requests.qualify": "Qualifier une demande",
+  "quotes.write": "Créer / modifier les devis",
+  "quotes.accept": "Accepter / refuser un devis",
+  "missions.read": "Consulter les missions",
+  "missions.assign": "Affecter une mission",
+  "missions.execute": "Exécuter une mission",
+  "proofs.write": "Ajouter des preuves",
+  "reception.write": "Confirmer une réception",
+  "payments.read": "Consulter les paiements",
+  "payments.declare": "Déclarer un paiement",
+  "payments.reconcile": "Rapprocher un paiement",
+  "complaints.read": "Consulter les réclamations",
+  "complaints.write": "Créer / traiter une réclamation",
+  "reports.read": "Consulter les rapports",
+  "settings.write": "Modifier les paramètres sensibles",
+};
+
 const ALL: readonly Permission[] = PERMISSIONS;
 
 export const ROLE_PERMISSIONS: Record<Role, readonly Permission[]> = {

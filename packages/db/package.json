@@ -12,9 +12,14 @@
     "typecheck": "tsc --noEmit",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
-    "db:studio": "drizzle-kit studio"
+    "db:studio": "drizzle-kit studio",
+    "seed": "tsx scripts/seed.ts",
+    "check:immutability": "tsx scripts/check-immutability.ts",
+    "check:rls": "tsx scripts/check-rls.ts"
   },
   "dependencies": {
+    "@wasteconnect/auth": "workspace:*",
+    "@wasteconnect/rbac": "workspace:*",
     "dotenv": "^16.4.7",
     "drizzle-orm": "^0.45.2",
     "postgres": "^3.4.9"
@@ -22,6 +27,7 @@
   "devDependencies": {
     "@types/node": "^22.20.5",
     "drizzle-kit": "^0.30.0",
+    "tsx": "^4.19.2",
     "typescript": "^5.8.0"
   }
 }

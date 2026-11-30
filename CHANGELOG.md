@@ -35,9 +35,13 @@ Format : [version / phase] — date — contenu.
 - Schéma PostgreSQL/Drizzle : **31 tables** (tenant, identité, RBAC, audit, référentiels, demandes, missions, preuves, réception, paiements, réclamations, notifications).
 - Migration `0000_spotty_scourge.sql` générée ; migration custom `0001_rls.sql` (RLS deny-by-default + triggers append-only).
 - Machines à états demande/mission/paiement, éligibilité collecteur, quantités, politiques de mot de passe/session/verrouillage, RBAC pur, connecteur Genesis (contexte + gates).
+- Auth : hachage **Argon2id** (OWASP), **TOTP RFC 6238**, politique 2FA par rôle.
 - Application Next.js 15 : page de statut, `/api/health`, `/api/genesis/status`, contexte/SSO en 503/501 explicites, endpoint tRPC `health.ping`.
-- **51 tests Vitest passent**, `pnpm typecheck` 7/7, `pnpm lint` vert, `pnpm build` Next.js vert.
+- **60 tests Vitest passent**, `pnpm typecheck` 7/7, `pnpm lint` vert, `pnpm build` Next.js vert.
+- Outillage DB : seed RBAC idempotent, vérification d'immutabilité `audit_logs`, test d'isolation RLS, guide `docs/DB-SETUP.md`.
 - PR Genesis Core **#2** ouverte : verticale `dechets` + solution `wasteconnect` + modules.
+- Dépôt GitHub privé créé : https://github.com/genesiscore237-GHB/wasteconnect ; `main` et `preview` alignés sur `14d1b47`.
+- CI GitHub **bloquée par la facturation GitHub Actions** (spending limit) — le workflow est présent, mais aucun job ne démarre. À régulariser côté compte GitHub.
 
 ### État
 - Aucune fonctionnalité métier livrée.
@@ -45,7 +49,7 @@ Format : [version / phase] — date — contenu.
 - Prochaine étape : P1 — auth/RBAC/tenant réels, back-office et base de données.
 
 ### Non fait / bloqué
-- Dépôt GitHub privé et CI verte : création/push en cours.
+- CI GitHub verte : dépôt et workflow créés, mais jobs bloqués par la facturation GitHub Actions.
 - Validation client des décisions structurantes : Q-001→Q-020.
 - Maquettes des trois espaces : à produire au P1.
 - Enregistrement Genesis : bloqué par validation humaine et secrets.

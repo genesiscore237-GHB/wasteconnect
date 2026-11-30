@@ -15,9 +15,9 @@ Notation 0 = absent · 1 = ébauche · 2 = partiel/non vérifié · 3 = complet 
 | C1 | Dossier + docs obligatoires présents | — | 3 | `README`, `AGENTS`, `CONFORMITE`, `DECISIONS`, `QUESTIONS`, `PROGRESS`, `CHANGELOG`, `PLAN-IMPLEMENTATION`, `04_AUDIT`, `05_PLAN`, `docs/`, `.env.example` |
 | C2 | Identité enregistrée (solution, CUS-, ENT-, jeton) | M-GENESIS | 0 | Non enregistré ; PR Genesis à préparer, jeton non généré |
 | C3 | Monorepo conforme au template, TS strict, scope npm | M-CICD | 2 | Monorepo pnpm/Turbo, TS strict, scope `@wasteconnect/*` ; typecheck 7/7, 51 tests, build et lint verts en local ; CI GitHub à exécuter |
-| C4 | Auth : sessions révocables + 5 échecs + 1 session active | M-AUTH | 0 | À implémenter au P1 |
-| C5 | RBAC en base, guard serveur, refus testés par rôle | M-RBAC | 0 | Modèle prévu ; aucun code |
-| C6 | TOTP sur accès distant / rôles sensibles | M-AUTH | 0 | À implémenter au P1 |
+| C4 | Auth : sessions révocables + 5 échecs + 1 session active | M-AUTH | 1 | Argon2id + verrouillage + politique de session testés ; NextAuth/session DB à brancher |
+| C5 | RBAC en base, guard serveur, refus testés par rôle | M-RBAC | 1 | Matrice pure + tests ; persistance DB et guards serveur à faire |
+| C6 | TOTP sur accès distant / rôles sensibles | M-AUTH | 1 | TOTP RFC 6238 + politique par rôle testés ; flux UI/DB à faire |
 | C7 | Journal d'audit ajout seul (déclencheurs) | M-AUDIT | 0 | Schéma prévu ; aucun code |
 | C8 | Secrets hors Git + `.env.example` + rotation | M-SEC | 2 | `.env.example` placeholders, `.gitignore` ; rotation non planifiée |
 | C9 | Headers HSTS/CSP + rate limiting | M-SEC | 0 | À implémenter au P1 |
@@ -26,11 +26,11 @@ Notation 0 = absent · 1 = ébauche · 2 = partiel/non vérifié · 3 = complet 
 | C12 | Connecteur Genesis (context, status, gates, SSO, webhooks) | M-GENESIS | 1 | Connecteur préparé (types/health) ; gates/SSO/webhooks à implémenter |
 | C13 | Plan officiel `PLAN_DEFINITIONS` uniquement | M-BILLING | 1 | Aucune grille locale ; mapping à valider (ADR-006) |
 | C14 | Sauvegarde quotidienne + test de restauration prouvé | M-BACKUP | 0 | À mettre en place au P1 |
-| C15 | CI `main` + livraison `main`/`preview` alignées | M-CICD | 1 | `ci.yml` copié ; dépôt GitHub non créé, branches non poussées |
+| C15 | CI `main` + livraison `main`/`preview` alignées | M-CICD | 1 | Dépôt privé + `main`/`preview` alignés (`14d1b47`) ; CI bloquée par la facturation GitHub Actions |
 | C16 | Hébergement conforme ToS (Vercel Pro si facturé) | M-CICD | 0 | Aucun déploiement ; Vercel Pro avant facturation |
 | C17 | Migrations append-only + sauvegarde pré-migration | M-BACKUP/M-DB | 1 | Schéma 31 tables + migrations `0000` et `0001_rls` ; sauvegarde pré-migration non branchée |
 | C18 | Aucune suppression physique de données métier | M-SEC | 2 | Règle projet ; aucun modèle de données encore |
-| C19 | Isolation tenant (RLS deny-by-default) vérifiée | M-TENANT | 1 | `tenant_id` sur les tables métier + policies RLS et triggers dans `0001_rls.sql` ; non appliqué/testé sur une base |
+| C19 | Isolation tenant (RLS deny-by-default) vérifiée | M-TENANT | 1 | `tenant_id` + policies RLS + triggers dans `0001_rls.sql` + script `check-rls.ts` ; non exécuté sur une base |
 | C20 | Import/Export avec aperçu + lot annulable | M-IO | 0 | À planifier |
 | C21 | Impression A4 + ticket 58/80 + DUPLICATA | M-PRINT | 0 | Reçus/PDF à planifier |
 | C22 | Assistant d'installation (M-ONBOARD) complet | M-ONBOARD | 0 | À planifier |

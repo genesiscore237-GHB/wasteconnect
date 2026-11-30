@@ -16,8 +16,8 @@
 | P0-06 | CDC maître désigné | ADR-001 | FAIT | `01_CAHIER_DES_CHARGES_FONCTIONNEL.md` |
 | P0-07 | ADR de cadrage | Charte §11 | FAIT | ADR-001→012 dans `DECISIONS.md` |
 | P0-08 | Registre des questions ouvertes | `00_INSTRUCTIONS` §4 | FAIT | `QUESTIONS.md` Q-001→Q-030 |
-| P0-09 | Dépôt Git local + branches `main`/`preview` | Charte §8 | EN COURS | `git init` à faire |
-| P0-10 | Dépôt GitHub privé + CI verte | Charte §8 | NON COMMENCÉ | Compte `genesiscore237-GHB` disponible |
+| P0-09 | Dépôt Git local + branches `main`/`preview` | Charte §8 | FAIT | `main` et `preview` alignés sur `14d1b47` |
+| P0-10 | Dépôt GitHub privé + CI verte | Charte §8 | BLOQUÉ | Repo privé créé ; jobs CI bloqués par la facturation GitHub Actions |
 | P0-11 | Identité Genesis (solution, verticale, CUS/ENT, jeton) | Charte §6 | EN COURS | PR #2 ouverte ; enregistrement DB bloqué par validation humaine |
 | P0-12 | PR `genesis-core` verticale `dechets` | Charte §6.1 | FAIT | PR #2 : https://github.com/genesiscore237-GHB/genesis-core/pull/2 (non mergée) |
 | P0-13 | Maquettes des 3 espaces validées | CDC §12 | NON COMMENCÉ | À produire au P1 |
@@ -31,14 +31,16 @@
 | P1-02 | Contrats Zod partagés | Charte §3 | FAIT | `packages/contracts/src/index.ts` |
 | P1-03 | Machines à états et règles pures | `02_REFERENTIEL_METIER` | FAIT | `packages/domain/src/*` + 25 tests |
 | P1-04 | RBAC pur + permissions | Charte §5 | FAIT | `packages/rbac/src/index.ts` + 7 tests |
-| P1-05 | Politiques auth (mot de passe, verrouillage, session) | Charte §5 | FAIT | `packages/auth/src/*` + 10 tests |
+| P1-05 | Politiques auth (mot de passe, verrouillage, session) | Charte §5 | FAIT | `packages/auth/src/*` + Argon2id/TOTP, 19 tests |
 | P1-06 | Connecteur Genesis (contexte, gates) | Charte §6 | FAIT | `packages/genesis-connector/src/*` + 9 tests |
 | P1-07 | Schéma PostgreSQL/Drizzle 31 tables | Charte §3 | FAIT | `packages/db/src/schema.ts` |
 | P1-08 | Migrations append-only + RLS/triggers | Charte §5/§7 | FAIT (code) | `packages/db/drizzle/0000_spotty_scourge.sql`, `0001_rls.sql` |
 | P1-09 | Application Next.js + health/status/tRPC | Charte §3 | FAIT (socle) | `apps/web` ; build vert |
-| P1-10 | Tests unitaires exécutés | Charte §3 | FAIT | 51 tests Vitest verts |
+| P1-10 | Tests unitaires exécutés | Charte §3 | FAIT | 60 tests Vitest verts |
 | P1-11 | CI locale (lint/typecheck/test/build) | Charte §8 | FAIT | commandes vertes le 30/11/2026 |
-| P1-12 | CI GitHub + `main`/`preview` | Charte §8 | EN COURS | Dépôt à créer |
+| P1-12 | CI GitHub + `main`/`preview` | Charte §8 | BLOQUÉ | Dépôt et workflow prêts ; jobs bloqués par la facturation GitHub Actions |
+| P1-16 | Seed RBAC idempotent | Charte §5 | FAIT (code) | `packages/db/scripts/seed.ts` ; à exécuter sur base |
+| P1-17 | Vérifications immutabilité + RLS | Charte §5/§7 | FAIT (code) | `check-immutability.ts`, `check-rls.ts` ; à exécuter sur base |
 | P1-13 | Auth NextAuth + session DB réelle | Charte §5 | NON COMMENCÉ | Politiques pures seulement |
 | P1-14 | RBAC persisté + guards serveur | Charte §5 | NON COMMENCÉ | Modèle DB prêt, guards à faire |
 | P1-15 | RLS appliquée et testée sur base | ADR-004 | NON COMMENCÉ | Nécessite une base |
