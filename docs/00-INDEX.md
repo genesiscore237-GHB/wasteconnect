@@ -11,6 +11,7 @@
 | `04_AUDIT_ENVIRONNEMENT_EXISTANT.md` | Audit du point de départ |
 | `05_PLAN_IMPLEMENTATION.md` | Plan détaillé P0→P5 |
 | `docs/06-RECADRAGE-SAAS.md` | **Avenant SaaS 01/12/2026** : vision, profils, organisations, offres, abonnements, paiements, droits, ordre |
+| `docs/07-RECADRAGE-TERRITORIAL.md` | **Avenant territorial 01/12/2026** : besoins/offres, zones, matching, propositions, accords, matières, transport, MVP |
 | `cdc.md` | Annexe technique détaillée (subordonnée, ADR-001) |
 | `README.md` | Identité, démarrage, stack |
 | `AGENTS.md` | Règles projet pour les agents |

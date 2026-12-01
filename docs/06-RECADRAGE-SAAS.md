@@ -10,6 +10,12 @@
 > avenant. Le CDC `01_...` reste la base opérationnelle de la collecte ; cet
 > avenant devient la référence de la couche SaaS après validation. En cas de
 > conflit non tranché, la décision humaine prévaut.
+>
+> **Relation avec l'avenant territorial** : `docs/07-RECADRAGE-TERRITORIAL.md`
+> définit le réseau de besoins/offres, les zones, le matching, les propositions,
+> les accords et les transactions matières/transport. La mise en relation
+> structurée bidirectionnelle est incluse dans le MVP ; la marketplace complète
+> (stocks, lots complexes, négociation avancée) reste une évolution.
 
 **Légende des marqueurs** :
 
@@ -416,7 +422,8 @@ automatiquement de tous les pouvoirs.
 2. Commission ou frais de service par collecte/mission.
 3. Options premium (rapports, multi-sites, priorité, analytics).
 4. Partenariats contractuels.
-5. Plus tard : marketplace de matières, valorisation.
+5. Plus tard : marketplace complète de matières, stocks/lots complexes,
+   valorisation (le matching structuré est traité dans `docs/07`).
 
 ### 6.4 Concepts et cycle de vie
 

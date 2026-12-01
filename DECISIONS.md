@@ -338,3 +338,29 @@ CDC actuel et contredit partiellement ADR-004 (mono-opérateur) et ADR-006
 - Les documents 00→05 devront être alignés après arbitrage.
 - Les modules opérationnels existants sont conservés mais re-scopés par
   organisation/profil.
+
+---
+
+## ADR-017 — Moteur territorial de mise en relation
+
+**Date** : 01/12/2026 · **Statut** : À DÉCIDER
+
+**Contexte** : le CDC initial exclut la marketplace, la négociation et les lots
+du MVP. La vision du porteur fait de WasteConnect un réseau territorial de
+besoins et de solutions, avec publications, matching, propositions, accords et
+transactions matières/transport. Cette vision contredit `01_CDC §6.2` et
+`cdc.md §2.2`.
+
+**Décision proposée** :
+- Enregistrer le moteur territorial dans `docs/07-RECADRAGE-TERRITORIAL.md`.
+- Inclure au MVP la mise en relation structurée bidirectionnelle (T1→T6), avec
+  propositions simples et paiements manuels.
+- Reporter la marketplace complète, les stocks/lots complexes, la négociation
+  avancée et les types T7→T9.
+- Valider les décisions T1→T15 avant toute implémentation.
+
+**Conséquences** :
+- Révision de `01_CDC §6.2`, `cdc.md §2.2` et `cdc.md §15`.
+- Nouvelles entités : publications, matches, intérêts, propositions, accords,
+  matières, lots, transports, capacités, prix.
+- Aucun code territorial avant validation de l'avenant.

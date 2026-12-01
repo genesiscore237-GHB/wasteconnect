@@ -19,6 +19,15 @@
 > opérations → renouvellement/suspension**. En cas de conflit sur cette couche,
 > l'avenant prévaut après validation par le porteur. **Aucun code SaaS avant
 > cette validation.**
+>
+> **Avenant territorial du 01/12/2026** : le moteur de mise en relation
+> territoriale — besoins/offres structurés, zones d'activité, matching,
+> propositions, accords, matières, transport, réception — est défini dans
+> `docs/07-RECADRAGE-TERRITORIAL.md`. La mise en relation structurée
+> bidirectionnelle est incluse dans le MVP ; la marketplace complète
+> (stocks, lots complexes, négociation avancée) reste une évolution. La clause
+> §6.2 excluant la marketplace, la négociation et les lots est donc révisée par
+> cet avenant après validation. **Aucun code territorial avant validation.**
 
 ------------------------------------------------------------------------
 

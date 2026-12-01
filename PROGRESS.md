@@ -12,10 +12,12 @@
 >
 > Dernière mise à jour : 01/12/2026 (P1d.4 + avenant SaaS à valider).
 >
-> **Recadrage SaaS (01/12/2026)** : la vision produit est en cours de
-> validation dans `docs/06-RECADRAGE-SAAS.md` (profils, organisations, offres,
-> abonnements, paiements d'accès, moteur de droits). Aucun module SaaS nouveau
-> ne doit démarrer avant validation des décisions D1→D16.
+> **Recadrages SaaS et territorial (01/12/2026)** : la vision produit est en
+> cours de validation dans `docs/06-RECADRAGE-SAAS.md` (profils, organisations,
+> offres, abonnements, paiements d'accès, moteur de droits) et
+> `docs/07-RECADRAGE-TERRITORIAL.md` (besoins/offres, zones, matching,
+> propositions, accords, matières, transport). Aucun module SaaS ou territorial
+> nouveau ne doit démarrer avant validation des décisions D1→D16 et T1→T15.
 
 ## P0 — Cadrage et fondations documentaires
 

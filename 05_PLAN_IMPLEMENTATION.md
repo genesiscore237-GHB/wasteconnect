@@ -10,9 +10,10 @@
 
 ---
 
-> **Recadrage SaaS (01/12/2026)** : l'ordre ci-dessous est suspendu à la
-> validation de `docs/06-RECADRAGE-SAAS.md`. La couche identité/organisations/
-> offres/abonnements/paiements d'accès doit précéder les modules métier.
+> **Recadrages SaaS et territorial (01/12/2026)** : l'ordre ci-dessous est
+> suspendu à la validation de `docs/06-RECADRAGE-SAAS.md` et
+> `docs/07-RECADRAGE-TERRITORIAL.md`. La couche identité/organisations/
+> activités/territoires/publications/matching doit précéder les modules métier.
 
 ## 1. Principe directeur
 

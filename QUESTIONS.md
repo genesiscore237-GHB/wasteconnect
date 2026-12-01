@@ -48,6 +48,7 @@
 | Q-033 | 30/11/2026 | Les photos de demande sont-elles obligatoires au MVP ? | Oui / non | Non au MVP ; preuves de collecte prioritaires | |
 | Q-034 | 01/12/2026 | Le RBAC runtime doit-il lire rôles/permissions en base et supporter le cumul de rôles (CDC §5.6) ? | A. DB-backed + multi-rôle maintenant / B. DB-backed mono-rôle / C. Statique mono-rôle assumé | A, avant P1e — voir `docs/AUDITS/2026-12-01-RBAC-RUNTIME.md` | **A validée le 01/12/2026 — implémentée P1d.4** |
 | Q-035 | 01/12/2026 | Valider le recadrage SaaS et les décisions D1→D16 | Oui / Oui avec modifications / Non | Voir `docs/06-RECADRAGE-SAAS.md` §13 | |
+| Q-036 | 01/12/2026 | Valider le moteur territorial et les décisions T1→T15 | Oui / Oui avec modifications / Non | Voir `docs/07-RECADRAGE-TERRITORIAL.md` §18 | |
 
 ## 3. Points bloquants avant production
 

@@ -16,7 +16,7 @@ Composante de l'écosystème **Genesis Core**, construite selon la
 | Profil | **SaaS** (Vercel + PostgreSQL Supabase/Neon) — pas de profil Edge, pas de mode hors ligne métier |
 | Devise / locale | FCFA sans centimes, français, `Africa/Douala` |
 | Plan | `PLAN_DEFINITIONS` uniquement — mapping à valider (voir `DECISIONS.md` ADR-006) |
-| Statut | **P1d.4 — clients CDC, demandes/devis, RLS runtime, RBAC DB-backed et multi-rôle** (missions à venir). **Recadrage SaaS en cours de validation : voir `docs/06-RECADRAGE-SAAS.md`.** |
+| Statut | **P1d.4 — clients CDC, demandes/devis, RLS runtime, RBAC DB-backed et multi-rôle** (missions à venir). **Recadrages SaaS et territorial en cours de validation : voir `docs/06-RECADRAGE-SAAS.md` et `docs/07-RECADRAGE-TERRITORIAL.md`.** |
 
 ## Périmètre produit
 
@@ -40,6 +40,7 @@ explicitement, sans faux succès ni double soumission.
 | `04_AUDIT_ENVIRONNEMENT_EXISTANT.md` | Audit du point de départ (docs-only) |
 | `05_PLAN_IMPLEMENTATION.md` | Plan détaillé P0 → P5 |
 | `docs/06-RECADRAGE-SAAS.md` | **Avenant SaaS 01/12/2026** : vision, profils, organisations, offres, abonnements, paiements, droits, ordre |
+| `docs/07-RECADRAGE-TERRITORIAL.md` | **Avenant territorial 01/12/2026** : besoins/offres, zones, matching, propositions, accords, matières, transport, MVP |
 | `docs/AUTH-SETUP.md` | NextAuth, sessions, Argon2id, TOTP, tests auth/RBAC |
 | `docs/DB-SETUP.md` | Migrations, seed RBAC, vérifications immutabilité/RLS |
 | `docs/CDC-TRACEABILITY.md` | Matrice exigence CDC → code → preuve → statut |

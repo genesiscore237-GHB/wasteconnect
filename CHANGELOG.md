@@ -207,6 +207,17 @@ Suite à l'écart CDC du module Clients, mise en place d'un processus obligatoir
 - Registre D1→D16 des décisions à arbitrer ; ADR-016 (statut À DÉCIDER).
 - Aucun code modifié. Livrable : `docs/06-RECADRAGE-SAAS.md`.
 
+## [P1d.6] — 01/12/2026 — Avenant territorial
+
+- Enregistrement du moteur territorial : besoins/offres, zones d'activité,
+  matching, propositions, accords, matières, transport, réception.
+- Diagnostic : les documents excluaient la marketplace, la négociation et les
+  lots du MVP ; la nouvelle vision en fait le cœur du produit.
+- Proposition de MVP bidirectionnel T1→T6, avec marketplace complète et
+  négociation avancée reportées.
+- Registre T1→T15 ; ADR-017 (statut À DÉCIDER).
+- Aucun code modifié. Livrable : `docs/07-RECADRAGE-TERRITORIAL.md`.
+
 ## État actuel
 
 - Socle P1b/P1c/P1d livré et testé : auth, sessions, RLS, référentiels, clients,
