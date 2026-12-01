@@ -1,8 +1,8 @@
 # Audit — RBAC runtime vs CDC (cumul de rôles et source de vérité)
 
-**Date** : 01/12/2026  
-**Statut** : Constat — décision requise (Q-034)  
-**Sévérité** : Moyenne à élevée (conformité CDC + risque de rework)  
+**Date** : 01/12/2026
+**Statut** : **Corrigé** — Q-034 option A validée puis implémentée (P1d.4)
+**Sévérité** : Moyenne à élevée (conformité CDC + risque de rework)
 **Détecté par** : audit du chaînage session → permission → RLS
 
 ---
@@ -16,7 +16,8 @@ la matrice statique `ROLE_PERMISSIONS`**, pas les tables `roles`,
 ou organisation **puisse cumuler plusieurs rôles** ; le runtime ne lit qu'un
 seul champ `users.role`.
 
-Aucun code n'a été modifié par cet audit. La décision est portée par Q-034.
+Le constat initial n'a modifié aucun code. La correction a été validée
+(Q-034 option A) puis implémentée le 01/12/2026 — voir §8.
 
 ---
 
@@ -112,4 +113,22 @@ Option **A**, avant P1e, car :
 
 ## 7. Décision
 
-Q-034 dans `QUESTIONS.md`. Aucun code ne doit être écrit avant la décision.
+Q-034 option A validée le 01/12/2026.
+
+---
+
+## 8. Correction appliquée
+
+- Migration `0004_rbac_multirole.sql` : backfill `user_roles` depuis `users.role`,
+  RLS sur `user_roles` et `role_permissions`.
+- `apps/web/src/server/auth/authorization.ts` : `loadAuthorization` lit
+  `users.role` + `user_roles` et les permissions `role_permissions`.
+- `authenticateCredentials` et `validateSession` chargent l'autorisation ;
+  `NO_ROLE` / `role_missing` refusent les comptes sans rôle.
+- `permissionProcedure` vérifie `ctx.permissions` (base), plus la matrice statique.
+- UI back-office : union des rôles, libellés multiples.
+- `check-rbac` : union client+support, retrait de rôle/permission sans reconnexion,
+  restauration de l'état du seed.
+- `check-rls` : isolation `user_roles` / `role_permissions`.
+- Preuves : 82 tests, auth/rbac/modules/db:check, build, E2E HTTP sur base neuve ;
+  voir `docs/VALIDATION-DB-2026-12-01.md`.

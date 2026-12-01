@@ -59,12 +59,12 @@ annulation complète et portail client sont hors périmètre actuel.
 
 | ID | Exigence | Source | Code / données | Preuve | Statut |
 |---|---|---|---|---|---|
-| AUTH-CDC-01 | Cumul de plusieurs rôles | CDC §5.6 | `users.role` mono-rôle ; `user_roles` non lu au runtime | Audit 01/12/2026 | **Non conforme** |
-| AUTH-CDC-02 | RBAC lu en base au runtime | Charte §5 / AUTH-06 | `ROLE_PERMISSIONS` statique | Audit 01/12/2026 | **Partiel** |
+| AUTH-CDC-01 | Cumul de plusieurs rôles | CDC §5.6 | `users.role` + `user_roles` lus par `loadAuthorization` | `check-rbac` (client+support) | Conforme |
+| AUTH-CDC-02 | RBAC lu en base au runtime | Charte §5 / AUTH-06 | `permissionProcedure` sur `role_permissions` | `check-rbac` (retrait de permission) | Conforme |
 | AUTH-CDC-03 | Refus serveur par rôle testé | Charte §5 | `permissionProcedure` | `check-rbac` | Conforme |
 
-**Verdict Auth/RBAC** : guard serveur et isolation tenant conformes ; le modèle
-mono-rôle statique est un écart CDC à arbitrer (Q-034).
+**Verdict Auth/RBAC** : cumul de rôles, permissions en base, refus serveur et
+RLS des tables de liaison conformes (P1d.4, preuve `docs/VALIDATION-DB-2026-12-01.md`).
 
 ---
 

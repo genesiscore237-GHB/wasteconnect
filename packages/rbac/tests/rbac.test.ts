@@ -1,10 +1,13 @@
 import { describe, expect, it } from "vitest";
 import {
   can,
+  canAccessAnyBackoffice,
   canAccessBackoffice,
+  isPermission,
   isRole,
   PermissionDeniedError,
   permissionsFor,
+  permissionsForRoles,
   requirePermission,
 } from "../src/index";
 
@@ -61,5 +64,23 @@ describe("RBAC", () => {
     expect(can("operations", "requests.create.assisted")).toBe(true);
     expect(can("client", "requests.create.assisted")).toBe(false);
     expect(can("client", "requests.create")).toBe(true);
+  });
+
+  it("reconnaît les permissions valides et rejette les autres", () => {
+    expect(isPermission("clients.read")).toBe(true);
+    expect(isPermission("clients.delete")).toBe(false);
+  });
+
+  it("calcule l'union des permissions de plusieurs rôles", () => {
+    const union = permissionsForRoles(["client", "support"]);
+    expect(union).toContain("requests.create");
+    expect(union).toContain("clients.read");
+    expect(union).not.toContain("settings.write");
+  });
+
+  it("autorise le back-office si au moins un rôle est staff", () => {
+    expect(canAccessAnyBackoffice(["client", "support"])).toBe(true);
+    expect(canAccessAnyBackoffice(["client", "collector"])).toBe(false);
+    expect(canAccessAnyBackoffice([])).toBe(false);
   });
 });

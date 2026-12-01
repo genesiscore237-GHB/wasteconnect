@@ -29,22 +29,25 @@ function badRequest(message: string): never {
 
 export const clientsRouter = router({
   list: permissionProcedure("clients.read").query(async ({ ctx }) => {
+    // Drizzle omet la qualification de la table principale dans les sous-requêtes
+    // corrélées ; on force `"clients"."id"` pour éviter l'ambiguïté avec r.id/a.id.
+    const clientIdRef = sql.raw('"clients"."id"');
     const rows = await ctx.db
       .select({
         client: clients,
         requestCount: sql<number>`(
           select count(*)::int from requests r
-          where r.client_id = ${clients.id} and r.tenant_id = ${ctx.tenant.id}
+          where r.client_id = ${clientIdRef} and r.tenant_id = ${ctx.tenant.id}
         )`,
         lastActivityAt: sql<Date | null>`(
           select max(r.created_at) from requests r
-          where r.client_id = ${clients.id} and r.tenant_id = ${ctx.tenant.id}
+          where r.client_id = ${clientIdRef} and r.tenant_id = ${ctx.tenant.id}
         )`,
         zones: sql<string[]>`coalesce((
           select array_agg(distinct sz.name)
           from addresses a
           join service_zones sz on sz.id = a.zone_id
-          where a.client_id = ${clients.id} and a.tenant_id = ${ctx.tenant.id}
+          where a.client_id = ${clientIdRef} and a.tenant_id = ${ctx.tenant.id}
         ), '{}')`,
       })
       .from(clients)

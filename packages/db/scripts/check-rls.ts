@@ -1,7 +1,15 @@
 import "dotenv/config";
-import { sql } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import { createDatabase, withTenant } from "../src/client";
-import { clients, tenants } from "../src/schema";
+import {
+  clients,
+  permissions,
+  rolePermissions,
+  roles,
+  tenants,
+  userRoles,
+  users,
+} from "../src/schema";
 
 /**
  * Vérifie l'isolation RLS : avec `app.tenant_id = A`, on ne voit que les
@@ -24,6 +32,8 @@ let tenantAId: string | null = null;
 let tenantBId: string | null = null;
 let clientAId: string | null = null;
 let clientBId: string | null = null;
+let roleBId: string | null = null;
+let userBId: string | null = null;
 
 try {
   const roleRows = await db.execute(
@@ -89,7 +99,89 @@ try {
       );
     }
 
-    console.log("RLS OK — isolation tenant vérifiée dans les deux sens.");
+    // RBAC : les tables de liaison ne doivent pas fuiter entre tenants.
+    const roleCodeB = `rls-role-${suffix}`;
+    const [roleB] = await withTenant(db, tenantB.id, (tx) =>
+      tx
+        .insert(roles)
+        .values({ tenantId: tenantB.id, code: roleCodeB, name: "RLS Role B" })
+        .returning({ id: roles.id }),
+    );
+    if (!roleB) throw new Error("Rôle B non créé");
+    roleBId = roleB.id;
+
+    const [userB] = await withTenant(db, tenantB.id, (tx) =>
+      tx
+        .insert(users)
+        .values({
+          tenantId: tenantB.id,
+          email: `rls-user-${suffix}@wasteconnect.local`,
+          name: "RLS User B",
+          passwordHash: "not-a-real-hash",
+          role: "client",
+        })
+        .returning({ id: users.id }),
+    );
+    if (!userB) throw new Error("Utilisateur B non créé");
+    userBId = userB.id;
+
+    const [permission] = await db
+      .select({ id: permissions.id })
+      .from(permissions)
+      .where(eq(permissions.code, "clients.read"))
+      .limit(1);
+    if (!permission) throw new Error("Permission clients.read absente");
+
+    await withTenant(db, tenantB.id, async (tx) => {
+      await tx.insert(userRoles).values({ userId: userB.id, roleId: roleB.id });
+      await tx
+        .insert(rolePermissions)
+        .values({ roleId: roleB.id, permissionId: permission.id });
+    });
+
+    const aSeesRoleB = await withTenant(db, tenantA.id, (tx) =>
+      tx.select({ id: roles.id }).from(roles).where(eq(roles.code, roleCodeB)),
+    );
+    const aSeesUserRoleB = await withTenant(db, tenantA.id, (tx) =>
+      tx
+        .select({ userId: userRoles.userId })
+        .from(userRoles)
+        .where(eq(userRoles.userId, userB.id)),
+    );
+    const aSeesRolePermissionB = await withTenant(db, tenantA.id, (tx) =>
+      tx
+        .select({ roleId: rolePermissions.roleId })
+        .from(rolePermissions)
+        .where(eq(rolePermissions.roleId, roleB.id)),
+    );
+    const bSeesUserRole = await withTenant(db, tenantB.id, (tx) =>
+      tx
+        .select({ userId: userRoles.userId })
+        .from(userRoles)
+        .where(eq(userRoles.userId, userB.id)),
+    );
+    const bSeesRolePermission = await withTenant(db, tenantB.id, (tx) =>
+      tx
+        .select({ roleId: rolePermissions.roleId })
+        .from(rolePermissions)
+        .where(eq(rolePermissions.roleId, roleB.id)),
+    );
+
+    if (
+      aSeesRoleB.length > 0 ||
+      aSeesUserRoleB.length > 0 ||
+      aSeesRolePermissionB.length > 0 ||
+      bSeesUserRole.length !== 1 ||
+      bSeesRolePermission.length !== 1
+    ) {
+      throw new Error(
+        `RLS RBAC ÉCHEC — roleB:${aSeesRoleB.length}, userRoleB:${aSeesUserRoleB.length}, rolePermB:${aSeesRolePermissionB.length}, B userRole:${bSeesUserRole.length}, B rolePerm:${bSeesRolePermission.length}`,
+      );
+    }
+
+    console.log(
+      "RLS OK — isolation tenant vérifiée (clients, user_roles, role_permissions).",
+    );
   }
 } finally {
   try {
@@ -101,6 +193,22 @@ try {
     if (clientBId && tenantBId) {
       await withTenant(db, tenantBId, (tx) =>
         tx.execute(sql`delete from clients where id = ${clientBId}`),
+      );
+    }
+    if (userBId && tenantBId) {
+      await withTenant(db, tenantBId, (tx) =>
+        tx.execute(sql`delete from user_roles where user_id = ${userBId}`),
+      );
+      await withTenant(db, tenantBId, (tx) =>
+        tx.execute(sql`delete from users where id = ${userBId}`),
+      );
+    }
+    if (roleBId && tenantBId) {
+      await withTenant(db, tenantBId, (tx) =>
+        tx.execute(sql`delete from role_permissions where role_id = ${roleBId}`),
+      );
+      await withTenant(db, tenantBId, (tx) =>
+        tx.execute(sql`delete from roles where id = ${roleBId}`),
       );
     }
     if (tenantBId) {

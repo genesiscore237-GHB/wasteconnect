@@ -1,4 +1,4 @@
-import { isRole, permissionsFor, ROLE_LABELS } from "@wasteconnect/rbac";
+import { ROLE_LABELS } from "@wasteconnect/rbac";
 import { permissionProcedure, protectedProcedure, publicProcedure, router } from "./trpc";
 import { clientsRouter } from "./routers/clients";
 import { referentialsRouter } from "./routers/referentials";
@@ -22,14 +22,15 @@ export const appRouter = router({
         email: ctx.user.email,
         name: ctx.user.name,
         role: ctx.user.role,
+        roles: ctx.roles,
       },
       tenant: {
         id: ctx.tenant.id,
         code: ctx.tenant.code,
         name: ctx.tenant.name,
       },
-      roleLabel: isRole(ctx.user.role) ? ROLE_LABELS[ctx.user.role] : ctx.user.role,
-      permissions: isRole(ctx.user.role) ? permissionsFor(ctx.user.role) : [],
+      roleLabel: ctx.roles.map((role) => ROLE_LABELS[role]).join(" · "),
+      permissions: ctx.permissions,
       session: {
         id: ctx.dbSession.id,
         expiresAt: ctx.dbSession.expiresAt.toISOString(),

@@ -16,7 +16,7 @@ Composante de l'écosystème **Genesis Core**, construite selon la
 | Profil | **SaaS** (Vercel + PostgreSQL Supabase/Neon) — pas de profil Edge, pas de mode hors ligne métier |
 | Devise / locale | FCFA sans centimes, français, `Africa/Douala` |
 | Plan | `PLAN_DEFINITIONS` uniquement — mapping à valider (voir `DECISIONS.md` ADR-006) |
-| Statut | **P1d.2 — clients conformes CDC, demandes/devis, RLS runtime, audit RBAC en cours** (missions à venir) |
+| Statut | **P1d.4 — clients CDC, demandes/devis, RLS runtime, RBAC DB-backed et multi-rôle** (missions à venir) |
 
 ## Périmètre produit
 
@@ -44,6 +44,10 @@ explicitement, sans faux succès ni double soumission.
 | `docs/CDC-TRACEABILITY.md` | Matrice exigence CDC → code → preuve → statut |
 | `docs/CHECKLIST-MODULE.md` | Checklist D0 → G0 → audit CDC → clôture |
 | `docs/modules/clients/00_D0_CADRAGE.md` | D0 du module Clients |
+| `docs/modules/auth-rbac/00_D0_CADRAGE.md` | D0 du socle Auth/RBAC (multi-rôle) |
+| `docs/modules/auth-rbac/01_G0_PLAN.md` | G0 du socle Auth/RBAC |
+| `docs/AUDITS/2026-12-01-RBAC-RUNTIME.md` | Audit RBAC runtime (corrigé P1d.4) |
+| `docs/VALIDATION-DB-2026-12-01.md` | Preuve RBAC/RLS/E2E |
 | `docs/INCIDENTS/2026-11-30-CLIENT-CDC-GAP.md` | Post-mortem écart CDC clients |
 | `cdc.md` | Annexe technique détaillée (subordonnée au CDC maître, ADR-001) |
 | `DECISIONS.md` | ADR et arbitrages |

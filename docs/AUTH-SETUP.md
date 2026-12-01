@@ -66,6 +66,10 @@ La CI exécute `auth:check`, `rbac:check`, l'immutabilité et la RLS dans le job
   l'exigence au login restent à brancher (C6).
 - Aucune autorisation côté client : les procédures tRPC protégées revalident la
   session en base et les permissions serveur.
+- RBAC runtime : `users.role` + `user_roles` sont chargés à chaque requête ;
+  les permissions effectives viennent de `role_permissions`. Un rôle ajouté ou
+  retiré s'applique sans reconnexion. Un compte sans rôle reconnu est refusé
+  (`role_missing` / `NO_ROLE`).
 
 ## 5. Ce qui n'est pas encore fait
 
@@ -73,4 +77,5 @@ La CI exécute `auth:check`, `rbac:check`, l'immutabilité et la RLS dans le job
 - Réinitialisation de mot de passe.
 - Rate limiting sur `/api/auth/*`.
 - Audit applicatif des connexions/déconnexions (table `audit_logs` prête).
+- UI d'attribution des rôles multiples (ADM-02).
 - Tests E2E Playwright (le test HTTP Node couvre le parcours de base).

@@ -39,6 +39,8 @@ pnpm db:migrate
 
 La migration `0001_rls.sql` active RLS deny-by-default et les triggers
 append-only. Elle doit être appliquée après la migration `0000`.
+La migration `0004_rbac_multirole.sql` backfill `user_roles` puis active la RLS
+sur `user_roles` et `role_permissions`.
 
 ## 3. Seed
 
@@ -68,7 +70,8 @@ pnpm modules:check
 - `check:rls` : un tenant ne doit jamais voir les données d'un autre tenant.
   Le rôle DB ne doit pas avoir `BYPASSRLS` ; sinon le test est invalide.
 - `auth:check` : Argon2, session, révocation, 1 session active, verrouillage.
-- `rbac:check` : admin autorisé, client refusé côté serveur.
+- `rbac:check` : admin autorisé, client refusé, union de rôles, retrait de
+  rôle/permission appliqué sans reconnexion.
 - `modules:check` : CRUD référentiels, audit, refus client.
 
 Détails auth : `docs/AUTH-SETUP.md`.
@@ -81,6 +84,8 @@ Détails auth : `docs/AUTH-SETUP.md`.
 - `authenticateCredentials` résout le tenant par code, puis pose le même contexte
   avant de lire `users`/`sessions`.
 - Les scripts hors tRPC utilisent `withTenant`.
+- `user_roles` et `role_permissions` sont filtrées par des politiques `EXISTS`
+  sur `users`/`roles` (migration `0004`).
 - La CI exécute auth, RBAC, référentiels, demandes et immutabilité avec un rôle
   non-superuser, puis le test d'isolation RLS.
 

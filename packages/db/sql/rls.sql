@@ -32,6 +32,56 @@ ALTER TABLE permissions ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS permissions_read ON permissions;
 CREATE POLICY permissions_read ON permissions FOR SELECT USING (true);
 
+-- Tables de liaison RBAC : policies par EXISTS (pas de tenant_id direct).
+-- Cf. migration 0004_rbac_multirole.sql.
+ALTER TABLE user_roles ENABLE ROW LEVEL SECURITY;
+ALTER TABLE user_roles FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS tenant_isolation ON user_roles;
+CREATE POLICY tenant_isolation ON user_roles
+  USING (
+    EXISTS (
+      SELECT 1 FROM users u
+      WHERE u.id = user_roles.user_id
+        AND u.tenant_id = current_setting('app.tenant_id', true)::uuid
+    )
+    AND EXISTS (
+      SELECT 1 FROM roles r
+      WHERE r.id = user_roles.role_id
+        AND r.tenant_id = current_setting('app.tenant_id', true)::uuid
+    )
+  )
+  WITH CHECK (
+    EXISTS (
+      SELECT 1 FROM users u
+      WHERE u.id = user_roles.user_id
+        AND u.tenant_id = current_setting('app.tenant_id', true)::uuid
+    )
+    AND EXISTS (
+      SELECT 1 FROM roles r
+      WHERE r.id = user_roles.role_id
+        AND r.tenant_id = current_setting('app.tenant_id', true)::uuid
+    )
+  );
+
+ALTER TABLE role_permissions ENABLE ROW LEVEL SECURITY;
+ALTER TABLE role_permissions FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS tenant_isolation ON role_permissions;
+CREATE POLICY tenant_isolation ON role_permissions
+  USING (
+    EXISTS (
+      SELECT 1 FROM roles r
+      WHERE r.id = role_permissions.role_id
+        AND r.tenant_id = current_setting('app.tenant_id', true)::uuid
+    )
+  )
+  WITH CHECK (
+    EXISTS (
+      SELECT 1 FROM roles r
+      WHERE r.id = role_permissions.role_id
+        AND r.tenant_id = current_setting('app.tenant_id', true)::uuid
+    )
+  );
+
 -- Registres append-only : UPDATE/DELETE refusés.
 CREATE OR REPLACE FUNCTION forbid_mutation() RETURNS trigger AS $$
 BEGIN

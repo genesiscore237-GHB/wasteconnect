@@ -14,9 +14,9 @@ Notation 0 = absent · 1 = ébauche · 2 = partiel/non vérifié · 3 = complet 
 |---|---|---|---|---|
 | C1 | Dossier + docs obligatoires présents | — | 3 | `README`, `AGENTS`, `CONFORMITE`, `DECISIONS`, `QUESTIONS`, `PROGRESS`, `CHANGELOG`, `PLAN-IMPLEMENTATION`, `04_AUDIT`, `05_PLAN`, `docs/`, `.env.example` |
 | C2 | Identité enregistrée (solution, CUS-, ENT-, jeton) | M-GENESIS | 0 | Non enregistré ; PR Genesis à préparer, jeton non généré |
-| C3 | Monorepo conforme au template, TS strict, scope npm | M-CICD | 3 | Monorepo pnpm/Turbo, TS strict, scope `@wasteconnect/*` ; typecheck 7/7, 79 tests, build, lint et CI GitHub verts |
+| C3 | Monorepo conforme au template, TS strict, scope npm | M-CICD | 3 | Monorepo pnpm/Turbo, TS strict, scope `@wasteconnect/*` ; typecheck 7/7, 82 tests, build, lint et CI GitHub verts |
 | C4 | Auth : sessions révocables + 5 échecs + 1 session active | M-AUTH | 3 | NextAuth v5 + session DB + 1 active + révocation + verrouillage + Argon2id ; `auth:check` et E2E HTTP |
-| C5 | RBAC en base, guard serveur, refus testés par rôle | M-RBAC | 2 | Guard serveur et refus testés (`rbac:check`), 29 permissions / 6 rôles définis ; **runtime sur matrice statique mono-rôle**, tables `role_permissions`/`user_roles` non lues, cumul de rôles CDC §5.6 absent — audit 01/12/2026, Q-034 |
+| C5 | RBAC en base, guard serveur, refus testés par rôle | M-RBAC | 3 | Guard serveur + `permissionProcedure` lisant `role_permissions` à chaque requête ; cumul `users.role` + `user_roles` ; RLS `user_roles`/`role_permissions` ; `rbac:check` union + retrait immédiat |
 | C6 | TOTP sur accès distant / rôles sensibles | M-AUTH | 1 | TOTP RFC 6238 + politique par rôle testés ; enrollment et exigence au login à faire |
 | C7 | Journal d'audit ajout seul (déclencheurs) | M-AUDIT | 3 | Triggers testés + écritures d'audit référentiels/clients/contacts/adresses/demandes testées |
 | C8 | Secrets hors Git + `.env.example` + rotation | M-SEC | 2 | `.env.example` placeholders, `.gitignore` ; rotation non planifiée |
@@ -37,20 +37,18 @@ Notation 0 = absent · 1 = ébauche · 2 = partiel/non vérifié · 3 = complet 
 | C23 | Profil edge : outbox idempotente + bandeau “arrêtées à” | M-SYNC | — | **Non applicable** : profil SaaS sans hors ligne (ADR-003/009) |
 | C24 | Perf prouvée sur le jeu de charge du CDC | — | 0 | Seuils à définir (Q-018) |
 
-**Score indicatif : 34/72 (C23 non applicable au profil SaaS) — sous le seuil cible 61/72.**
+**Score indicatif : 35/72 (C23 non applicable au profil SaaS) — sous le seuil cible 61/72.**
 Le socle P1b/P1c/P1d (auth, sessions, RLS, back-office, référentiels, clients,
-demandes/devis) est livré et testé. Le RBAC runtime reste partiel (audit
-01/12/2026). Les modules missions, paiements, réclamations, notifications,
-rapports, les sauvegardes, Genesis et le déploiement restent à livrer. Aucun
-critère de sécurité n'est réputé conforme tant que le code et les tests
-correspondants n'existent pas.
+demandes/devis, RBAC DB-backed et multi-rôle) est livré et testé. Les modules
+missions, paiements, réclamations, notifications, rapports, les sauvegardes,
+Genesis et le déploiement restent à livrer. Aucun critère de sécurité n'est
+réputé conforme tant que le code et les tests correspondants n'existent pas.
 
 **Bloquants avant facturation** : C4, C5, C7, C8, C12, C13, C14.
 
-> **Audit RBAC (01/12/2026)** : C5 passe de 3 à 2. Le guard serveur et les refus
-> par rôle sont testés, mais le runtime lit une matrice statique mono-rôle et
-> ignore `role_permissions`/`user_roles`. Détail et plan :
-> `docs/AUDITS/2026-12-01-RBAC-RUNTIME.md`, décision Q-034.
+> **Audit RBAC (01/12/2026)** : C5 repassé à 3 après correction P1d.4.
+> Le runtime lit `user_roles` + `role_permissions` à chaque requête, avec RLS
+> sur les tables de liaison. Preuves : `docs/VALIDATION-DB-2026-12-01.md`.
 
 ## Note — conformité métier CDC
 
@@ -61,7 +59,7 @@ n'est `FAIT` que si toutes ses lignes sont `Conforme`.
 
 ## Prochaines révisions
 
-1. Q-034 : arbitrage RBAC runtime (multi-rôle + base) avant P1e.
+1. P1e : D0 collecteurs/missions, puis implémentation.
 2. Fin P0 : identité Genesis, maquettes, décisions Q-001→Q-020.
 3. Fin P1 : missions, collecteurs, paiements, réclamations, rapports, sauvegardes, Genesis.
 4. Fin P2/P3 : PWA collecteur, application client, tests E2E.

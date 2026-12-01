@@ -175,26 +175,43 @@ Suite à l'écart CDC du module Clients, mise en place d'un processus obligatoir
   `docs/CDC-TRACEABILITY.md`.
 - Aucun code modifié ; décision requise avant P1e.
 
+## [P1d.4] — 01/12/2026 — RBAC DB-backed et cumul de rôles
+
+- **Source de vérité runtime** : `loadAuthorization` lit `users.role` +
+  `user_roles` et les permissions `role_permissions` à chaque requête protégée.
+- **Cumul de rôles** : `permissionProcedure` vérifie l'union des permissions ;
+  un rôle ajouté/retiré s'applique sans reconnexion.
+- **Refus par défaut** : `NO_ROLE` au login et `role_missing` en session si aucun
+  rôle reconnu.
+- **Migration** `0004_rbac_multirole.sql` : backfill `user_roles` depuis
+  `users.role`, RLS `user_roles` / `role_permissions`.
+- **UI** : libellés multi-rôles et back-office sur l'union des rôles.
+- **Bug corrigé** : `clients.list` qualifie `"clients"."id"` dans les sous-requêtes
+  corrélées (ambiguïté PostgreSQL `id`).
+- **Tests** : `rbac:check` couvre union, retrait de rôle, retrait de permission et
+  restauration ; `check-rls` couvre `user_roles`/`role_permissions` ; **82 tests**
+  unitaires ; auth/modules/build/E2E verts.
+- Preuve : `docs/VALIDATION-DB-2026-12-01.md`.
+
 ## État actuel
 
 - Socle P1b/P1c/P1d livré et testé : auth, sessions, RLS, référentiels, clients,
-  demandes et devis (back-office).
-- `CONFORMITE.md` : score indicatif **34/72**, sous le seuil cible 61/72
+  demandes et devis (back-office), RBAC DB-backed et multi-rôle.
+- `CONFORMITE.md` : score indicatif **35/72**, sous le seuil cible 61/72
   (les modules métier sont suivis dans `PROGRESS.md`, pas dans la grille).
 - **Clients alignés sur le CDC** : 7 types, téléphone obligatoire, contacts,
   lieux, historique et snapshot de demande.
-- **RBAC runtime partiel** : guard serveur et refus testés, mais matrice statique
-  mono-rôle et tables de rôles non lues (audit 01/12/2026, Q-034).
+- **RBAC conforme** : rôles et permissions lus en base, cumul de rôles, RLS des
+  tables de liaison (P1d.4).
 - **Processus CDC-first** : D0 + matrice de traçabilité + checklist obligatoires
   pour chaque module.
-- Prochaine étape : arbitrage **Q-034 (RBAC)**, puis P1e — **D0
-  collecteurs/missions avant tout code**.
+- Prochaine étape : P1e — **D0 collecteurs/missions avant tout code**.
 
 ## Non fait / bloqué
 
-- RBAC DB-backed et cumul de rôles (Q-034, audit 01/12/2026).
 - TOTP au login (module prêt, enrollment à brancher).
 - Réinitialisation de mot de passe, rate limiting auth, audit applicatif des connexions.
+- UI d'attribution des rôles multiples (ADM-02).
 - Photos de demande, carnet d'adresses client, portail client.
 - Collecteurs, missions/affectations, preuves, réception.
 - Paiements, réclamations, notifications, rapports.

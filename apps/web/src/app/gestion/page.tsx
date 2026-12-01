@@ -1,9 +1,11 @@
+import { ROLE_LABELS } from "@wasteconnect/rbac";
 import { requireSession } from "@/server/auth/guard";
 
 export const dynamic = "force-dynamic";
 
 export default async function DashboardPage() {
-  const { user, tenant, session } = await requireSession();
+  const { user, tenant, session, roles } = await requireSession();
+  const roleLabel = roles.map((role) => ROLE_LABELS[role]).join(" · ");
 
   return (
     <div className="flex flex-col gap-6">
@@ -24,7 +26,7 @@ export default async function DashboardPage() {
         </article>
         <article className="rounded-xl border border-line bg-surface p-5">
           <p className="text-xs font-semibold uppercase tracking-wide text-muted">Rôle</p>
-          <p className="mt-2 text-lg font-semibold text-ink">{user.role}</p>
+          <p className="mt-2 text-lg font-semibold text-ink">{roleLabel}</p>
           <p className="text-sm text-muted">Permissions vérifiées côté serveur</p>
         </article>
         <article className="rounded-xl border border-line bg-surface p-5">

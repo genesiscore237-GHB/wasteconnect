@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { canAccessBackoffice, isRole, ROLE_LABELS } from "@wasteconnect/rbac";
+import { canAccessAnyBackoffice, ROLE_LABELS } from "@wasteconnect/rbac";
 import { requireSession } from "@/server/auth/guard";
 import { TRPCProvider } from "@/trpc/client";
 import { Toaster } from "@/components/toaster";
@@ -26,13 +26,13 @@ export default async function GestionLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const { user, tenant } = await requireSession();
+  const { user, tenant, roles } = await requireSession();
 
-  if (!isRole(user.role) || !canAccessBackoffice(user.role)) {
+  if (!canAccessAnyBackoffice(roles)) {
     redirect("/");
   }
 
-  const roleLabel = ROLE_LABELS[user.role];
+  const roleLabel = roles.map((role) => ROLE_LABELS[role]).join(" · ");
 
   return (
     <TRPCProvider>

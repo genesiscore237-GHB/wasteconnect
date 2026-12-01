@@ -1,7 +1,7 @@
 import { sql } from "drizzle-orm";
 import { initTRPC, TRPCError } from "@trpc/server";
 import superjson from "superjson";
-import { can, isRole, type Permission } from "@wasteconnect/rbac";
+import type { Permission } from "@wasteconnect/rbac";
 import { getDb } from "../db";
 import { validateSession } from "../auth/session";
 import type { Context } from "./context";
@@ -52,17 +52,21 @@ export const protectedProcedure = t.procedure.use(async ({ ctx, next }) => {
         user: result.user,
         tenant: result.tenant,
         dbSession: result.session,
+        roles: result.roles,
+        permissions: result.permissions,
+        primaryRole: result.primaryRole,
       },
     });
   });
 });
 
 /**
- * Procédure avec permission explicite. Le refus est serveur, jamais uniquement UI.
+ * Procédure avec permission explicite. La permission est lue en base pour les
+ * rôles effectifs (users.role + user_roles), jamais depuis le client.
  */
 export const permissionProcedure = (permission: Permission) =>
   protectedProcedure.use(({ ctx, next }) => {
-    if (!isRole(ctx.user.role) || !can(ctx.user.role, permission)) {
+    if (!ctx.permissions.includes(permission)) {
       throw new TRPCError({
         code: "FORBIDDEN",
         message: `Permission refusée : ${permission}`,

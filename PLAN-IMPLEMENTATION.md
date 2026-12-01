@@ -17,7 +17,7 @@ Depuis l'incident CDC du 30/11/2026 (voir `docs/INCIDENTS/2026-11-30-CLIENT-CDC-
 6. **Clôture** : `CONFORME CDC` puis `FAIT`, CI verte, preuves SHAs.
 
 Aucun module ne démarre sans D0. Le prochain est **Collecteurs & missions**,
-après arbitrage RBAC (Q-034).
+Q-034 (RBAC) étant validé et livré en P1d.4.
 
 ## Phase P0 — Cadrage et fondations (quasi clos — 3 points ouverts)
 

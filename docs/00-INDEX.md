@@ -22,8 +22,11 @@
 | `docs/CDC-TRACEABILITY.md` | Matrice exigence CDC → code → preuve → statut |
 | `docs/CHECKLIST-MODULE.md` | Checklist D0 → G0 → audit CDC → clôture |
 | `docs/modules/clients/00_D0_CADRAGE.md` | D0 du module Clients |
+| `docs/modules/auth-rbac/00_D0_CADRAGE.md` | D0 du socle Auth/RBAC (multi-rôle) |
+| `docs/modules/auth-rbac/01_G0_PLAN.md` | G0 du socle Auth/RBAC |
 | `docs/INCIDENTS/2026-11-30-CLIENT-CDC-GAP.md` | Post-mortem écart CDC clients |
-| `docs/AUDITS/2026-12-01-RBAC-RUNTIME.md` | Audit RBAC runtime (cumul de rôles, source de vérité) |
+| `docs/AUDITS/2026-12-01-RBAC-RUNTIME.md` | Audit RBAC runtime (corrigé en P1d.4) |
+| `docs/VALIDATION-DB-2026-12-01.md` | Preuve RBAC multi-rôle, RLS et E2E |
 
 ## Docs d'intégration du template
 

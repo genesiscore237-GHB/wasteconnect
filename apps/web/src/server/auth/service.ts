@@ -9,6 +9,8 @@ import {
   registerFailure,
   verifySecret,
 } from "@wasteconnect/auth";
+import type { Permission, Role } from "@wasteconnect/rbac";
+import { loadAuthorization } from "./authorization";
 
 /**
  * Authentification credentials — service serveur unique, testable sans NextAuth.
@@ -33,7 +35,8 @@ export interface AuthInput {
 export type AuthFailureReason =
   | "INVALID_CREDENTIALS"
   | "LOCKED"
-  | "INACTIVE";
+  | "INACTIVE"
+  | "NO_ROLE";
 
 export type AuthResult =
   | {
@@ -42,6 +45,8 @@ export type AuthResult =
       user: typeof users.$inferSelect;
       session: typeof sessions.$inferSelect;
       sessionToken: string;
+      roles: Role[];
+      permissions: Permission[];
     }
   | {
       ok: false;
@@ -98,6 +103,12 @@ export async function authenticateCredentials(input: AuthInput): Promise<AuthRes
       };
     }
 
+    // Un compte sans rôle reconnu ne doit pas obtenir de session.
+    const authorization = await loadAuthorization(tx, user);
+    if (!authorization) {
+      return { ok: false, reason: "NO_ROLE" };
+    }
+
     const sessionToken = generateSessionToken();
     const tokenHash = hashSessionToken(sessionToken);
     const expiresAt = new Date(
@@ -129,6 +140,14 @@ export async function authenticateCredentials(input: AuthInput): Promise<AuthRes
 
     if (!session) throw new Error("Session non créée");
 
-    return { ok: true, tenant, user, session, sessionToken };
+    return {
+      ok: true,
+      tenant,
+      user,
+      session,
+      sessionToken,
+      roles: authorization.roles,
+      permissions: authorization.permissions,
+    };
   });
 }

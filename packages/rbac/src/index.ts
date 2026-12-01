@@ -144,12 +144,24 @@ export function isRole(value: string): value is Role {
   return (ROLES as readonly string[]).includes(value);
 }
 
+export function isPermission(value: string): value is Permission {
+  return (PERMISSIONS as readonly string[]).includes(value);
+}
+
 export function canAccessBackoffice(role: Role): boolean {
   return BACKOFFICE_ROLES.includes(role);
 }
 
+export function canAccessAnyBackoffice(roles: readonly Role[]): boolean {
+  return roles.some((role) => canAccessBackoffice(role));
+}
+
 export function permissionsFor(role: Role): readonly Permission[] {
   return ROLE_PERMISSIONS[role];
+}
+
+export function permissionsForRoles(roles: readonly Role[]): readonly Permission[] {
+  return [...new Set(roles.flatMap((role) => ROLE_PERMISSIONS[role]))];
 }
 
 export function can(role: Role, permission: Permission): boolean {

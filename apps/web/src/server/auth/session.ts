@@ -2,6 +2,8 @@ import { and, eq, isNull } from "drizzle-orm";
 import type { Database, Transaction } from "@wasteconnect/db";
 import { sessions, tenants, users } from "@wasteconnect/db";
 import { DEFAULT_SESSION_POLICY, sessionTokenMatches } from "@wasteconnect/auth";
+import type { Permission, Role } from "@wasteconnect/rbac";
+import { loadAuthorization } from "./authorization";
 
 /**
  * Validation serveur d'une session à chaque accès protégé.
@@ -21,6 +23,9 @@ export type SessionValidation =
       user: typeof users.$inferSelect;
       tenant: typeof tenants.$inferSelect;
       session: typeof sessions.$inferSelect;
+      roles: Role[];
+      permissions: Permission[];
+      primaryRole: Role;
     }
   | { ok: false; reason: string };
 
@@ -63,6 +68,11 @@ export async function validateSession(
     return { ok: false, reason: "token_version_mismatch" };
   }
 
+  const authorization = await loadAuthorization(db, row.user);
+  if (!authorization) {
+    return { ok: false, reason: "role_missing" };
+  }
+
   // Mise à jour throttlée : évite une écriture à chaque requête.
   if (now.getTime() - row.session.lastSeenAt.getTime() > 5 * 60_000) {
     await db
@@ -71,7 +81,15 @@ export async function validateSession(
       .where(eq(sessions.id, row.session.id));
   }
 
-  return { ok: true, user: row.user, tenant: row.tenant, session: row.session };
+  return {
+    ok: true,
+    user: row.user,
+    tenant: row.tenant,
+    session: row.session,
+    roles: authorization.roles,
+    permissions: authorization.permissions,
+    primaryRole: authorization.primaryRole,
+  };
 }
 
 export async function revokeSession(
