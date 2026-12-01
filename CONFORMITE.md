@@ -10,6 +10,12 @@ Notation 0 = absent · 1 = ébauche · 2 = partiel/non vérifié · 3 = complet 
 > Le seuil interne retenu est provisoirement **61/72**, en attendant l'alignement
 > officiel (voir `DECISIONS.md` ADR-010).
 
+> **Recadrage SaaS (01/12/2026)** : la grille C1→C24 couvre le socle technique
+> et les opérations, pas encore la couche SaaS (profils, organisations, offres,
+> abonnements, paiements d'accès, entitlements). Voir
+> `docs/06-RECADRAGE-SAAS.md`. Aucun critère SaaS n'est réputé conforme avant
+> validation et implémentation.
+
 | # | Critère | Module | Note | Preuve / écart |
 |---|---|---|---|---|
 | C1 | Dossier + docs obligatoires présents | — | 3 | `README`, `AGENTS`, `CONFORMITE`, `DECISIONS`, `QUESTIONS`, `PROGRESS`, `CHANGELOG`, `PLAN-IMPLEMENTATION`, `04_AUDIT`, `05_PLAN`, `docs/`, `.env.example` |

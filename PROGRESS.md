@@ -10,7 +10,12 @@
 > une validation D0. Voir `docs/CHECKLIST-MODULE.md` et
 > `docs/INCIDENTS/2026-11-30-CLIENT-CDC-GAP.md`.
 >
-> Dernière mise à jour : 01/12/2026 (P1d.4 — RBAC DB-backed et multi-rôle).
+> Dernière mise à jour : 01/12/2026 (P1d.4 + avenant SaaS à valider).
+>
+> **Recadrage SaaS (01/12/2026)** : la vision produit est en cours de
+> validation dans `docs/06-RECADRAGE-SAAS.md` (profils, organisations, offres,
+> abonnements, paiements d'accès, moteur de droits). Aucun module SaaS nouveau
+> ne doit démarrer avant validation des décisions D1→D16.
 
 ## P0 — Cadrage et fondations documentaires
 

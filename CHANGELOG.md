@@ -194,6 +194,19 @@ Suite à l'écart CDC du module Clients, mise en place d'un processus obligatoir
 - Preuve : `docs/VALIDATION-DB-2026-12-01.md`.
 - CI `quality` + `db-integration` vertes (run `46662185122`), commit `55c5c78`.
 
+## [P1d.5] — 01/12/2026 — Avenant SaaS (recadrage)
+
+- Enregistrement de la vision SaaS du porteur : découverte publique → profil →
+  compte/organisation → vérification → offre → paiement → activation → espace
+  de travail → renouvellement/suspension.
+- Audit des documents 00→05 et du code P1d.4 : la couche commerciale,
+  organisations, abonnements, paiements d'accès et entitlements est absente.
+- Recommandation d'un modèle hybride B2B2C : gratuit pour les ménages,
+  paiement à la collecte, commission pour les collecteurs, abonnement pour les
+  organisations professionnelles.
+- Registre D1→D16 des décisions à arbitrer ; ADR-016 (statut À DÉCIDER).
+- Aucun code modifié. Livrable : `docs/06-RECADRAGE-SAAS.md`.
+
 ## État actuel
 
 - Socle P1b/P1c/P1d livré et testé : auth, sessions, RLS, référentiels, clients,

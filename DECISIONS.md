@@ -312,3 +312,29 @@ l'authentification et les lectures.
 **Conséquences** :
 - Le stockage des preuves doit être chiffré au repos et accessible par permission.
 - Les exports et suppressions doivent passer par une procédure d'archivage.
+
+---
+
+## ADR-016 — Recadrage SaaS : cadre de conception
+
+**Date** : 01/12/2026 · **Statut** : À DÉCIDER
+
+**Contexte** : le CDC initial décrit une plateforme d'opérations de collecte.
+La vision du porteur ajoute une couche SaaS commerciale : découverte publique,
+profils, organisations, vérification, offres, abonnements, paiements d'accès,
+moteur de droits et espaces de travail. Cette couche n'est pas couverte par le
+CDC actuel et contredit partiellement ADR-004 (mono-opérateur) et ADR-006
+(plans Genesis uniquement).
+
+**Décision proposée** :
+- Enregistrer le recadrage dans `docs/06-RECADRAGE-SAAS.md` comme avenant au
+  CDC maître.
+- Conserver les règles opérationnelles du CDC 01/02/03.
+- Faire valider les décisions D1→D16 avant toute implémentation SaaS.
+- Réviser ADR-004 et ADR-006 après validation.
+
+**Conséquences** :
+- Aucun code de la couche SaaS avant validation de l'avenant.
+- Les documents 00→05 devront être alignés après arbitrage.
+- Les modules opérationnels existants sont conservés mais re-scopés par
+  organisation/profil.

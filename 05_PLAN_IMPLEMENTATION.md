@@ -10,6 +10,10 @@
 
 ---
 
+> **Recadrage SaaS (01/12/2026)** : l'ordre ci-dessous est suspendu à la
+> validation de `docs/06-RECADRAGE-SAAS.md`. La couche identité/organisations/
+> offres/abonnements/paiements d'accès doit précéder les modules métier.
+
 ## 1. Principe directeur
 
 Construire d'abord le **socle invariant** et le **back-office**, qui permettent de

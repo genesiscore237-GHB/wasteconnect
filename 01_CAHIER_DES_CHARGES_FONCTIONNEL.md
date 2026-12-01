@@ -10,6 +10,16 @@
 **Statut :** Référence de cadrage pour l'analyse et l'implémentation\
 **Document associé :** `00_INSTRUCTIONS_IMPLEMENTATION.md`
 
+> **Avenant SaaS du 01/12/2026** : le présent CDC reste la base opérationnelle
+> de la collecte. La couche SaaS — site public, profils, organisations,
+> vérification, offres, abonnements, paiements d'accès, moteur de droits et
+> espaces de travail — est définie dans `docs/06-RECADRAGE-SAAS.md`.
+> Chaîne cible : **découverte publique → profil → compte/organisation →
+> vérification → offre → paiement → activation → espace de travail →
+> opérations → renouvellement/suspension**. En cas de conflit sur cette couche,
+> l'avenant prévaut après validation par le porteur. **Aucun code SaaS avant
+> cette validation.**
+
 ------------------------------------------------------------------------
 
 ## 1. Objet du document
