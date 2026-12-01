@@ -10,7 +10,7 @@
 > une validation D0. Voir `docs/CHECKLIST-MODULE.md` et
 > `docs/INCIDENTS/2026-11-30-CLIENT-CDC-GAP.md`.
 >
-> Dernière mise à jour : 01/12/2026 (P1d.4 + avenant SaaS à valider).
+> Dernière mise à jour : 01/12/2026 (S0.1 — identité visuelle et site public).
 >
 > **Recadrages SaaS, territorial et conception approfondie (01/12/2026)** : la
 > vision produit est en cours de validation dans `docs/06-RECADRAGE-SAAS.md`,
@@ -18,8 +18,22 @@
 > `04_CONCEPTION_ECOSYSTEME_ACTEURS_COMPTES_ET_ESPACES.md`,
 > `05_MOTEUR_TERRITORIAL_PUBLICATIONS_COMMUNICATION_MISE_EN_RELATION.md`,
 > `06_MARCHE_MATIERES_PRIX_TRANSACTIONS_LOGISTIQUE_TRACABILITE.md`.
-> Aucun module SaaS ou territorial nouveau ne doit démarrer avant validation
-> des décisions D1→D16, T1→T15 et des registres 04-06.
+> La tranche de présentation publique (S0.1) a été autorisée par le porteur le
+> 01/12/2026 ; les modules SaaS/territoriaux restent suspendus aux décisions
+> D1→D16, T1→T15 et aux registres 04-06.
+
+## S0 — Recadrage SaaS / territorial (nouveau)
+
+| ID | Exigence | Source | Statut | Preuve / note |
+|---|---|---|---|---|
+| S0-01 | Plan de mise en œuvre | 04-06 | FAIT | `docs/08-PLAN-MISE-EN-OEUVRE.md` |
+| S0-02 | Identité visuelle écologique | 09 | IMPLÉMENTÉ — À AUDITER | `docs/09-IDENTITE-VISUELLE.md`, `packages/ui/src/tokens.css`, contrastes AA |
+| S0-03 | Site public de découverte | 04, 05, 07 | IMPLÉMENTÉ — À AUDITER | `apps/web/src/app/page.tsx`, `docs/VALIDATION-SITE-PUBLIC-2026-12-01.md` |
+| S0-04 | D0/G0 site public | Checklist | FAIT | `docs/modules/public-site/00_D0_CADRAGE.md`, `01_G0_PLAN.md` |
+
+> **S0.1 — limites** : page publique de présentation uniquement. Aucune
+> inscription, aucun tarif, aucune recherche/publication, aucune donnée
+> fictive. Les modules SaaS/territoriaux ne sont pas démarrés.
 
 ## P0 — Cadrage et fondations documentaires
 

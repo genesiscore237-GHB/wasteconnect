@@ -388,3 +388,26 @@ matières. Le porteur demande trois documents complémentaires.
 - Aucun code avant validation.
 - Les documents 01/02/03/05 devront être alignés après arbitrage.
 - Les trois documents deviennent la base des D0/G0 futurs.
+
+---
+
+## ADR-019 — Identité visuelle écologique
+
+**Date** : 01/12/2026 · **Statut** : DÉCIDÉ (provisoire — validation porteur)
+
+**Contexte** : les tokens Genesis sont bleu/orange. WasteConnect doit exprimer
+un contexte écologique et territorial sans inventer une charte concurrente.
+
+**Décision** :
+- Conserver la structure des tokens Genesis (fond, surfaces, texte, lignes,
+  statuts, typographie).
+- Décliner les accents en vert forêt (`#1F5A3D`), terre (`#A65E1F`) et papier
+  recyclé (`#F5F2E9`) dans `packages/ui/src/tokens.css`.
+- Vérifier les contrastes AA et documenter la palette dans
+  `docs/09-IDENTITE-VISUELLE.md`.
+- Aucune couleur en dur dans les composants ; aucune ressource externe.
+
+**Conséquences** :
+- La page publique et le back-office utilisent la même base.
+- Le logo, les polices embarquées et les illustrations restent à valider.
+- Toute évolution de la palette doit passer par les tokens.

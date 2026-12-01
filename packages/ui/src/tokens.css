@@ -1,31 +1,43 @@
 /*
- * Tokens Genesis Core — source : libracore-platform/DOC/CHARTE-GRAPHIQUE/design-tokens.json
- * Aucune ressource externe : les polices DM Sans / Cormorant Garamond / JetBrains Mono
- * doivent être embarquées localement au P1. En attendant, fallback système.
+ * Tokens WasteConnect — déclinaison locale des tokens Genesis Core.
+ * Source structurelle : libracore-platform/DOC/CHARTE-GRAPHIQUE/design-tokens.json
+ * Accents adaptés au contexte écologique et territorial (vert forêt, terre,
+ * papier recyclé). Le fichier Genesis externe n'est pas modifié.
+ *
+ * Contrastes vérifiés :
+ * ink #1E2A24 / bg #F5F2E9 = 13.29:1
+ * muted #4F5F55 / bg #F5F2E9 = 6.05:1
+ * accent #1F5A3D / blanc = 8.11:1
+ * mark #A65E1F / blanc = 4.95:1
+ * navy-ink #D8E6DC / navy #123326 = 6.44:1
+ *
+ * Aucune ressource externe : les polices DM Sans / Cormorant Garamond /
+ * JetBrains Mono doivent être embarquées localement. En attendant, fallback
+ * système.
  */
 
 :root {
-  --wc-bg: #f6f4ef;
+  --wc-bg: #f5f2e9;
   --wc-surface: #ffffff;
-  --wc-surface-2: #ece8df;
-  --wc-surface-3: #faf9f6;
-  --wc-ink: #1f2a3a;
-  --wc-muted: #5b6270;
-  --wc-faint: #667085;
-  --wc-line: #dad5c9;
-  --wc-line-2: #e9e5db;
-  --wc-navy: #0f2341;
-  --wc-navy-2: #1b3a66;
-  --wc-navy-ink: #d7dfeb;
-  --wc-navy-dim: #93a4bf;
-  --wc-accent: #1b4f8c;
-  --wc-accent-hover: #143e70;
-  --wc-accent-2: #e5edf8;
+  --wc-surface-2: #e7ede7;
+  --wc-surface-3: #faf9f4;
+  --wc-ink: #1e2a24;
+  --wc-muted: #4f5f55;
+  --wc-faint: #6b7a70;
+  --wc-line: #d5ddd4;
+  --wc-line-2: #e9ede7;
+  --wc-navy: #123326;
+  --wc-navy-2: #1b4a36;
+  --wc-navy-ink: #d8e6dc;
+  --wc-navy-dim: #9db8a6;
+  --wc-accent: #1f5a3d;
+  --wc-accent-hover: #17472f;
+  --wc-accent-2: #e3f0e7;
   --wc-accent-ink: #ffffff;
-  --wc-mark: #d9671c;
-  --wc-mark-ink: #9a4a0f;
-  --wc-focus: #1b4f8c;
-  --wc-selection: #dce8f7;
+  --wc-mark: #a65e1f;
+  --wc-mark-ink: #6f3d12;
+  --wc-focus: #2e7d4f;
+  --wc-selection: #dcebe1;
   --wc-success: #1d8556;
   --wc-success-bg: #ddf1e6;
   --wc-success-text: #126b43;
@@ -46,6 +58,6 @@
   --wc-radius-sm: 6px;
   --wc-radius-md: 10px;
   --wc-radius-lg: 14px;
-  --wc-shadow-sm: 0 1px 2px rgba(31, 42, 58, 0.06);
-  --wc-shadow-md: 0 6px 18px rgba(31, 42, 58, 0.08);
+  --wc-shadow-sm: 0 1px 2px rgba(30, 42, 36, 0.06);
+  --wc-shadow-md: 0 6px 18px rgba(30, 42, 36, 0.08);
 }

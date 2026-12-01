@@ -50,6 +50,7 @@
 | Q-035 | 01/12/2026 | Valider le recadrage SaaS et les décisions D1→D16 | Oui / Oui avec modifications / Non | Voir `docs/06-RECADRAGE-SAAS.md` §13 | |
 | Q-036 | 01/12/2026 | Valider le moteur territorial et les décisions T1→T15 | Oui / Oui avec modifications / Non | Voir `docs/07-RECADRAGE-TERRITORIAL.md` §18 | |
 | Q-037 | 01/12/2026 | Valider la série de conception approfondie 04-06 | Oui / Oui avec modifications / Non | Voir les trois documents et leurs registres de décisions | |
+| Q-038 | 01/12/2026 | Valider la palette écologique et la page publique | Oui / Oui avec modifications / Non | Voir `docs/09-IDENTITE-VISUELLE.md` et `/` | |
 
 ## 3. Points bloquants avant production
 

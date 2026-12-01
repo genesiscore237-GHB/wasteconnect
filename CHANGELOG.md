@@ -230,6 +230,18 @@ Suite à l'écart CDC du module Clients, mise en place d'un processus obligatoir
   publications, matching, prix, lots, logistique, traçabilité.
 - Aucun code modifié. Décisions et registres à valider.
 
+## [S0.1] — 01/12/2026 — Identité visuelle et site public
+
+- Palette écologique WasteConnect : vert forêt, terre, papier recyclé, déclinée
+  depuis les tokens Genesis ; contrastes AA documentés.
+- Page publique `/` : trois moteurs, fonctionnement, profils, territoire,
+  confiance, offres sans prix, FAQ, CTA `/login`.
+- Aucun faux bouton d'inscription, aucun tarif, aucun chiffre ou partenaire
+  inventé.
+- D0/G0 du site public : `docs/modules/public-site/`.
+- Preuves : lint/typecheck/test/build verts, `curl /` 200, `/login` 200,
+  `/gestion` anonyme 307.
+
 ## État actuel
 
 - Socle P1b/P1c/P1d livré et testé : auth, sessions, RLS, référentiels, clients,
@@ -242,7 +254,10 @@ Suite à l'écart CDC du module Clients, mise en place d'un processus obligatoir
   tables de liaison (P1d.4).
 - **Processus CDC-first** : D0 + matrice de traçabilité + checklist obligatoires
   pour chaque module.
-- Prochaine étape : P1e — **D0 collecteurs/missions avant tout code**.
+- **S0.1** : identité visuelle écologique et page publique de découverte livrées,
+  sans inscription ni tarif. À auditer.
+- Prochaine étape : **Sprint 0.2 — D0 comptes/organisations/activités**, avant
+  les modules territoriaux et les opérations avancées.
 
 ## Non fait / bloqué
 

@@ -16,6 +16,7 @@
   --color-crit: var(--wc-crit);
   --color-info: var(--wc-info);
   --font-sans: var(--wc-font-sans);
+  --font-display: var(--wc-font-display);
   --font-mono: var(--wc-font-mono);
 }
 

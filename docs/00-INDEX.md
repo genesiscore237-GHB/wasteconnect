@@ -25,6 +25,11 @@
 | `06_MARCHE_MATIERES_PRIX_TRANSACTIONS_LOGISTIQUE_TRACABILITE.md` | **Conception approfondie** : matières, prix, lots, transport, pesée, traçabilité |
 | `docs/06-RECADRAGE-SAAS.md` | **Avenant SaaS 01/12/2026** : vision, profils, organisations, offres, abonnements, paiements, droits, ordre |
 | `docs/07-RECADRAGE-TERRITORIAL.md` | **Avenant territorial 01/12/2026** : besoins/offres, zones, matching, propositions, accords, matières, transport, MVP |
+| `docs/08-PLAN-MISE-EN-OEUVRE.md` | Plan de mise en œuvre par tranches, dépendances, portes, DoD |
+| `docs/09-IDENTITE-VISUELLE.md` | Palette écologique, contrastes, composants, accessibilité |
+| `docs/VALIDATION-SITE-PUBLIC-2026-12-01.md` | Preuve du site public et des contrastes |
+| `docs/modules/public-site/00_D0_CADRAGE.md` | D0 du site public de découverte |
+| `docs/modules/public-site/01_G0_PLAN.md` | G0 du site public |
 | `cdc.md` | Annexe technique détaillée (subordonnée, ADR-001) |
 | `README.md` | Identité, démarrage, stack |
 | `AGENTS.md` | Règles projet pour les agents |

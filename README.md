@@ -16,7 +16,7 @@ Composante de l'écosystème **Genesis Core**, construite selon la
 | Profil | **SaaS** (Vercel + PostgreSQL Supabase/Neon) — pas de profil Edge, pas de mode hors ligne métier |
 | Devise / locale | FCFA sans centimes, français, `Africa/Douala` |
 | Plan | `PLAN_DEFINITIONS` uniquement — mapping à valider (voir `DECISIONS.md` ADR-006) |
-| Statut | **P1d.4 — clients CDC, demandes/devis, RLS runtime, RBAC DB-backed et multi-rôle** (missions à venir). **Conception approfondie 04-06 et recadrages SaaS/territorial en cours de validation.** |
+| Statut | **S0.1 — identité visuelle écologique et site public de découverte livrés, à auditer.** Socle P1d.4 conservé (auth, clients, demandes, RBAC, RLS). Conception approfondie 04-06 et recadrages SaaS/territorial à valider. |
 
 ## Périmètre produit
 
@@ -44,6 +44,10 @@ explicitement, sans faux succès ni double soumission.
 | `06_MARCHE_MATIERES_PRIX_TRANSACTIONS_LOGISTIQUE_TRACABILITE.md` | **Conception approfondie** : matières, prix, lots, transport, pesée, traçabilité |
 | `docs/06-RECADRAGE-SAAS.md` | **Avenant SaaS 01/12/2026** : vision, profils, organisations, offres, abonnements, paiements, droits, ordre |
 | `docs/07-RECADRAGE-TERRITORIAL.md` | **Avenant territorial 01/12/2026** : besoins/offres, zones, matching, propositions, accords, matières, transport, MVP |
+| `docs/08-PLAN-MISE-EN-OEUVRE.md` | Plan de mise en œuvre par tranches, dépendances, portes, DoD |
+| `docs/09-IDENTITE-VISUELLE.md` | Palette écologique, contrastes, composants, accessibilité |
+| `docs/modules/public-site/00_D0_CADRAGE.md` | D0 du site public de découverte |
+| `docs/modules/public-site/01_G0_PLAN.md` | G0 du site public |
 | `docs/AUTH-SETUP.md` | NextAuth, sessions, Argon2id, TOTP, tests auth/RBAC |
 | `docs/DB-SETUP.md` | Migrations, seed RBAC, vérifications immutabilité/RLS |
 | `docs/CDC-TRACEABILITY.md` | Matrice exigence CDC → code → preuve → statut |
