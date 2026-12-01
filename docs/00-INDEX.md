@@ -23,6 +23,7 @@
 | `docs/CHECKLIST-MODULE.md` | Checklist D0 → G0 → audit CDC → clôture |
 | `docs/modules/clients/00_D0_CADRAGE.md` | D0 du module Clients |
 | `docs/INCIDENTS/2026-11-30-CLIENT-CDC-GAP.md` | Post-mortem écart CDC clients |
+| `docs/AUDITS/2026-12-01-RBAC-RUNTIME.md` | Audit RBAC runtime (cumul de rôles, source de vérité) |
 
 ## Docs d'intégration du template
 

@@ -163,20 +163,36 @@ Suite à l'écart CDC du module Clients, mise en place d'un processus obligatoir
   (7 types, 4 canaux, téléphone obligatoire, e-mail facultatif, adresse/zone).
 - **79 tests** au total.
 
+## [P1d.3] — 01/12/2026 — Audit RBAC runtime
+
+- Constat : le contrôle runtime utilise `ROLE_PERMISSIONS` statique ; les tables
+  `role_permissions` et `user_roles` ne sont pas lues.
+- Écart CDC §5.6 : cumul de rôles non supporté (`users.role` mono-rôle).
+- Base locale : 26 permissions sur 29 définies (`referentials.read`,
+  `requests.read.all`, `requests.create.assisted` manquantes).
+- Documentation : `docs/AUDITS/2026-12-01-RBAC-RUNTIME.md`, Q-034, mise à jour de
+  `PROGRESS.md`, `CONFORMITE.md` (C5 : 3 → 2, score 34/72) et
+  `docs/CDC-TRACEABILITY.md`.
+- Aucun code modifié ; décision requise avant P1e.
+
 ## État actuel
 
-- Socle P1b livré et testé. Aucun module métier (demandes, missions, paiements)
-  n'est encore développé.
-- `CONFORMITE.md` : score indicatif **35/72**, sous le seuil cible 61/72
+- Socle P1b/P1c/P1d livré et testé : auth, sessions, RLS, référentiels, clients,
+  demandes et devis (back-office).
+- `CONFORMITE.md` : score indicatif **34/72**, sous le seuil cible 61/72
   (les modules métier sont suivis dans `PROGRESS.md`, pas dans la grille).
-- **Clients désormais alignés sur le CDC** : 7 types, téléphone obligatoire,
-  contacts, lieux, historique et snapshot de demande.
+- **Clients alignés sur le CDC** : 7 types, téléphone obligatoire, contacts,
+  lieux, historique et snapshot de demande.
+- **RBAC runtime partiel** : guard serveur et refus testés, mais matrice statique
+  mono-rôle et tables de rôles non lues (audit 01/12/2026, Q-034).
 - **Processus CDC-first** : D0 + matrice de traçabilité + checklist obligatoires
   pour chaque module.
-- Prochaine étape : P1e — **D0 collecteurs/missions avant tout code**.
+- Prochaine étape : arbitrage **Q-034 (RBAC)**, puis P1e — **D0
+  collecteurs/missions avant tout code**.
 
 ## Non fait / bloqué
 
+- RBAC DB-backed et cumul de rôles (Q-034, audit 01/12/2026).
 - TOTP au login (module prêt, enrollment à brancher).
 - Réinitialisation de mot de passe, rate limiting auth, audit applicatif des connexions.
 - Photos de demande, carnet d'adresses client, portail client.

@@ -4,7 +4,7 @@
 > avec une preuve (test, E2E, CI). Une ligne `Partiel` ou `Non commencé` interdit
 > le statut `FAIT`. Les modules futurs ajoutent leurs lignes après leur D0.
 
-Légende : `Conforme` · `Partiel` · `Non commencé` · `N/A`.
+Légende : `Conforme` · `Partiel` · `Non conforme` · `Non commencé` · `N/A`.
 
 ---
 
@@ -52,6 +52,19 @@ explicitement hors périmètre (paiements/réclamations, documents, multi-utilis
 
 **Verdict Demandes/Devis** : `CONFORME CDC` sur le socle back-office ; photos,
 annulation complète et portail client sont hors périmètre actuel.
+
+---
+
+## Socle transverse — Auth / RBAC
+
+| ID | Exigence | Source | Code / données | Preuve | Statut |
+|---|---|---|---|---|---|
+| AUTH-CDC-01 | Cumul de plusieurs rôles | CDC §5.6 | `users.role` mono-rôle ; `user_roles` non lu au runtime | Audit 01/12/2026 | **Non conforme** |
+| AUTH-CDC-02 | RBAC lu en base au runtime | Charte §5 / AUTH-06 | `ROLE_PERMISSIONS` statique | Audit 01/12/2026 | **Partiel** |
+| AUTH-CDC-03 | Refus serveur par rôle testé | Charte §5 | `permissionProcedure` | `check-rbac` | Conforme |
+
+**Verdict Auth/RBAC** : guard serveur et isolation tenant conformes ; le modèle
+mono-rôle statique est un écart CDC à arbitrer (Q-034).
 
 ---
 

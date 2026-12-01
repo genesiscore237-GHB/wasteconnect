@@ -10,7 +10,7 @@
 > une validation D0. Voir `docs/CHECKLIST-MODULE.md` et
 > `docs/INCIDENTS/2026-11-30-CLIENT-CDC-GAP.md`.
 >
-> Dernière mise à jour : 30/11/2026 (P1d.1).
+> Dernière mise à jour : 01/12/2026 (P1d.2 + audit RBAC).
 
 ## P0 — Cadrage et fondations documentaires
 
@@ -41,17 +41,17 @@
 | P1-04 | RBAC pur + permissions | Charte §5 | FAIT | `packages/rbac/src/index.ts` + 7 tests |
 | P1-05 | Politiques auth (mot de passe, verrouillage, session) | Charte §5 | FAIT | `packages/auth/src/*` + Argon2id/TOTP, 19 tests |
 | P1-06 | Connecteur Genesis (contexte, gates) | Charte §6 | FAIT | `packages/genesis-connector/src/*` + 9 tests |
-| P1-07 | Schéma PostgreSQL/Drizzle 31 tables | Charte §3 | FAIT | `packages/db/src/schema.ts` |
+| P1-07 | Schéma PostgreSQL/Drizzle 33 tables | Charte §3 | FAIT | `packages/db/src/schema.ts` |
 | P1-08 | Migrations append-only + RLS/triggers | Charte §5/§7 | FAIT | `0000_spotty_scourge.sql`, `0001_rls.sql` appliquées sur PostgreSQL 17 |
 | P1-09 | Application Next.js + health/status/tRPC | Charte §3 | FAIT (socle) | `apps/web` ; build vert |
-| P1-10 | Tests unitaires exécutés | Charte §3 | FAIT | 64 tests Vitest verts |
+| P1-10 | Tests unitaires exécutés | Charte §3 | FAIT | 79 tests Vitest verts |
 | P1-11 | CI locale (lint/typecheck/test/build) | Charte §8 | FAIT | commandes vertes le 30/11/2026 |
 | P1-12 | CI GitHub + `main`/`preview` | Charte §8 | FAIT | CI verte sur les deux branches + `verify-deployment` vert |
-| P1-16 | Seed RBAC idempotent | Charte §5 | FAIT | 26 permissions, 6 rôles, 1 admin de test (base jetable) |
+| P1-16 | Seed RBAC idempotent | Charte §5 | FAIT | 29 permissions définies (26 en base locale, à resynchroniser), 6 rôles, 1 admin de test (base jetable) |
 | P1-17 | Vérifications immutabilité + RLS | Charte §5/§7 | FAIT | UPDATE/DELETE refusés ; isolation A↔B vérifiée (preuve `docs/VALIDATION-DB-2026-11-30.md`) |
-| P1-18 | Validation schéma sur PostgreSQL 17 local | Charte §3 | FAIT | 31 tables, migrations appliquées, base jetable nettoyée |
+| P1-18 | Validation schéma sur PostgreSQL 17 local | Charte §3 | FAIT | 33 tables, migrations appliquées, base jetable nettoyée |
 | P1-13 | Auth NextAuth + session DB réelle | Charte §5 | FAIT | `apps/web/src/auth.ts`, service, `auth:check`, E2E HTTP |
-| P1-14 | RBAC persisté + guards serveur | Charte §5 | FAIT | `permissionProcedure`, `admin.ping`, `rbac:check` (client → FORBIDDEN) |
+| P1-14 | RBAC persisté + guards serveur | Charte §5 | EN COURS | Guards et refus testés (`permissionProcedure`, `admin.ping`, `rbac:check` client → FORBIDDEN) ; lecture des rôles/permissions en base non branchée (audit 01/12/2026, Q-034) |
 | P1-15 | RLS appliquée et testée sur base | ADR-004 | FAIT | `check-rls.ts` + CI `db-integration` |
 | P1-19 | Login + back-office protégé | CDC §5 | FAIT | `/login`, `/gestion`, déconnexion avec révocation |
 | P1-20 | Test d'intégration auth | Charte §5 | FAIT | `apps/web/scripts/check-auth.ts` |
@@ -81,6 +81,12 @@
 > hors périmètre : paiements/réclamations dans la fiche, documents contractuels,
 > portail multi-utilisateurs. Voir `docs/CDC-TRACEABILITY.md`.
 > **P1e** ne commence qu'après D0 `collectors` + `missions`.
+>
+> **Audit RBAC (01/12/2026)** : le contrôle runtime utilise la matrice statique
+> `ROLE_PERMISSIONS` et un seul `users.role` ; le cumul de rôles du CDC §5.6
+> n'est pas couvert. Voir `docs/AUDITS/2026-12-01-RBAC-RUNTIME.md` et Q-034.
+> Le D0 de P1e peut être préparé, mais aucun code de rôle/permission avant
+> arbitrage.
 
 ## M01 — Authentification et accès
 
@@ -91,7 +97,7 @@
 | AUTH-03 | Verrouillage après 5 échecs, journalisation | Charte §5 | EN COURS | Verrouillage testé ; audit des tentatives à brancher |
 | AUTH-04 | TOTP pour rôles sensibles / accès distant | Charte §5 | EN COURS | Module RFC 6238 + politique ; enrollment/flux login à faire |
 | AUTH-05 | Réinitialisation de mot de passe sécurisée | CDC §11 | NON COMMENCÉ | |
-| AUTH-06 | RBAC en base + `can()` serveur | Charte §5 | FAIT | 26 permissions, 6 rôles, `permissionProcedure`, refus testé |
+| AUTH-06 | RBAC en base + `can()` serveur | Charte §5 | EN COURS | Guard serveur et refus testés, 29 permissions / 6 rôles définis ; **runtime sur matrice statique mono-rôle**, tables `role_permissions`/`user_roles` non lues, cumul de rôles CDC §5.6 absent (audit 01/12/2026, Q-034) |
 | AUTH-07 | Isolation par tenant et périmètre | ADR-004 | FAIT | `tenant_id` + RLS + contexte serveur |
 
 ## M02 — Référentiels

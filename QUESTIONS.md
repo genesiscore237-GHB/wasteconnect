@@ -46,6 +46,7 @@
 | Q-031 | 30/11/2026 | Quels types de clients activer au pilote ? | Tous les 7 / sous-ensemble | Modéliser les 7, activer seulement les segments validés | |
 | Q-032 | 30/11/2026 | Faut-il une entité Organisation distincte du client ? | Client + type organization / table organizations séparée | Garder le client typé + contacts/adresses pour le MVP ; séparer si facturation multi-entités | |
 | Q-033 | 30/11/2026 | Les photos de demande sont-elles obligatoires au MVP ? | Oui / non | Non au MVP ; preuves de collecte prioritaires | |
+| Q-034 | 01/12/2026 | Le RBAC runtime doit-il lire rôles/permissions en base et supporter le cumul de rôles (CDC §5.6) ? | A. DB-backed + multi-rôle maintenant / B. DB-backed mono-rôle / C. Statique mono-rôle assumé | A, avant P1e — voir `docs/AUDITS/2026-12-01-RBAC-RUNTIME.md` | |
 
 ## 3. Points bloquants avant production
 

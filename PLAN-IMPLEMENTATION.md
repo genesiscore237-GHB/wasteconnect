@@ -16,9 +16,10 @@ Depuis l'incident CDC du 30/11/2026 (voir `docs/INCIDENTS/2026-11-30-CLIENT-CDC-
 5. **Audit CDC** : `docs/CDC-TRACEABILITY.md` entièrement `Conforme` avec preuves.
 6. **Clôture** : `CONFORME CDC` puis `FAIT`, CI verte, preuves SHAs.
 
-Aucun module ne démarre sans D0. Le prochain est **Collecteurs & missions**.
+Aucun module ne démarre sans D0. Le prochain est **Collecteurs & missions**,
+après arbitrage RBAC (Q-034).
 
-## Phase P0 — Cadrage et fondations (en cours)
+## Phase P0 — Cadrage et fondations (quasi clos — 3 points ouverts)
 
 | # | Action | Sortie | Statut |
 |---|---|---|---|
@@ -26,8 +27,8 @@ Aucun module ne démarre sans D0. Le prochain est **Collecteurs & missions**.
 | P0-2 | Bootstrap `saas-template` + CI + docs | Monorepo initial | ✅ FAIT |
 | P0-3 | Désigner le CDC maître et les ADR | `DECISIONS.md` | ✅ FAIT |
 | P0-4 | Audit `04` + plan `05` + matrice `PROGRESS.md` | Dossier complet | ✅ FAIT |
-| P0-5 | Créer le dépôt GitHub privé, `main` + `preview`, CI verte | Repo + CI | ⏳ À faire |
-| P0-6 | Préparer la PR Genesis `dechets` + `wasteconnect` | Contrat + branche | 🔄 En cours |
+| P0-5 | Créer le dépôt GitHub privé, `main` + `preview`, CI verte | Repo + CI | ✅ FAIT (dépôt public temporaire, CI verte) |
+| P0-6 | Préparer la PR Genesis `dechets` + `wasteconnect` | Contrat + branche | ✅ FAIT (PR #2 ouverte, non mergée) |
 | P0-7 | Enregistrer solution/customer/tenant + jeton haché | Identité Genesis | ⛔ Bloqué (validation + secrets) |
 | P0-8 | Maquettes des 3 espaces validées | Maquettes | ⏳ À faire |
 | P0-9 | Décisions métier Q-001→Q-020 | `QUESTIONS.md` clos | ⛔ Bloqué (humain) |

@@ -16,7 +16,7 @@ Composante de l'écosystème **Genesis Core**, construite selon la
 | Profil | **SaaS** (Vercel + PostgreSQL Supabase/Neon) — pas de profil Edge, pas de mode hors ligne métier |
 | Devise / locale | FCFA sans centimes, français, `Africa/Douala` |
 | Plan | `PLAN_DEFINITIONS` uniquement — mapping à valider (voir `DECISIONS.md` ADR-006) |
-| Statut | **P1d.1 — clients conformes CDC, demandes/devis, RLS runtime** (missions à venir) |
+| Statut | **P1d.2 — clients conformes CDC, demandes/devis, RLS runtime, audit RBAC en cours** (missions à venir) |
 
 ## Périmètre produit
 
