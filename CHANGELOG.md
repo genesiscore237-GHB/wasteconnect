@@ -218,6 +218,18 @@ Suite à l'écart CDC du module Clients, mise en place d'un processus obligatoir
 - Registre T1→T15 ; ADR-017 (statut À DÉCIDER).
 - Aucun code modifié. Livrable : `docs/07-RECADRAGE-TERRITORIAL.md`.
 
+## [P1d.7] — 01/12/2026 — Conception approfondie 04-06
+
+- Création des trois documents de conception approfondie :
+  - `04_CONCEPTION_ECOSYSTEME_ACTEURS_COMPTES_ET_ESPACES.md` ;
+  - `05_MOTEUR_TERRITORIAL_PUBLICATIONS_COMMUNICATION_MISE_EN_RELATION.md` ;
+  - `06_MARCHE_MATIERES_PRIX_TRANSACTIONS_LOGISTIQUE_TRACABILITE.md`.
+- Audit des documents 00-03 et du code ; benchmark externe (WasteTrade,
+  Rheaply, KOLEKT, NAKLO, WasteHUB) avec sources.
+- Matrices acteurs, comptes, organisations, activités, droits, espaces,
+  publications, matching, prix, lots, logistique, traçabilité.
+- Aucun code modifié. Décisions et registres à valider.
+
 ## État actuel
 
 - Socle P1b/P1c/P1d livré et testé : auth, sessions, RLS, référentiels, clients,

@@ -10,13 +10,12 @@ Notation 0 = absent · 1 = ébauche · 2 = partiel/non vérifié · 3 = complet 
 > Le seuil interne retenu est provisoirement **61/72**, en attendant l'alignement
 > officiel (voir `DECISIONS.md` ADR-010).
 
-> **Recadrages SaaS et territorial (01/12/2026)** : la grille C1→C24 couvre le
-> socle technique et les opérations, pas encore la couche SaaS (profils,
-> organisations, offres, abonnements, paiements d'accès, entitlements) ni le
-> moteur territorial (publications, matching, propositions, accords, matières,
-> transport). Voir `docs/06-RECADRAGE-SAAS.md` et
-> `docs/07-RECADRAGE-TERRITORIAL.md`. Aucun critère SaaS/territorial n'est
-> réputé conforme avant validation et implémentation.
+> **Recadrages SaaS, territorial et conception approfondie (01/12/2026)** : la
+> grille C1→C24 couvre le socle technique et les opérations, pas encore la
+> couche SaaS, le moteur territorial ni le marché des matières. Voir
+> `docs/06-RECADRAGE-SAAS.md`, `docs/07-RECADRAGE-TERRITORIAL.md` et les
+> documents 04-06 de conception approfondie. Aucun critère SaaS/territorial/
+> matières n'est réputé conforme avant validation et implémentation.
 
 | # | Critère | Module | Note | Preuve / écart |
 |---|---|---|---|---|

@@ -16,7 +16,7 @@ Composante de l'écosystème **Genesis Core**, construite selon la
 | Profil | **SaaS** (Vercel + PostgreSQL Supabase/Neon) — pas de profil Edge, pas de mode hors ligne métier |
 | Devise / locale | FCFA sans centimes, français, `Africa/Douala` |
 | Plan | `PLAN_DEFINITIONS` uniquement — mapping à valider (voir `DECISIONS.md` ADR-006) |
-| Statut | **P1d.4 — clients CDC, demandes/devis, RLS runtime, RBAC DB-backed et multi-rôle** (missions à venir). **Recadrages SaaS et territorial en cours de validation : voir `docs/06-RECADRAGE-SAAS.md` et `docs/07-RECADRAGE-TERRITORIAL.md`.** |
+| Statut | **P1d.4 — clients CDC, demandes/devis, RLS runtime, RBAC DB-backed et multi-rôle** (missions à venir). **Conception approfondie 04-06 et recadrages SaaS/territorial en cours de validation.** |
 
 ## Périmètre produit
 
@@ -38,7 +38,10 @@ explicitement, sans faux succès ni double soumission.
 | `02_REFERENTIEL_METIER.md` | Règles de gestion, cycles de vie, cas limites |
 | `03_SPECIFICATIONS_UX_UI.md` | Écrans, design system, accessibilité |
 | `04_AUDIT_ENVIRONNEMENT_EXISTANT.md` | Audit du point de départ (docs-only) |
-| `05_PLAN_IMPLEMENTATION.md` | Plan détaillé P0 → P5 |
+| `05_PLAN_IMPLEMENTATION.md` | Plan détaillé P0 → P5 (pilotage initial) |
+| `04_CONCEPTION_ECOSYSTEME_ACTEURS_COMPTES_ET_ESPACES.md` | **Conception approfondie** : acteurs, comptes, organisations, activités, droits, espaces |
+| `05_MOTEUR_TERRITORIAL_PUBLICATIONS_COMMUNICATION_MISE_EN_RELATION.md` | **Conception approfondie** : publications, zones, matching, propositions, accords |
+| `06_MARCHE_MATIERES_PRIX_TRANSACTIONS_LOGISTIQUE_TRACABILITE.md` | **Conception approfondie** : matières, prix, lots, transport, pesée, traçabilité |
 | `docs/06-RECADRAGE-SAAS.md` | **Avenant SaaS 01/12/2026** : vision, profils, organisations, offres, abonnements, paiements, droits, ordre |
 | `docs/07-RECADRAGE-TERRITORIAL.md` | **Avenant territorial 01/12/2026** : besoins/offres, zones, matching, propositions, accords, matières, transport, MVP |
 | `docs/AUTH-SETUP.md` | NextAuth, sessions, Argon2id, TOTP, tests auth/RBAC |

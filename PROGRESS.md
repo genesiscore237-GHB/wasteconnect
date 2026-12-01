@@ -12,12 +12,14 @@
 >
 > Dernière mise à jour : 01/12/2026 (P1d.4 + avenant SaaS à valider).
 >
-> **Recadrages SaaS et territorial (01/12/2026)** : la vision produit est en
-> cours de validation dans `docs/06-RECADRAGE-SAAS.md` (profils, organisations,
-> offres, abonnements, paiements d'accès, moteur de droits) et
-> `docs/07-RECADRAGE-TERRITORIAL.md` (besoins/offres, zones, matching,
-> propositions, accords, matières, transport). Aucun module SaaS ou territorial
-> nouveau ne doit démarrer avant validation des décisions D1→D16 et T1→T15.
+> **Recadrages SaaS, territorial et conception approfondie (01/12/2026)** : la
+> vision produit est en cours de validation dans `docs/06-RECADRAGE-SAAS.md`,
+> `docs/07-RECADRAGE-TERRITORIAL.md` et la série
+> `04_CONCEPTION_ECOSYSTEME_ACTEURS_COMPTES_ET_ESPACES.md`,
+> `05_MOTEUR_TERRITORIAL_PUBLICATIONS_COMMUNICATION_MISE_EN_RELATION.md`,
+> `06_MARCHE_MATIERES_PRIX_TRANSACTIONS_LOGISTIQUE_TRACABILITE.md`.
+> Aucun module SaaS ou territorial nouveau ne doit démarrer avant validation
+> des décisions D1→D16, T1→T15 et des registres 04-06.
 
 ## P0 — Cadrage et fondations documentaires
 

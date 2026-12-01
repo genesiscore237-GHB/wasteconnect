@@ -364,3 +364,27 @@ transactions matières/transport. Cette vision contredit `01_CDC §6.2` et
 - Nouvelles entités : publications, matches, intérêts, propositions, accords,
   matières, lots, transports, capacités, prix.
 - Aucun code territorial avant validation de l'avenant.
+
+---
+
+## ADR-018 — Série de conception approfondie 04-06
+
+**Date** : 01/12/2026 · **Statut** : À DÉCIDER
+
+**Contexte** : les documents 00-03 ne couvrent pas assez précisément
+l'écosystème, les comptes/espaces, le moteur territorial et le marché des
+matières. Le porteur demande trois documents complémentaires.
+
+**Décision proposée** :
+- Adopter comme référence de conception :
+  - `04_CONCEPTION_ECOSYSTEME_ACTEURS_COMPTES_ET_ESPACES.md` ;
+  - `05_MOTEUR_TERRITORIAL_PUBLICATIONS_COMMUNICATION_MISE_EN_RELATION.md` ;
+  - `06_MARCHE_MATIERES_PRIX_TRANSACTIONS_LOGISTIQUE_TRACABILITE.md`.
+- Conserver les documents 00-03 et les avenants 06/07 comme références
+  complémentaires.
+- Valider les registres de décisions de chaque document avant implémentation.
+
+**Conséquences** :
+- Aucun code avant validation.
+- Les documents 01/02/03/05 devront être alignés après arbitrage.
+- Les trois documents deviennent la base des D0/G0 futurs.

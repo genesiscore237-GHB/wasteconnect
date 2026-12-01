@@ -1,5 +1,15 @@
 # docs/ — index du projet WasteConnect
 
+> **Deux séries documentaires coexistent** :
+> - **Pilotage initial** : `04_AUDIT_ENVIRONNEMENT_EXISTANT.md`,
+>   `05_PLAN_IMPLEMENTATION.md`.
+> - **Conception approfondie 04-06** : `04_CONCEPTION_ECOSYSTEME_ACTEURS_COMPTES_ET_ESPACES.md`,
+>   `05_MOTEUR_TERRITORIAL_PUBLICATIONS_COMMUNICATION_MISE_EN_RELATION.md`,
+>   `06_MARCHE_MATIERES_PRIX_TRANSACTIONS_LOGISTIQUE_TRACABILITE.md`.
+>
+> Les avenants `docs/06-RECADRAGE-SAAS.md` et
+> `docs/07-RECADRAGE-TERRITORIAL.md` complètent cette série.
+
 ## Documents projet (racine)
 
 | Fichier | Contenu |
@@ -8,8 +18,11 @@
 | `01_CAHIER_DES_CHARGES_FONCTIONNEL.md` | **CDC fonctionnel maître** |
 | `02_REFERENTIEL_METIER.md` | Règles de gestion, cycles de vie |
 | `03_SPECIFICATIONS_UX_UI.md` | Écrans, design system, accessibilité |
-| `04_AUDIT_ENVIRONNEMENT_EXISTANT.md` | Audit du point de départ |
-| `05_PLAN_IMPLEMENTATION.md` | Plan détaillé P0→P5 |
+| `04_AUDIT_ENVIRONNEMENT_EXISTANT.md` | Audit du point de départ (pilotage initial) |
+| `04_CONCEPTION_ECOSYSTEME_ACTEURS_COMPTES_ET_ESPACES.md` | **Conception approfondie** : acteurs, comptes, organisations, activités, droits, espaces |
+| `05_PLAN_IMPLEMENTATION.md` | Plan détaillé P0→P5 (pilotage initial) |
+| `05_MOTEUR_TERRITORIAL_PUBLICATIONS_COMMUNICATION_MISE_EN_RELATION.md` | **Conception approfondie** : publications, zones, matching, propositions, accords |
+| `06_MARCHE_MATIERES_PRIX_TRANSACTIONS_LOGISTIQUE_TRACABILITE.md` | **Conception approfondie** : matières, prix, lots, transport, pesée, traçabilité |
 | `docs/06-RECADRAGE-SAAS.md` | **Avenant SaaS 01/12/2026** : vision, profils, organisations, offres, abonnements, paiements, droits, ordre |
 | `docs/07-RECADRAGE-TERRITORIAL.md` | **Avenant territorial 01/12/2026** : besoins/offres, zones, matching, propositions, accords, matières, transport, MVP |
 | `cdc.md` | Annexe technique détaillée (subordonnée, ADR-001) |

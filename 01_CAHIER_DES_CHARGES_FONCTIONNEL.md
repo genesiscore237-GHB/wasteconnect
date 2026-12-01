@@ -28,6 +28,13 @@
 > (stocks, lots complexes, négociation avancée) reste une évolution. La clause
 > §6.2 excluant la marketplace, la négociation et les lots est donc révisée par
 > cet avenant après validation. **Aucun code territorial avant validation.**
+>
+> **Conception approfondie (01/12/2026)** : les documents
+> `04_CONCEPTION_ECOSYSTEME_ACTEURS_COMPTES_ET_ESPACES.md`,
+> `05_MOTEUR_TERRITORIAL_PUBLICATIONS_COMMUNICATION_MISE_EN_RELATION.md` et
+> `06_MARCHE_MATIERES_PRIX_TRANSACTIONS_LOGISTIQUE_TRACABILITE.md` détaillent
+> respectivement les comptes/espaces, le moteur territorial et le marché des
+> matières. Ils complètent les documents 00 à 03 et restent à valider.
 
 ------------------------------------------------------------------------
 
