@@ -192,6 +192,7 @@ Suite à l'écart CDC du module Clients, mise en place d'un processus obligatoir
   restauration ; `check-rls` couvre `user_roles`/`role_permissions` ; **82 tests**
   unitaires ; auth/modules/build/E2E verts.
 - Preuve : `docs/VALIDATION-DB-2026-12-01.md`.
+- CI `quality` + `db-integration` vertes (run `46662185122`), commit `55c5c78`.
 
 ## État actuel
 

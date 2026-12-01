@@ -52,6 +52,8 @@ pnpm auth:e2e
 | `pnpm build` | Vert (15 routes) |
 | E2E HTTP | health 200, login 302, `/gestion` 200, pages 200, `auth.me` admin, anonyme 307 |
 | Tests unitaires | **82** verts |
+| CI GitHub `quality` | Vert (run `46662185122`) |
+| CI GitHub `db-integration` | Vert (run `46662185122`) |
 
 ---
 

@@ -132,3 +132,4 @@ Q-034 option A validée le 01/12/2026.
 - `check-rls` : isolation `user_roles` / `role_permissions`.
 - Preuves : 82 tests, auth/rbac/modules/db:check, build, E2E HTTP sur base neuve ;
   voir `docs/VALIDATION-DB-2026-12-01.md`.
+- Commit `55c5c78` ; CI `quality` + `db-integration` vertes (run `46662185122`).

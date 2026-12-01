@@ -75,7 +75,7 @@
 | P1-38 | Filtres type/statut/zone + compteurs | UX §6.7 | FAIT | Liste clients : filtres, demandes, dernière activité |
 | P1-39 | Snapshot client/adresse dans la demande | Réf. §4.2 | FAIT | Colonnes snapshot + test de non-réécriture |
 | P1-40 | RLS runtime sous rôle non-superuser | Charte §5 | FAIT | `app.tenant_id` par transaction + guard SSR `withTenant` + tests CI app role + E2E HTTP |
-| P1-41 | RBAC DB-backed + cumul de rôles | CDC §5.6 | FAIT | `loadAuthorization`, `user_roles`/`role_permissions`, migration `0004`, `check-rbac` union + retrait immédiat |
+| P1-41 | RBAC DB-backed + cumul de rôles | CDC §5.6 | FAIT | `loadAuthorization`, `user_roles`/`role_permissions`, migration `0004`, `check-rbac` union + retrait immédiat ; CI `46662185122` |
 
 > **P1d.1 — Clients** : `CONFORME CDC` sur le périmètre MVP (7 types, téléphone
 > obligatoire, contacts, adresses/zone, fiche, snapshot). Restent explicitement
