@@ -4,6 +4,13 @@
 **Périmètre** : page publique `/`, design system, prototype `/prototype/onboarding`, audit visuel et responsive.
 **Environnement** : build de production Next.js, serveur local port 3100, Chrome headless avec CDP.
 
+> **Note de succession (02/12/2026)** : la direction « Cadastre vivant » et la
+> palette de cette validation ont été remplacées par la direction validée
+> S0.3 (planches 1-3) : Inter, feuille vectorielle, palette verte accessible.
+> Voir `docs/09-IDENTITE-VISUELLE.md` et
+> `docs/RAPPORT-PROTOTYPE-MOBILE-2026-12-02.md`. Les captures et métriques de
+> ce document restent des preuves de l'audit S0.2.
+
 ---
 
 ## 1. Skills et outils
@@ -87,7 +94,12 @@ Aucun débordement horizontal détecté. Les captures ont été produites après
 
 ## 6. Contenu et honnêteté
 
-- Aucun prix affiché.
+> Cette section décrit le prototype `/prototype/onboarding` et la page
+> publique de S0.2. Le prototype `/app` de S0.3 contient des prix et des noms
+> de démonstration, mais les signale en permanence par le bandeau
+> « Démonstration — données fictives ».
+
+- Aucun prix affiché sur la page publique et le prototype d'onboarding.
 - Aucun partenaire nommé.
 - Aucun chiffre d'activité.
 - Aucun témoignage.

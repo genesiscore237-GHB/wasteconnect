@@ -7,6 +7,7 @@
   --color-surface-2: var(--wc-surface-2);
   --color-surface-3: var(--wc-surface-3);
   --color-ink: var(--wc-ink);
+  --color-body: var(--wc-body);
   --color-muted: var(--wc-muted);
   --color-line: var(--wc-line);
   --color-line-2: var(--wc-line-2);
@@ -18,6 +19,15 @@
   --color-accent-hover: var(--wc-accent-hover);
   --color-accent-2: var(--wc-accent-2);
   --color-accent-ink: var(--wc-accent-ink);
+  --color-brand: var(--wc-brand);
+  --color-brand-2: var(--wc-brand-2);
+  --color-blue: var(--wc-blue);
+  --color-blue-2: var(--wc-blue-2);
+  --color-orange: var(--wc-orange);
+  --color-orange-ink: var(--wc-orange-ink);
+  --color-orange-2: var(--wc-orange-2);
+  --color-purple: var(--wc-purple);
+  --color-purple-2: var(--wc-purple-2);
   --color-mark: var(--wc-mark);
   --color-mark-ink: var(--wc-mark-ink);
   --color-success: var(--wc-success);
@@ -38,6 +48,7 @@
   --radius-sm: var(--wc-radius-sm);
   --radius-md: var(--wc-radius-md);
   --radius-lg: var(--wc-radius-lg);
+  --radius-xl: var(--wc-radius-xl);
 }
 
 html {

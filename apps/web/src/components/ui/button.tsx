@@ -14,7 +14,7 @@ type Variant =
 type Size = "sm" | "md" | "lg";
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--wc-focus)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--wc-bg)] disabled:pointer-events-none disabled:opacity-55";
+  "inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--wc-focus)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--wc-bg)] disabled:pointer-events-none disabled:opacity-55";
 
 const variants: Record<Variant, string> = {
   primary:
@@ -23,9 +23,9 @@ const variants: Record<Variant, string> = {
     "border border-line bg-surface text-ink hover:bg-surface-2",
   ghost: "text-accent hover:bg-[var(--wc-accent-2)]",
   signal:
-    "bg-[var(--wc-mark)] text-[var(--wc-accent-ink)] hover:bg-[var(--wc-mark-ink)]",
+    "bg-[var(--wc-orange-ink)] text-[var(--wc-accent-ink)] hover:bg-[var(--wc-mark-ink)]",
   inverse:
-    "bg-[var(--wc-accent-2)] text-[var(--wc-navy)] hover:bg-[var(--wc-surface)]",
+    "bg-[var(--wc-surface)] text-[var(--wc-navy)] hover:bg-[var(--wc-accent-2)]",
   "outline-inverse":
     "border border-[var(--wc-navy-dim)] text-[var(--wc-navy-ink)] hover:bg-[var(--wc-navy-2)]",
 };

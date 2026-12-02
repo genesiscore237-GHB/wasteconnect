@@ -193,6 +193,12 @@ export default function HomePage() {
                   </a>
                 ))}
                 <a
+                  href="/app"
+                  className="rounded-md px-3 py-2 text-sm font-semibold text-accent hover:bg-surface-2"
+                >
+                  Démo mobile
+                </a>
+                <a
                   href="/login"
                   className="mt-1 rounded-md border-t border-line px-3 py-2 text-sm font-semibold text-accent hover:bg-surface-2"
                 >
@@ -200,7 +206,10 @@ export default function HomePage() {
                 </a>
               </div>
             </details>
-            <div className="hidden sm:block">
+            <div className="hidden items-center gap-1 sm:flex">
+              <ButtonLink href="/app" variant="ghost" size="sm">
+                Démo mobile
+              </ButtonLink>
               <ButtonLink href="/login" variant="secondary" size="sm">
                 Se connecter
               </ButtonLink>
@@ -228,8 +237,8 @@ export default function HomePage() {
             </p>
 
             <div className="wc-rise wc-rise-delay-2 mt-8 flex flex-wrap gap-3">
-              <ButtonLink href="#fonctionnement" variant="inverse" size="lg" className="w-full sm:w-auto">
-                Voir le fonctionnement
+              <ButtonLink href="/app" variant="inverse" size="lg" className="w-full sm:w-auto">
+                Voir la démo mobile
               </ButtonLink>
               <ButtonLink href="/login" variant="outline-inverse" size="lg" className="w-full sm:w-auto">
                 Accéder à mon espace

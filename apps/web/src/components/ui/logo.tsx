@@ -4,20 +4,24 @@ export function BrandMark({ className = "h-9 w-9" }: { className?: string }) {
       aria-hidden="true"
       viewBox="0 0 32 32"
       fill="none"
-      stroke="currentColor"
-      strokeWidth="1.6"
-      strokeLinecap="round"
       className={className}
     >
-      <path d="M16 4.5a11.5 11.5 0 0 1 9.96 5.74" />
-      <path d="M27.5 16a11.5 11.5 0 0 1-5.74 9.96" />
-      <path d="M16 27.5a11.5 11.5 0 0 1-9.96-5.74" />
-      <path d="M4.5 16a11.5 11.5 0 0 1 5.74-9.96" />
-      <circle cx="16" cy="4.5" r="2.1" fill="currentColor" stroke="none" />
-      <circle cx="27.5" cy="16" r="2.1" fill="currentColor" stroke="none" />
-      <circle cx="16" cy="27.5" r="2.1" fill="currentColor" stroke="none" />
-      <circle cx="4.5" cy="16" r="2.1" fill="currentColor" stroke="none" />
-      <circle cx="16" cy="16" r="2.4" fill="currentColor" stroke="none" opacity="0.35" />
+      <path
+        d="M16 29C8.5 23.5 4 16.5 6 7.5c9.5 0 14 6.5 14 15 0 2.5-1.5 5-4 6.5Z"
+        fill="currentColor"
+      />
+      <path
+        d="M16 29c0-7 2.5-13 7.5-18"
+        stroke="var(--wc-surface)"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        opacity="0.9"
+      />
+      <path
+        d="M18.5 10c1.8-2.5 4.5-3.5 7-3-.3 2.8-2.5 5-5.5 5"
+        fill="currentColor"
+        opacity="0.6"
+      />
     </svg>
   );
 }
@@ -30,31 +34,18 @@ export function Logo({
   className?: string;
 }) {
   return (
-    <span className={`inline-flex items-center gap-3 ${className}`}>
+    <span className={`inline-flex items-center gap-2.5 ${className}`}>
+      <BrandMark
+        className={`h-9 w-9 ${
+          inverse ? "text-[var(--wc-brand-2)]" : "text-[var(--wc-brand)]"
+        }`}
+      />
       <span
-        className={`flex h-10 w-10 items-center justify-center rounded-lg ${
-          inverse
-            ? "bg-[var(--wc-navy-2)] text-[var(--wc-navy-ink)]"
-            : "bg-accent text-[var(--wc-accent-ink)]"
+        className={`text-lg font-bold tracking-tight ${
+          inverse ? "text-[var(--wc-accent-ink)]" : "text-ink"
         }`}
       >
-        <BrandMark className="h-6 w-6" />
-      </span>
-      <span className="flex flex-col leading-none">
-        <span
-          className={`text-base font-bold tracking-tight ${
-            inverse ? "text-[var(--wc-accent-ink)]" : "text-ink"
-          }`}
-        >
-          Waste<span className={inverse ? "text-[var(--wc-navy-dim)]" : "text-accent"}>Connect</span>
-        </span>
-        <span
-          className={`mt-1 font-mono text-[10px] ${
-            inverse ? "text-[var(--wc-navy-dim)]" : "text-muted"
-          }`}
-        >
-          Réseau territorial
-        </span>
+        WasteConnect
       </span>
     </span>
   );

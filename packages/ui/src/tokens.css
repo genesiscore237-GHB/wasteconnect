@@ -1,62 +1,68 @@
 /*
- * Tokens WasteConnect — direction « Cadastre vivant ».
- * Structure héritée de Genesis Core ; palette, typographie, espacements et
- * mouvement adaptés au réseau territorial des déchets et des matières.
- *
- * Contrastes vérifiés :
- * ink #14201A / bg #F1F3EE = 15.02:1
- * muted #536257 / bg #F1F3EE = 5.78:1
- * accent #1F5A3D / blanc = 8.11:1
- * mark #C2410C / blanc = 5.18:1
- * navy-ink #D9E6DD / navy #0F2E22 = 11.37:1
- *
- * Aucune ressource externe : les polices sont chargées via next/font et
- * auto-hébergées au build. Fallback système si indisponible.
+ * Tokens WasteConnect — direction validée (planches 1-3, 02/12/2026).
+ * Vert marque #0F9D58, vert d'action accessible #0B7A43, bleu #2563EB,
+ * orange #F97316 (décoratif) / #C2410C (action), texte #374151,
+ * fond #F3F4F6. Typographie Inter.
  */
 
 :root {
-  --wc-bg: #f1f3ee;
+  --wc-bg: #f3f4f6;
   --wc-surface: #ffffff;
-  --wc-surface-2: #e4eae3;
-  --wc-surface-3: #f8f9f5;
-  --wc-ink: #14201a;
-  --wc-muted: #536257;
-  --wc-faint: #6e7b72;
-  --wc-line: #d3dbd2;
-  --wc-line-2: #e7ece6;
-  --wc-navy: #0f2e22;
-  --wc-navy-2: #17452f;
-  --wc-navy-ink: #d9e6dd;
-  --wc-navy-dim: #9db6a7;
-  --wc-accent: #1f5a3d;
-  --wc-accent-hover: #17472f;
-  --wc-accent-2: #e0eee5;
+  --wc-surface-2: #f9fafb;
+  --wc-surface-3: #ffffff;
+  --wc-ink: #111827;
+  --wc-body: #374151;
+  --wc-muted: #4b5563;
+  --wc-faint: #6b7280;
+  --wc-line: #e5e7eb;
+  --wc-line-2: #f3f4f6;
+
+  --wc-navy: #0b5d3b;
+  --wc-navy-2: #0e6b45;
+  --wc-navy-ink: #d1fae5;
+  --wc-navy-dim: #a7f3d0;
+
+  --wc-accent: #0b7a43;
+  --wc-accent-hover: #096637;
+  --wc-accent-2: #dcfce7;
   --wc-accent-ink: #ffffff;
+
+  --wc-brand: #0f9d58;
+  --wc-brand-2: #dcfce7;
+  --wc-blue: #2563eb;
+  --wc-blue-2: #dbeafe;
+  --wc-orange: #f97316;
+  --wc-orange-ink: #c2410c;
+  --wc-orange-2: #ffedd5;
+  --wc-purple: #7e22ce;
+  --wc-purple-2: #f3e8ff;
+
   --wc-mark: #c2410c;
-  --wc-mark-ink: #7c2d12;
-  --wc-focus: #2e7d4f;
-  --wc-selection: #d8e8de;
-  --wc-success: #1d8556;
-  --wc-success-bg: #ddf1e6;
-  --wc-success-text: #126b43;
-  --wc-warn: #a86a12;
-  --wc-warn-bg: #f8ecd5;
-  --wc-warn-text: #7a4a00;
-  --wc-crit: #bf3a2f;
-  --wc-crit-bg: #f7dedb;
-  --wc-crit-text: #9b2c22;
-  --wc-info: #0e7490;
-  --wc-info-bg: #daf0f4;
-  --wc-info-text: #0b5c6b;
+  --wc-mark-ink: #9a3412;
+  --wc-focus: #0b7a43;
+  --wc-selection: #dcfce7;
 
-  --wc-font-sans: var(--font-manrope, "Segoe UI"), Roboto, Helvetica, Arial, sans-serif;
-  --wc-font-display: var(--font-manrope, "Segoe UI"), Roboto, Helvetica, Arial, sans-serif;
-  --wc-font-mono: var(--font-plex-mono, "JetBrains Mono"), "SFMono-Regular", Consolas, monospace;
+  --wc-success: #0b7a43;
+  --wc-success-bg: #dcfce7;
+  --wc-success-text: #0a6b3a;
+  --wc-warn: #b45309;
+  --wc-warn-bg: #fef3c7;
+  --wc-warn-text: #92400e;
+  --wc-crit: #dc2626;
+  --wc-crit-bg: #fee2e2;
+  --wc-crit-text: #991b1b;
+  --wc-info: #2563eb;
+  --wc-info-bg: #dbeafe;
+  --wc-info-text: #1e40af;
 
-  --wc-text-display: clamp(2.75rem, 6vw, 5rem);
-  --wc-text-h1: clamp(2.25rem, 4.5vw, 3.5rem);
-  --wc-text-h2: clamp(1.75rem, 3vw, 2.5rem);
-  --wc-text-h3: 1.25rem;
+  --wc-font-sans: var(--font-inter, "Segoe UI"), Roboto, Helvetica, Arial, sans-serif;
+  --wc-font-display: var(--font-inter, "Segoe UI"), Roboto, Helvetica, Arial, sans-serif;
+  --wc-font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+  --wc-text-display: clamp(2.5rem, 6vw, 4.5rem);
+  --wc-text-h1: clamp(2rem, 4.5vw, 3rem);
+  --wc-text-h2: clamp(1.5rem, 3vw, 2rem);
+  --wc-text-h3: 1.125rem;
   --wc-text-body: 1rem;
   --wc-text-small: 0.875rem;
   --wc-text-micro: 0.75rem;
@@ -72,13 +78,15 @@
   --wc-space-9: 96px;
   --wc-container: 1200px;
 
-  --wc-radius-sm: 6px;
-  --wc-radius-md: 10px;
-  --wc-radius-lg: 14px;
+  --wc-radius-sm: 8px;
+  --wc-radius-md: 12px;
+  --wc-radius-lg: 16px;
+  --wc-radius-xl: 24px;
   --wc-radius-pill: 999px;
 
-  --wc-shadow-sm: 0 1px 2px rgba(20, 32, 26, 0.06);
-  --wc-shadow-md: 0 8px 24px rgba(20, 32, 26, 0.08);
+  --wc-shadow-sm: 0 1px 3px rgba(17, 24, 39, 0.08);
+  --wc-shadow-md: 0 8px 24px rgba(17, 24, 39, 0.08);
+  --wc-shadow-lg: 0 20px 40px rgba(17, 24, 39, 0.12);
 
   --wc-duration-fast: 120ms;
   --wc-duration-base: 180ms;

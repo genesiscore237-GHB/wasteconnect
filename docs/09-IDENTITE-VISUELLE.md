@@ -1,35 +1,40 @@
 # 09 — Identité visuelle WasteConnect
 
-> **Statut** : direction artistique appliquée à la page publique et au
-> prototype — à valider.
+> **Statut** : direction validée par le porteur le 02/12/2026, appliquée au
+> design system et au prototype mobile `/app`. La page publique actuelle reste
+> à migrer vers cette direction.
 > **Date** : 02/12/2026.
-> **Référence principale** : `03_SPECIFICATIONS_UX_UI.md` §17–20.
-> **Base** : tokens Genesis, déclinés pour WasteConnect.
+> **Références maîtres** : planche 1 (parcours mobile), planche 3 (marque et
+> design system), planche 2 (desktop, abonnements, paiements).
+> **Base** : tokens Genesis déclinés pour WasteConnect.
 
 ---
 
-## 1. Intention — « Cadastre vivant »
+## 1. Intention — « Le marché circulaire de proximité »
 
-WasteConnect est un réseau territorial de besoins, de capacités et de
-matières. L'identité s'inspire d'un **cadastre de terrain** : zones, lignes,
-relevés, itinéraires, matières. Elle doit évoquer la précision, la confiance
-et la circulation, sans reprendre les clichés « éco » (feuilles, vert partout,
-pictogrammes de recyclage).
+WasteConnect rend visibles les besoins, les capacités et les matières d'un
+territoire. L'identité doit évoquer un **service de proximité fiable**, une
+**marketplace simple** et une **démarche environnementale concrète**, sans
+tomber dans le catalogue écologique générique.
 
 La direction retenue :
 
-- fond **chalk froid**, pas crème ;
-- encre **forêt profonde** ;
-- accent **vert forêt** pour l'action ;
-- **terre brûlée** utilisée rarement pour les itinéraires et alertes ;
-- typographie **sans-serif** (Manrope) + **mono** (IBM Plex Mono) ;
-- **carte territoriale dessinée** comme motif distinctif ;
-- sections par **filets et compositions**, pas par cartes empilées ;
-- **un seul moment de mouvement** au chargement.
+- fond **gris très clair** (`#F3F4F6`) et surfaces blanches ;
+- **vert marque** `#0F9D58` pour la reconnaissance, **vert d'action** `#0B7A43`
+  pour les boutons et liens afin de garantir le contraste AA ;
+- **bleu** `#2563EB` pour les informations et les demandes ;
+- **orange** `#F97316` décoratif, **orange d'action** `#C2410C` pour les
+  accents textuels et les ventes ;
+- **feuille vectorielle** comme marque, avec un mot-symbole simple ;
+- typographie **Inter** uniquement ;
+- **cartes arrondies** (12–24 px), ombres douces, hiérarchie claire ;
+- navigation mobile à **5 onglets** : Accueil, Explorer, Activités, Messages,
+  Profil ;
+- mouvement discret, jamais bloquant.
 
-Cette direction évite volontairement le combo générique
-« crème + serif + terracotta + cartes arrondies » et les libellés
-tout-en-majuscules.
+Cette direction reprend les planches validées sans copier les photographies,
+illustrations ou cartes Google Maps des maquettes. Les visuels locaux sont des
+placeholders explicitement identifiés comme démonstration.
 
 ---
 
@@ -37,60 +42,69 @@ tout-en-majuscules.
 
 | Token | Hex | Usage | Contraste |
 |---|---|---|---|
-| `--wc-bg` | `#F1F3EE` | Fond chalk | Encre 15,02:1 |
-| `--wc-surface` | `#FFFFFF` | Surfaces | — |
-| `--wc-surface-2` | `#E4EAE3` | Bandes alternées | — |
-| `--wc-surface-3` | `#F8F9F5` | Surface claire | — |
-| `--wc-ink` | `#14201A` | Texte principal | 15,02:1 |
-| `--wc-muted` | `#536257` | Texte secondaire | 5,78:1 |
-| `--wc-faint` | `#6E7B72` | Texte tertiaire | À vérifier au cas par cas |
-| `--wc-line` | `#D3DBD2` | Filets | — |
-| `--wc-line-2` | `#E7ECE6` | Filets légers | — |
-| `--wc-navy` | `#0F2E22` | Fonds profonds, footer | — |
-| `--wc-navy-2` | `#17452F` | Surfaces sur fond forêt | — |
-| `--wc-navy-ink` | `#D9E6DD` | Texte sur forêt | 11,37:1 |
-| `--wc-navy-dim` | `#9DB6A7` | Texte secondaire sur forêt | — |
-| `--wc-accent` | `#1F5A3D` | Actions, liens | Blanc 8,11:1 |
-| `--wc-accent-hover` | `#17472F` | Hover | — |
-| `--wc-accent-2` | `#E0EEE5` | Fonds d'accent | — |
-| `--wc-accent-ink` | `#FFFFFF` | Texte sur accent | 8,11:1 |
-| `--wc-mark` | `#C2410C` | Itinéraires, signal rare | Blanc 5,18:1 |
-| `--wc-mark-ink` | `#7C2D12` | Texte terre | — |
-| `--wc-focus` | `#2E7D4F` | Focus clavier | 5,05:1 sur blanc |
-| `--wc-selection` | `#D8E8DE` | Sélection | — |
+| `--wc-bg` | `#F3F4F6` | Fond général | Texte `body` 9,37:1 |
+| `--wc-surface` | `#FFFFFF` | Cartes, barres | — |
+| `--wc-surface-2` | `#F9FAFB` | Champs, bandes | — |
+| `--wc-ink` | `#111827` | Titres | 16,1:1 sur blanc |
+| `--wc-body` | `#374151` | Corps de texte | 9,7:1 sur blanc |
+| `--wc-muted` | `#4B5563` | Texte secondaire | 6,9:1 sur blanc |
+| `--wc-faint` | `#6B7280` | Texte tertiaire | 4,8:1 sur blanc |
+| `--wc-line` | `#E5E7EB` | Filets, bordures | — |
+| `--wc-line-2` | `#F3F4F6` | Filets légers | — |
+| `--wc-navy` | `#0B5D3B` | Bannière, fonds profonds | Blanc 8,3:1 |
+| `--wc-navy-2` | `#0E6B45` | Surface sur fond profond | — |
+| `--wc-navy-ink` | `#D1FAE5` | Texte sur fond profond | 7,4:1 |
+| `--wc-navy-dim` | `#A7F3D0` | Texte secondaire sur fond profond | 5,3:1 |
+| `--wc-accent` | `#0B7A43` | Actions, liens | Blanc 5,4:1 |
+| `--wc-accent-hover` | `#096637` | Hover | — |
+| `--wc-accent-2` | `#DCFCE7` | Fonds d'accent | — |
+| `--wc-accent-ink` | `#FFFFFF` | Texte sur accent | 5,4:1 |
+| `--wc-brand` | `#0F9D58` | Marque, accents décoratifs | Ne pas utiliser en texte fin sur blanc |
+| `--wc-brand-2` | `#DCFCE7` | Fonds de marque | — |
+| `--wc-blue` | `#2563EB` | Information, demandes | Blanc 5,2:1 |
+| `--wc-blue-2` | `#DBEAFE` | Fonds d'information | — |
+| `--wc-orange` | `#F97316` | Accent décoratif | Ne pas utiliser en texte fin sur blanc |
+| `--wc-orange-ink` | `#C2410C` | Ventes, alertes | Blanc 5,2:1 |
+| `--wc-orange-2` | `#FFEDD5` | Fonds de vente | — |
+| `--wc-purple` | `#7E22CE` | Accent collector | Blanc 6,3:1 |
+| `--wc-purple-2` | `#F3E8FF` | Fonds collector | — |
+| `--wc-mark` | `#C2410C` | Signal rare | Blanc 5,2:1 |
+| `--wc-mark-ink` | `#9A3412` | Texte signal | — |
+| `--wc-focus` | `#0B7A43` | Focus clavier | 5,4:1 sur blanc |
 
-Statuts : succès `#1D8556`, avertissement `#A86A12`, critique `#BF3A2F`,
-information `#0E7490`, avec leurs fonds/textes Genesis.
+Statuts : succès `#0B7A43` sur `#DCFCE7`, avertissement `#92400E` sur
+`#FEF3C7`, critique `#991B1B` sur `#FEE2E2`, information `#1E40AF` sur
+`#DBEAFE`.
+
+Règle : les couleurs décoratives (`brand`, `orange`) ne portent jamais seules
+un texte fin ou un bouton ; les variantes accessibles (`accent`,
+`orange-ink`) sont utilisées pour l'action.
 
 ---
 
 ## 3. Typographie
 
-- **Manrope** : titres, corps, boutons, navigation.
-- **IBM Plex Mono** : codes, zones, statuts, micro-données, libellés de
-  formulaire.
-- Échelle : `clamp(2.75rem, 6vw, 5rem)` pour le display, puis H1/H2/H3,
-  corps, small, micro.
+- **Inter** : titres, corps, boutons, navigation, données.
+- Chargement via `next/font`, auto-hébergé au build, fallback système.
+- Échelle : display/H1/H2/H3, corps, small, micro.
 - Interlignes généreux, longueur de ligne < 80 caractères.
-- Pas de majuscules décoratives systématiques ; les libellés sont en
-  casse de phrase.
-- Les polices sont chargées via `next/font` et auto-hébergées au build.
-  Fallbacks système définis.
+- Pas de majuscules décoratives systématiques ; libellés en casse de phrase.
+- Le mono n'est pas un motif de marque : il reste réservé aux codes
+  techniques si nécessaire.
 
 ---
 
 ## 4. Logo
 
-Marque **réseau en cycle** : quatre nœuds reliés par des arcs, avec un
-cercle central discret. Elle évoque le réseau territorial et la circulation
-des matières, sans feuille ni flèche de recyclage.
+Marque **feuille vectorielle** : une feuille pleine, nervure claire, petite
+feuille secondaire. Elle évoque la matière organique et la valorisation sans
+reprendre un pictogramme de recyclage standard.
 
-- Fond vert forêt, trait clair.
+- Vert marque `#0F9D58` sur fond clair ; vert clair sur fond profond.
 - Lisible en 24 px.
 - Déclinée en clair et en inverse.
-- Le nom « WasteConnect » est en Manrope, avec « Connect » en accent.
-
-Aucun logo externe n'est utilisé. Le logo définitif reste à valider.
+- Le nom « WasteConnect » est en Inter, graisse 700, sans accessoire.
+- Aucun logo externe n'est utilisé. Le logo définitif reste à valider.
 
 ---
 
@@ -98,17 +112,23 @@ Aucun logo externe n'est utilisé. Le logo définitif reste à valider.
 
 | Composant | Usage |
 |---|---|
-| `Button` / `ButtonLink` | Actions primaires, secondaires, fantômes, signaux, inverses |
-| `Badge` | Statuts, prototype, catégories |
+| `Button` / `ButtonLink` | Actions primaires, secondaires, fantômes, signaux, inverses ; forme pilule |
+| `Badge` | Statuts, catégories, prototype |
 | `Field` | Formulaire, hint, erreur, input 16 px |
-| `Progress` | Progression d'un parcours |
-| `Logo` | Marque claire/inverse |
-| `SectionLabel` | Repère de section, casse de phrase, point coloré |
-| `TerritoryMap` | Illustration territoriale animée |
+| `Logo` / `BrandMark` | Marque claire/inverse |
+| `AppHeader` | En-tête mobile avec retour, titre, action |
+| `BottomNav` | Navigation mobile 5 onglets, safe area |
+| `ListingCard` | Annonce : média, badge, titre, lieu, prix |
+| `CollectorCard` | Collecteur : avatar, vérification, note, disponibilité |
+| `MediaPlaceholder` | Visuel local de démonstration, sans photo copiée |
+| `MapPreview` | Carte illustrative, sans tuiles externes |
+| `Chip` | Filtres et catégories |
+| `DemoBanner` | Bandeau « Démonstration — données fictives » |
 
 Règles : tokens uniquement, focus visible, zones tactiles ≥ 44 px,
 contrastes AA, pas de composant qui imite un autre avec un comportement
-différent.
+différent. Les boutons sont en pilule ; les cartes utilisent 16 px de rayon,
+les grands blocs 24 px.
 
 ---
 
@@ -116,26 +136,25 @@ différent.
 
 - Entrée hero : 700 ms, `cubic-bezier(0.16,1,0.3,1)`.
 - Tracé carte : 1100 ms, une seule fois.
-- Nœuds : 500 ms.
+- Cartes : hover 120–180 ms, translation légère.
 - Transition d'étape : 320 ms.
-- Hover/focus : 120–180 ms.
-
-Aucune animation ne bloque une action, ne masque une information ou ne
-porte seule un statut. `prefers-reduced-motion` désactive les animations
-non essentielles.
+- `prefers-reduced-motion` désactive les animations non essentielles.
+- Aucune animation ne bloque une action, ne masque une information ou ne
+  porte seule un statut.
 
 ---
 
 ## 7. Accessibilité
 
-- Contraste AA sur les textes principaux.
+- Contraste AA sur les textes et les actions.
 - Focus visible sur tous les éléments interactifs.
 - Pas d'information uniquement par la couleur.
-- Libellés explicites, `aria-live` pour les étapes du prototype.
+- Libellés explicites, `aria-current` sur la navigation, `aria-pressed` sur
+  les filtres.
 - Inputs à 16 px pour éviter le zoom iOS.
 - `min-h-dvh`, `safe-area-inset-bottom` sur les barres mobiles.
-- Navigation clavier et `details/summary` natifs.
-- Aucune ressource externe à l'exécution.
+- Navigation clavier, `details/summary` natifs.
+- Aucune ressource externe à l'exécution (polices, images, cartes, scripts).
 
 ---
 
@@ -143,16 +162,17 @@ non essentielles.
 
 **À faire**
 
-- Utiliser le vert forêt pour l'action, la terre pour le signal rare.
-- Laisser respirer les sections ; préférer les filets aux cartes.
-- Utiliser la carte et les codes mono comme motifs propres.
+- Utiliser le vert d'action `#0B7A43` pour les boutons et liens sur fond clair.
+- Utiliser la feuille comme signature, sans multiplier les pictogrammes éco.
+- Laisser respirer les écrans ; hiérarchiser par cartes et espacements.
 - Écrire des libellés courts, actifs, en casse de phrase.
+- Marquer explicitement toute donnée de démonstration.
 - Tester sur mobile réel avant validation.
 
 **À ne pas faire**
 
-- Fond crème + serif + terracotta + cartes arrondies (combo générique).
-- Feuilles, pictogrammes de recyclage répétés, vert néon.
+- Texte blanc sur le vert marque `#0F9D58` ou l'orange décoratif `#F97316`.
+- Feuilles, pictogrammes de recyclage et vert néon répétés partout.
 - Libellés tout-en-majuscules et numérotation décorative.
 - Ombres lourdes, verre, dégradés gratuits.
 - Chiffres, témoignages ou partenaires inventés.
@@ -164,11 +184,13 @@ non essentielles.
 
 | Élément | Tokens |
 |---|---|
-| Page publique | `bg`, `surface`, `ink`, `muted`, `accent` |
-| Hero | `navy`, `navy-ink`, `accent-2`, `mark` |
-| Profils / étapes | `surface`, `line`, `ink`, `muted` |
-| Statuts | `success`, `warn`, `crit`, `info` |
-| Prototype | `surface`, `accent`, `warn-bg`, `progress` |
+| Application mobile `/app` | `bg`, `surface`, `ink`, `body`, `accent` |
+| Bannière d'accueil | `navy`, `navy-ink`, `accent-ink` |
+| Actions rapides | `accent-2`, `blue-2`, `orange-2`, `purple-2` |
+| Annonces | `surface`, `line`, `info` / `warn` / `success` |
+| Collecteurs | `surface`, `line`, `brand`, `success` |
+| Prototype | `warn-bg`, `warn-text`, `surface` |
+| Page publique | **à migrer** vers la direction validée |
 | Back-office | `navy` sidebar, `surface` contenu |
 
 ---
@@ -176,7 +198,10 @@ non essentielles.
 ## 10. Décisions ouvertes
 
 - Validation du logo définitif.
-- Photographies/illustrations : aucune pour l'instant.
+- Photographies/illustrations réelles : à fournir ou à produire ; les
+  placeholders actuels ne sont pas des assets de production.
+- Migration de la page publique vers la direction validée.
 - Mode sombre : non prioritaire.
 - Déclinaison par espace : à étudier sans multiplier les identités.
 - Tests sur appareils Android modestes réels.
+- Branchement de la messagerie, des transactions et des abonnements.

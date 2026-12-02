@@ -242,6 +242,26 @@ Suite à l'écart CDC du module Clients, mise en place d'un processus obligatoir
 - Preuves : lint/typecheck/test/build verts, `curl /` 200, `/login` 200,
   `/gestion` anonyme 307.
 
+## [S0.3] — 02/12/2026 — Direction validée et prototype mobile 6 écrans
+
+- Référence maître validée : planche 3 (marque/design system) + planche 1
+  (parcours mobile) + planche 2 (desktop et parcours complets).
+- Nouvelle palette accessible : vert marque `#0F9D58`, vert d'action `#0B7A43`,
+  bleu `#2563EB`, orange décoratif `#F97316`, orange d'action `#C2410C`,
+  texte `#374151`, fond `#F3F4F6`.
+- Typographie **Inter** via `next/font`, logo **feuille vectorielle**, boutons
+  pilule, cartes 12–24 px, navigation mobile 5 onglets.
+- Prototype `/app` : accueil, « Quel est votre besoin ? », « Autour de vous »,
+  détail d'annonce, « Trouver un collecteur », « Votre proposition », plus
+  activités, messages et profil.
+- Données fictives limitées à la démonstration et signalées en permanence par
+  le bandeau « Démonstration — données fictives » ; `noindex`.
+- Parcours interactifs testés : présélection du besoin, feedback prototype,
+  recherche/filtres, sélection de collecteur, envoi simulé de proposition.
+- Limites : photos/illustrations exactes non fournies, carte illustrative
+  locale, messagerie et transactions non branchées, landing publique encore à
+  migrer.
+
 ## [S0.2] — 02/12/2026 — Design system, prototype et audit visuel
 
 - Direction artistique « Cadastre vivant » : fond chalk froid, encre forêt,
@@ -268,8 +288,10 @@ Suite à l'écart CDC du module Clients, mise en place d'un processus obligatoir
   tables de liaison (P1d.4).
 - **Processus CDC-first** : D0 + matrice de traçabilité + checklist obligatoires
   pour chaque module.
-- **S0.1/S0.2** : page publique, direction artistique, design system et
-  prototype d'onboarding livrés, sans inscription ni tarif. À auditer.
+- **S0.1/S0.2/S0.3** : page publique, design system et prototypes
+  d'onboarding et mobile livrés, sans inscription ni tarif. La direction
+  visuelle de S0.2 est remplacée par la palette validée de S0.3 ; la landing
+  publique reste à migrer.
 - Prochaine étape : **Sprint 0.2 — D0 comptes/organisations/activités**, avant
   les modules territoriaux et les opérations avancées.
 
