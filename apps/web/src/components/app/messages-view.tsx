@@ -1,9 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import { fr } from "@wasteconnect/i18n";
 import { AppHeader } from "@/components/app/app-header";
 import { Icon } from "@/components/icons";
 import { conversations } from "@/lib/demo";
+
+const a = fr.app.messages;
 
 const avatarTones = {
   green: "bg-[var(--wc-accent-2)] text-[var(--wc-accent)]",
@@ -23,7 +26,7 @@ export function MessagesView() {
 
   return (
     <>
-      <AppHeader title="Messages" />
+      <AppHeader title={a.title} />
 
       <div className="px-4 pb-6 pt-4">
         <div className="relative">
@@ -34,8 +37,8 @@ export function MessagesView() {
           <input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Rechercher une conversation…"
-            aria-label="Rechercher une conversation"
+            placeholder={a.searchPlaceholder}
+            aria-label={a.searchAria}
             className="h-11 w-full rounded-full border border-line bg-surface pl-9 pr-4 text-base text-ink placeholder:text-[var(--wc-faint)] focus-visible:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--wc-focus)]"
           />
         </div>
@@ -69,7 +72,7 @@ export function MessagesView() {
                 </div>
                 {conversation.unread ? (
                   <span
-                    aria-label="Non lu"
+                    aria-label={a.unread}
                     className="h-2 w-2 shrink-0 rounded-full bg-[var(--wc-brand)]"
                   />
                 ) : null}
@@ -79,11 +82,9 @@ export function MessagesView() {
             <div className="p-6 text-center">
               <Icon name="message" className="mx-auto h-6 w-6 text-muted" />
               <p className="mt-2 text-sm font-semibold text-ink">
-                Aucune conversation.
+                {a.emptyTitle}
               </p>
-              <p className="mt-1 text-xs text-muted">
-                Modifiez votre recherche.
-              </p>
+              <p className="mt-1 text-xs text-muted">{a.emptyText}</p>
             </div>
           )}
         </div>
@@ -91,11 +92,10 @@ export function MessagesView() {
         <div className="mt-4 rounded-xl border border-line bg-surface-2 p-4 text-center">
           <Icon name="message" className="mx-auto h-5 w-5 text-muted" />
           <p className="mt-2 text-xs font-semibold text-ink">
-            Messagerie non branchée.
+            {a.offlineTitle}
           </p>
           <p className="mt-1 text-micro leading-relaxed text-muted">
-            Prototype : l&apos;ouverture des conversations et l&apos;envoi de
-            messages seront disponibles après intégration du backend.
+            {a.offlineText}
           </p>
         </div>
       </div>

@@ -1,7 +1,10 @@
 import Link from "next/link";
+import { fr } from "@wasteconnect/i18n";
 import { Icon } from "@/components/icons";
 import { ListingCard } from "@/components/app/listing-card";
 import { currentUser, homeListings } from "@/lib/demo";
+
+const a = fr.app.home;
 
 export default function MobileHomePage() {
   const nearby = homeListings;
@@ -11,15 +14,13 @@ export default function MobileHomePage() {
       <header className="flex items-start justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-ink">
-            Bonjour {currentUser.name}
+            {a.greeting} {currentUser.name}
           </h1>
-          <p className="mt-1 text-sm text-muted">
-            Ensemble pour une ville plus propre !
-          </p>
+          <p className="mt-1 text-sm text-muted">{a.subtitle}</p>
         </div>
         <Link
           href="/app/activites"
-          aria-label="Activités et notifications"
+          aria-label={a.notifications}
           className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line bg-surface text-ink hover:bg-surface-2"
         >
           <Icon name="bell" className="h-5 w-5" />
@@ -36,19 +37,19 @@ export default function MobileHomePage() {
       <section className="relative mt-5 overflow-hidden rounded-2xl bg-[var(--wc-navy)] p-5 text-[var(--wc-navy-ink)] shadow-sm">
         <div className="relative z-10 max-w-[72%]">
           <p className="text-micro font-medium text-[var(--wc-navy-dim)]">
-            Agissons pour
+            {a.heroKicker}
           </p>
           <h2 className="mt-1 text-2xl font-bold leading-tight text-[var(--wc-accent-ink)]">
-            l&apos;environnement
+            {a.heroTitle}
           </h2>
           <p className="mt-2 text-xs leading-relaxed text-[var(--wc-navy-ink)]">
-            Réduisons, trions, valorisons.
+            {a.heroText}
           </p>
           <Link
             href="/app/besoin?type=collecte"
             className="mt-4 inline-flex min-h-11 items-center justify-center gap-1 rounded-full bg-[var(--wc-surface)] px-4 py-2 text-xs font-semibold text-[var(--wc-navy)]"
           >
-            Découvrir
+            {a.heroCta}
             <Icon name="arrowRight" className="h-3.5 w-3.5" />
           </Link>
         </div>
@@ -64,25 +65,25 @@ export default function MobileHomePage() {
           {[
             {
               href: "/app/besoin?type=collecte",
-              label: "Demander une collecte",
+              label: a.actions[0]!.label,
               icon: "truck" as const,
               tone: "bg-[var(--wc-accent-2)] text-accent",
             },
             {
               href: "/app/besoin?type=vente",
-              label: "Vendre une matière",
+              label: a.actions[1]!.label,
               icon: "package" as const,
               tone: "bg-[var(--wc-blue-2)] text-[var(--wc-blue)]",
             },
             {
               href: "/app/besoin?type=acheteur",
-              label: "Trouver un acheteur",
+              label: a.actions[2]!.label,
               icon: "bag" as const,
               tone: "bg-[var(--wc-orange-2)] text-[var(--wc-orange-ink)]",
             },
             {
               href: "/app/collecteurs",
-              label: "Trouver un collecteur",
+              label: a.actions[3]!.label,
               icon: "users" as const,
               tone: "bg-[var(--wc-purple-2)] text-[var(--wc-purple)]",
             },
@@ -103,12 +104,12 @@ export default function MobileHomePage() {
 
       <section className="mt-7">
         <div className="flex items-center justify-between">
-          <h2 className="text-base font-bold text-ink">Activités proches</h2>
+          <h2 className="text-base font-bold text-ink">{a.nearby}</h2>
           <Link
             href="/app/explorer"
             className="flex min-h-11 items-center gap-1 text-xs font-semibold text-accent"
           >
-            Voir tout
+            {fr.app.common.seeAll}
             <Icon name="chevronRight" className="h-3.5 w-3.5" />
           </Link>
         </div>
@@ -126,11 +127,10 @@ export default function MobileHomePage() {
           </span>
           <div>
             <p className="text-sm font-semibold text-ink">
-              Chaque geste compte.
+              {a.gestureTitle}
             </p>
             <p className="mt-1 text-xs leading-relaxed text-muted">
-              Publiez, échangez et valorisez vos matières avec les acteurs de
-              votre territoire.
+              {a.gestureText}
             </p>
           </div>
         </div>

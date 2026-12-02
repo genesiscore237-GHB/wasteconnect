@@ -3,10 +3,13 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
+import { fr } from "@wasteconnect/i18n";
 import { AppHeader } from "@/components/app/app-header";
 import { Icon, type IconName } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { currentUser } from "@/lib/demo";
+
+const a = fr.app.need;
 
 const needs: Array<{
   value: string;
@@ -16,43 +19,43 @@ const needs: Array<{
 }> = [
   {
     value: "collecte",
-    title: "Collecte",
-    description: "Faire enlever des déchets.",
+    title: a.options[0]!.title,
+    description: a.options[0]!.description,
     icon: "truck",
   },
   {
     value: "vente",
-    title: "Vente de matière",
-    description: "Vendre des matières triées.",
+    title: a.options[1]!.title,
+    description: a.options[1]!.description,
     icon: "package",
   },
   {
     value: "acheteur",
-    title: "Recherche d'acheteur",
-    description: "Trouver un acheteur spécifique.",
+    title: a.options[2]!.title,
+    description: a.options[2]!.description,
     icon: "bag",
   },
   {
     value: "collecteur",
-    title: "Recherche de collecteur",
-    description: "Trouver un collecteur de confiance.",
+    title: a.options[3]!.title,
+    description: a.options[3]!.description,
     icon: "users",
   },
 ];
 
 const categories: Array<{ label: string; icon: IconName }> = [
-  { label: "Ménagers", icon: "home" },
-  { label: "Plastique", icon: "droplet" },
-  { label: "Carton", icon: "package" },
-  { label: "Métaux", icon: "recycle" },
-  { label: "Verre", icon: "bottle" },
+  { label: a.categories[0]!, icon: "home" },
+  { label: a.categories[1]!, icon: "droplet" },
+  { label: a.categories[2]!, icon: "package" },
+  { label: a.categories[3]!, icon: "recycle" },
+  { label: a.categories[4]!, icon: "bottle" },
 ];
 
 export function NeedForm({ initialNeed = "collecte" }: { initialNeed?: string }) {
   const [need, setNeed] = useState(
     needs.some((item) => item.value === initialNeed) ? initialNeed : "collecte",
   );
-  const [category, setCategory] = useState("Ménagers");
+  const [category, setCategory] = useState(a.categories[0]!);
   const [quantity, setQuantity] = useState(100);
   const [submitted, setSubmitted] = useState(false);
   const feedbackRef = useRef<HTMLDivElement>(null);
@@ -66,12 +69,12 @@ export function NeedForm({ initialNeed = "collecte" }: { initialNeed?: string })
   return (
     <>
       <AppHeader
-        title="Quel est votre besoin ?"
+        title={a.title}
         backHref="/app"
         action={
           <Link
             href="/app"
-            aria-label="Fermer"
+            aria-label={a.close}
             className="flex h-11 w-11 items-center justify-center rounded-full text-muted hover:bg-surface-2"
           >
             <Icon name="close" className="h-5 w-5" />
@@ -97,11 +100,9 @@ export function NeedForm({ initialNeed = "collecte" }: { initialNeed?: string })
           ))}
         </div>
 
-        <p className="mt-4 text-xs text-muted">
-          Choisissez le type de service recherché.
-        </p>
+        <p className="mt-4 text-xs text-muted">{a.intro}</p>
 
-        <div role="radiogroup" aria-label="Type de besoin" className="mt-4 grid gap-2">
+        <div role="radiogroup" aria-label={a.typeLabel} className="mt-4 grid gap-2">
           {needs.map((item) => {
             const selected = need === item.value;
             return (
@@ -150,7 +151,7 @@ export function NeedForm({ initialNeed = "collecte" }: { initialNeed?: string })
         </div>
 
         <div className="mt-6 flex items-center justify-between">
-          <h2 className="text-sm font-semibold text-ink">Catégorie de déchets</h2>
+          <h2 className="text-sm font-semibold text-ink">{a.categoryTitle}</h2>
         </div>
         <div className="mt-3 flex gap-2 overflow-x-auto pb-1">
           {categories.map((item) => {
@@ -177,12 +178,12 @@ export function NeedForm({ initialNeed = "collecte" }: { initialNeed?: string })
         <div className="mt-6 rounded-xl border border-line bg-surface p-4">
           <div className="flex items-center justify-between">
             <span className="text-sm font-semibold text-ink">
-              Quantité estimée
+              {a.quantity}
             </span>
             <div className="flex items-center gap-3">
               <button
                 type="button"
-                aria-label="Diminuer la quantité"
+                aria-label={a.decrease}
                 onClick={() => setQuantity((value) => Math.max(10, value - 10))}
                 className="flex h-11 w-11 items-center justify-center rounded-full border border-line text-ink hover:bg-surface-2"
               >
@@ -193,7 +194,7 @@ export function NeedForm({ initialNeed = "collecte" }: { initialNeed?: string })
               </span>
               <button
                 type="button"
-                aria-label="Augmenter la quantité"
+                aria-label={a.increase}
                 onClick={() => setQuantity((value) => value + 10)}
                 className="flex h-11 w-11 items-center justify-center rounded-full border border-line text-ink hover:bg-surface-2"
               >
@@ -204,7 +205,7 @@ export function NeedForm({ initialNeed = "collecte" }: { initialNeed?: string })
         </div>
 
         <div className="mt-4 rounded-xl border border-line bg-surface p-4">
-          <p className="text-xs font-medium text-muted">Votre localisation</p>
+          <p className="text-xs font-medium text-muted">{a.location}</p>
           <p className="mt-1 flex items-center gap-1.5 text-sm font-semibold text-ink">
             <Icon name="mapPin" className="h-4 w-4 text-[var(--wc-brand)]" />
             {currentUser.location}
@@ -218,16 +219,13 @@ export function NeedForm({ initialNeed = "collecte" }: { initialNeed?: string })
             aria-live="polite"
             className="mt-4 rounded-xl border border-[var(--wc-accent-2)] bg-[var(--wc-accent-2)] p-4 text-sm text-[var(--wc-success-text)]"
           >
-            <p className="font-semibold">Prototype — demande non envoyée.</p>
-            <p className="mt-1 text-xs leading-relaxed">
-              Aucun serveur n&apos;a été contacté. Vous pouvez consulter les
-              annonces de démonstration.
-            </p>
+            <p className="font-semibold">{a.feedbackTitle}</p>
+            <p className="mt-1 text-xs leading-relaxed">{a.feedbackText}</p>
             <Link
               href="/app/explorer"
               className="mt-3 inline-flex text-xs font-semibold text-accent underline underline-offset-2"
             >
-              Voir les annonces
+              {a.feedbackLink}
             </Link>
           </div>
         ) : null}
@@ -237,12 +235,12 @@ export function NeedForm({ initialNeed = "collecte" }: { initialNeed?: string })
           className="mt-5 w-full"
           onClick={() => {
             setSubmitted(true);
-            toast.info("Prototype — demande non envoyée.", {
-              description: "Aucun serveur n'a été contacté.",
+            toast.info(a.toastTitle, {
+              description: a.toastDescription,
             });
           }}
         >
-          Continuer
+          {a.continue}
           <Icon name="arrowRight" className="h-4 w-4" />
         </Button>
       </div>

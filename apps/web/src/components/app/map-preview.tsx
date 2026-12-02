@@ -1,10 +1,11 @@
+import { fr } from "@wasteconnect/i18n";
 import { Icon } from "@/components/icons";
 
 export function MapPreview({ className = "" }: { className?: string }) {
   return (
     <div
       role="img"
-      aria-label="Carte illustrative de Biyem-Assi, données de démonstration"
+      aria-label={fr.app.map.aria}
       className={`relative overflow-hidden rounded-2xl border border-line bg-[var(--wc-surface-2)] ${className}`}
     >
       <svg
@@ -41,11 +42,11 @@ export function MapPreview({ className = "" }: { className?: string }) {
       </svg>
       <div className="absolute left-3 top-3 flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-ink shadow-sm">
         <Icon name="mapPin" className="h-3.5 w-3.5 text-[var(--wc-brand)]" />
-        Biyem-Assi
+        {fr.app.map.location}
         <Icon name="chevronDown" className="h-3 w-3 text-muted" />
       </div>
       <span className="absolute bottom-2 right-2 rounded bg-surface/80 px-1.5 py-0.5 text-3xs text-muted">
-        Carte illustrative
+        {fr.app.map.note}
       </span>
     </div>
   );

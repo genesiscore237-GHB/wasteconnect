@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { fr } from "@wasteconnect/i18n";
 import { Icon } from "@/components/icons";
 
 export function AppHeader({
@@ -21,7 +22,7 @@ export function AppHeader({
         {backHref ? (
           <Link
             href={backHref}
-            aria-label="Retour"
+            aria-label={fr.app.common.back}
             className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-ink hover:bg-surface-2"
           >
             <Icon name="arrowLeft" className="h-5 w-5" />

@@ -1,10 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import { fr } from "@wasteconnect/i18n";
 import { AppHeader } from "@/components/app/app-header";
 import { Badge } from "@/components/ui/badge";
 import { Icon } from "@/components/icons";
 import { operations } from "@/lib/demo";
+
+const a = fr.app.activities;
 
 type Tab = "En cours" | "Terminées";
 
@@ -24,17 +27,17 @@ export function ActivitiesView() {
 
   return (
     <>
-      <AppHeader title="Activités" />
+      <AppHeader title={a.title} />
 
       <div className="px-4 pb-6 pt-4">
         <div className="rounded-2xl bg-[var(--wc-navy)] p-4 text-[var(--wc-navy-ink)]">
-          <p className="text-xs text-[var(--wc-navy-dim)]">Ce mois-ci</p>
+          <p className="text-xs text-[var(--wc-navy-dim)]">{a.month}</p>
           <div className="mt-1 flex items-end justify-between gap-4">
             <div>
               <p className="text-2xl font-bold text-[var(--wc-accent-ink)]">
-                3 opérations
+                {a.summary}
               </p>
-              <p className="mt-1 text-xs">2 en cours · 1 livrée</p>
+              <p className="mt-1 text-xs">{a.summaryDetail}</p>
             </div>
             <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--wc-surface)] text-[var(--wc-navy)]">
               <Icon name="recycle" className="h-5 w-5" />
@@ -43,7 +46,7 @@ export function ActivitiesView() {
         </div>
 
         <div className="mt-4 flex rounded-full bg-[var(--wc-surface-2)] p-1">
-          {(["En cours", "Terminées"] as const).map((item) => (
+          {(["En cours", "Terminées"] as const).map((item, index) => (
             <button
               key={item}
               type="button"
@@ -54,7 +57,7 @@ export function ActivitiesView() {
                   : "text-muted"
               }`}
             >
-              {item}
+              {a.tabs[index]}
             </button>
           ))}
         </div>
@@ -95,16 +98,16 @@ export function ActivitiesView() {
                 <span className="h-2 w-2 rounded-full bg-[var(--wc-line)]" />
               </div>
               <div className="mt-2 flex justify-between text-2xs text-muted">
-                <span>Demande</span>
-                <span>Collecte</span>
-                <span>Livraison</span>
+                <span>{a.steps[0]}</span>
+                <span>{a.steps[1]}</span>
+                <span>{a.steps[2]}</span>
               </div>
             </article>
           ))}
         </div>
 
         <p className="mt-4 text-center text-micro leading-relaxed text-muted">
-          Suivi de démonstration. Aucune opération réelle n&apos;est enregistrée.
+          {a.note}
         </p>
       </div>
     </>

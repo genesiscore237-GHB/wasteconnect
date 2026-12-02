@@ -10,7 +10,7 @@
 > une validation D0. Voir `docs/CHECKLIST-MODULE.md` et
 > `docs/INCIDENTS/2026-11-30-CLIENT-CDC-GAP.md`.
 >
-> Dernière mise à jour : 02/12/2026 (S0.7 — i18n et toasts).
+> Dernière mise à jour : 03/12/2026 (S0.8 — i18n de l’UI `/app`).
 >
 > **Recadrages SaaS, territorial et conception approfondie (01/12/2026)** : la
 > vision produit est en cours de validation dans `docs/06-RECADRAGE-SAAS.md`,
@@ -36,7 +36,8 @@
 | S0-08 | Landing publique alignée planche 3 | Planche 3 | IMPLÉMENTÉ — À AUDITER | `apps/web/src/app/page.tsx`, `CityBinIllustration`, `MobileNav` ; **chiffres retirés** et trois piliers sans chiffres ; section Territoire ; D0/G0 public-site amendés ; captures `docs/screenshots/landing-2026-12-02/` ; `docs/RAPPORT-LANDING-2026-12-02.md` |
 | S0-09 | Audit d’écart S0.3/S0.4 vs CDC/UX/AGENTS | AGENTS, CDC | IMPLÉMENTÉ — À AUDITER | `docs/AUDIT-CONFORMITE-S0.3-S0.4.md` ; 10 P0, 10 P1, 6 P2 ; questions Q-040→Q-045 ; corrections S0-10 |
 | S0-10 | Corrections post-audit P0/P1 | S0-09 | IMPLÉMENTÉ — À AUDITER | ADR-020, D0/G0 app-mobile, D0/G0 public-site, stats retirés, section Territoire, tailles tokens, cibles 44 px ; lint/typecheck/test/build verts ; captures mises à jour |
-| S0-11 | I18n — package et landing | M-I18N | IMPLÉMENTÉ — À AUDITER | `packages/i18n/fr.json`, `@wasteconnect/i18n` ; landing `/` externalisée ; prototype `/app` reste à migrer ; lint/typecheck/test/build verts |
+| S0-11 | I18n — package et landing | M-I18N | IMPLÉMENTÉ — À AUDITER | `packages/i18n/fr.json`, `@wasteconnect/i18n` ; landing `/` externalisée ; données de démonstration encore à migrer ; lint/typecheck/test/build verts |
+| S0-12 | I18n — UI du prototype `/app` | M-I18N | IMPLÉMENTÉ — À AUDITER | Composants/pages `/app` migrés vers `fr.app` ; données `lib/demo.ts` encore à migrer |
 
 > **S0.1→S0.6 — limites** : présentation et prototype uniquement. Aucune
 > inscription, aucun tarif, aucune recherche/publication réelle, aucun paiement.
@@ -44,8 +45,8 @@
 > bandeau « Démonstration — données fictives » et ne doivent jamais être
 > présentées comme réelles. Les corrections S0-10 ont retiré les chiffres de la
 > landing, ajouté la section Territoire, créé les D0/G0 de `/app` et aligné la
-> direction dans `ADR-020`/`03`. Restent ouverts : i18n du prototype `/app`,
-> toasts, audit AA complet, backend/guards/RLS et assets définitifs. Les modules
+> direction dans `ADR-020`/`03`. Restent ouverts : i18n des données de démo,
+> audit AA complet, backend/guards/RLS et assets définitifs. Les modules
 > SaaS/territoriaux ne sont pas démarrés.
 
 ## P0 — Cadrage et fondations documentaires

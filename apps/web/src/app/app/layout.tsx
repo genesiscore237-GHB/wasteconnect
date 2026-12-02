@@ -1,11 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Toaster } from "sonner";
+import { fr } from "@wasteconnect/i18n";
 import { BottomNav } from "@/components/app/bottom-nav";
 import { DemoBanner } from "@/components/app/demo-banner";
 
 export const metadata: Metadata = {
-  title: "WasteConnect — Application (démo)",
+  title: fr.app.meta.title,
   robots: { index: false, follow: false },
 };
 

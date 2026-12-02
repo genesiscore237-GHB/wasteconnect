@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { fr } from "@wasteconnect/i18n";
 import { AppHeader } from "@/components/app/app-header";
 import { ListingActions } from "@/components/app/listing-actions";
 import { MediaPlaceholder } from "@/components/app/media-placeholder";
@@ -14,6 +15,8 @@ const badgeTone = {
   Achat: "info",
 } as const;
 
+const a = fr.app.detail;
+
 export default async function ListingDetailPage({
   params,
 }: {
@@ -25,14 +28,18 @@ export default async function ListingDetailPage({
 
   return (
     <>
-      <AppHeader title="Détail de l'annonce" backHref="/app/explorer" action={<ListingActions />} />
+      <AppHeader
+        title={a.title}
+        backHref="/app/explorer"
+        action={<ListingActions />}
+      />
 
       <div className="px-4 pb-6 pt-4">
         <MediaPlaceholder
           icon={listing.icon}
           tone={listing.tone}
           className="h-52 w-full"
-          label={`Illustration de ${listing.title}`}
+          label={`${a.mediaLabelPrefix} ${listing.title}`}
         />
 
         <div className="mt-4 flex flex-wrap items-center gap-2">
@@ -40,7 +47,7 @@ export default async function ListingDetailPage({
           {listing.verified ? (
             <Badge tone="success">
               <Icon name="shield" className="h-3.5 w-3.5" />
-              {listing.kind === "offer" ? "Vendeur vérifié" : "Compte vérifié"}
+              {listing.kind === "offer" ? a.verifiedSeller : a.verifiedAccount}
             </Badge>
           ) : null}
         </div>
@@ -60,7 +67,7 @@ export default async function ListingDetailPage({
         </p>
 
         <section className="mt-5 rounded-2xl border border-line bg-surface p-4">
-          <h2 className="text-sm font-semibold text-ink">Détails</h2>
+          <h2 className="text-sm font-semibold text-ink">{a.details}</h2>
           <p className="mt-2 text-sm leading-relaxed text-muted">
             {listing.description}
           </p>
@@ -68,14 +75,14 @@ export default async function ListingDetailPage({
             <div className="flex items-center justify-between gap-4">
               <span className="flex items-center gap-1.5 text-muted">
                 <Icon name="clock" className="h-4 w-4" />
-                Disponibilité
+                {a.availability}
               </span>
               <span className="font-medium text-ink">{listing.availability}</span>
             </div>
             <div className="flex items-center justify-between gap-4">
               <span className="flex items-center gap-1.5 text-muted">
                 <Icon name="truck" className="h-4 w-4" />
-                Mode de retrait
+                {a.pickup}
               </span>
               <span className="font-medium text-ink">{listing.pickup}</span>
             </div>
@@ -88,24 +95,23 @@ export default async function ListingDetailPage({
             size="lg"
             className="w-full"
           >
-            Faire une proposition
+            {a.proposal}
             <Icon name="arrowRight" className="h-4 w-4" />
           </ButtonLink>
           <ButtonLink href="/app/messages" variant="secondary" size="lg" className="w-full">
             <Icon name="message" className="h-4 w-4" />
-            Contacter
+            {a.contact}
           </ButtonLink>
         </div>
 
         <p className="mt-4 text-center text-micro leading-relaxed text-muted">
-          Prototype de démonstration. Aucune transaction réelle n&apos;est
-          effectuée depuis cet écran.
+          {a.note}
         </p>
         <Link
           href="/app/explorer"
           className="mt-2 block text-center text-xs font-medium text-accent"
         >
-          Revenir aux annonces
+          {a.back}
         </Link>
       </div>
     </>

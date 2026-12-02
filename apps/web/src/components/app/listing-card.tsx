@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { fr } from "@wasteconnect/i18n";
 import { Badge } from "@/components/ui/badge";
 import { Icon } from "@/components/icons";
 import { MediaPlaceholder } from "@/components/app/media-placeholder";
@@ -35,7 +36,7 @@ export function ListingCard({ listing }: { listing: DemoListing }) {
         <div className="mt-auto flex items-center justify-between gap-2 pt-2">
           <span className="text-sm font-bold text-accent">{listing.price}</span>
           <span className="flex items-center gap-1 text-2xs font-medium text-muted">
-            Voir le détail
+            {fr.app.common.seeDetail}
             <Icon name="chevronRight" className="h-3.5 w-3.5" />
           </span>
         </div>

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { toast } from "sonner";
+import { fr } from "@wasteconnect/i18n";
 import { AppHeader } from "@/components/app/app-header";
 import { MediaPlaceholder } from "@/components/app/media-placeholder";
 import { Button } from "@/components/ui/button";
@@ -10,10 +11,12 @@ import { Field, inputClass } from "@/components/ui/field";
 import { Icon } from "@/components/icons";
 import type { DemoListing } from "@/lib/demo";
 
+const a = fr.app.proposal;
+
 const offerTypes = [
-  { value: "fixe", label: "Prix fixe" },
-  { value: "negociable", label: "Prix négociable" },
-  { value: "devis", label: "Sur devis" },
+  { value: "fixe", label: a.offerTypes[0]! },
+  { value: "negociable", label: a.offerTypes[1]! },
+  { value: "devis", label: a.offerTypes[2]! },
 ] as const;
 
 type OfferType = (typeof offerTypes)[number]["value"];
@@ -25,7 +28,7 @@ function formatXaf(value: number) {
 export function ProposalForm({ listing }: { listing: DemoListing }) {
   const [offerType, setOfferType] = useState<OfferType>("fixe");
   const [price, setPrice] = useState(listing.priceValue ?? 140);
-  const [transport, setTransport] = useState("À ma charge");
+  const [transport, setTransport] = useState(a.transportOptions[0]!);
   const [message, setMessage] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
@@ -34,7 +37,7 @@ export function ProposalForm({ listing }: { listing: DemoListing }) {
   if (submitted) {
     return (
       <>
-        <AppHeader title="Votre proposition" backHref={`/app/annonces/${listing.id}`} />
+        <AppHeader title={a.title} backHref={`/app/annonces/${listing.id}`} />
         <div className="px-4 pb-6 pt-6">
           <div
             role="status"
@@ -45,22 +48,20 @@ export function ProposalForm({ listing }: { listing: DemoListing }) {
               <Icon name="check" className="h-6 w-6" />
             </span>
             <h1 className="mt-4 text-lg font-bold text-ink">
-              Prototype — proposition non envoyée.
+              {a.successTitle}
             </h1>
             <p className="mt-2 text-sm leading-relaxed text-muted">
-              Aucun serveur n&apos;a été contacté et aucune proposition réelle
-              n&apos;a été transmise. Le parcours sera branché après validation
-              du backend.
+              {a.successText}
             </p>
             <div className="mt-5 grid gap-2">
               <Button onClick={() => setSubmitted(false)} variant="secondary" size="lg">
-                Modifier la proposition
+                {a.edit}
               </Button>
               <Link
                 href={`/app/annonces/${listing.id}`}
                 className="inline-flex h-11 items-center justify-center rounded-full bg-accent px-5 text-sm font-semibold text-[var(--wc-accent-ink)]"
               >
-                Revenir à l&apos;annonce
+                {a.back}
               </Link>
             </div>
           </div>
@@ -72,7 +73,7 @@ export function ProposalForm({ listing }: { listing: DemoListing }) {
   return (
     <>
       <AppHeader
-        title="Votre proposition"
+        title={a.title}
         backHref={`/app/annonces/${listing.id}`}
       />
 
@@ -94,7 +95,7 @@ export function ProposalForm({ listing }: { listing: DemoListing }) {
         </div>
 
         <div className="mt-5">
-          <p className="text-sm font-semibold text-ink">Votre offre</p>
+          <p className="text-sm font-semibold text-ink">{a.offerTitle}</p>
           <div className="mt-2 flex rounded-full bg-[var(--wc-surface-2)] p-1">
             {offerTypes.map((type) => (
               <button
@@ -118,12 +119,12 @@ export function ProposalForm({ listing }: { listing: DemoListing }) {
             <div className="mt-5 rounded-xl border border-line bg-surface p-4">
               <div className="flex items-center justify-between">
                 <span className="text-sm font-semibold text-ink">
-                  Prix proposé (FCFA/kg)
+                  {a.price}
                 </span>
                 <div className="flex items-center gap-3">
                   <button
                     type="button"
-                    aria-label="Diminuer le prix"
+                    aria-label={a.decrease}
                     onClick={() => setPrice((value) => Math.max(10, value - 10))}
                     className="flex h-11 w-11 items-center justify-center rounded-full border border-line text-ink hover:bg-surface-2"
                   >
@@ -134,7 +135,7 @@ export function ProposalForm({ listing }: { listing: DemoListing }) {
                   </span>
                   <button
                     type="button"
-                    aria-label="Augmenter le prix"
+                    aria-label={a.increase}
                     onClick={() => setPrice((value) => value + 10)}
                     className="flex h-11 w-11 items-center justify-center rounded-full border border-line text-ink hover:bg-surface-2"
                   >
@@ -146,7 +147,7 @@ export function ProposalForm({ listing }: { listing: DemoListing }) {
 
             <div className="mt-4 rounded-xl border border-line bg-surface p-4">
               <label htmlFor="transport" className="text-sm font-semibold text-ink">
-                Transport
+                {a.transport}
               </label>
               <div className="relative mt-2">
                 <select
@@ -155,9 +156,9 @@ export function ProposalForm({ listing }: { listing: DemoListing }) {
                   onChange={(event) => setTransport(event.target.value)}
                   className={`${inputClass} appearance-none pr-9`}
                 >
-                  <option>À ma charge</option>
-                  <option>À la charge du vendeur</option>
-                  <option>À convenir</option>
+                  <option>{a.transportOptions[0]}</option>
+                  <option>{a.transportOptions[1]}</option>
+                  <option>{a.transportOptions[2]}</option>
                 </select>
                 <Icon
                   name="chevronDown"
@@ -168,7 +169,7 @@ export function ProposalForm({ listing }: { listing: DemoListing }) {
 
             <div className="mt-4 flex items-center justify-between rounded-xl bg-[var(--wc-accent-2)] p-4">
               <span className="text-sm font-semibold text-ink">
-                Estimation totale
+                {a.estimate}
               </span>
               <span className="text-lg font-bold text-accent">
                 {formatXaf(total)} FCFA
@@ -177,16 +178,15 @@ export function ProposalForm({ listing }: { listing: DemoListing }) {
           </>
         ) : (
           <div className="mt-4 rounded-xl border border-line bg-surface p-4 text-sm text-muted">
-            Le vendeur recevra votre demande et vous répondra avec ses
-            conditions.
+            {a.devis}
           </div>
         )}
 
         <div className="mt-4">
           <Field
-            label="Message (optionnel)"
+            label={a.messageLabel}
             htmlFor="proposal-message"
-            hint="Précisez vos conditions, la date d'enlèvement ou toute question utile."
+            hint={a.messageHint}
           >
             <textarea
               id="proposal-message"
@@ -194,7 +194,7 @@ export function ProposalForm({ listing }: { listing: DemoListing }) {
               onChange={(event) => setMessage(event.target.value)}
               rows={3}
               className={`${inputClass} resize-none`}
-              placeholder="Précisez vos conditions…"
+              placeholder={a.messagePlaceholder}
             />
           </Field>
         </div>
@@ -204,19 +204,18 @@ export function ProposalForm({ listing }: { listing: DemoListing }) {
           className="mt-5 w-full"
           onClick={() => {
             setSubmitted(true);
-            toast.info("Prototype — proposition non envoyée.", {
-              description: "Aucun serveur n'a été contacté.",
+            toast.info(a.toastTitle, {
+              description: a.toastDescription,
             });
             window.scrollTo({ top: 0, behavior: "smooth" });
           }}
         >
-          Envoyer la proposition
+          {a.submit}
           <Icon name="send" className="h-4 w-4" />
         </Button>
 
         <p className="mt-3 text-center text-micro leading-relaxed text-muted">
-          Prototype de démonstration. Aucune proposition réelle n&apos;est
-          envoyée.
+          {a.note}
         </p>
       </div>
     </>

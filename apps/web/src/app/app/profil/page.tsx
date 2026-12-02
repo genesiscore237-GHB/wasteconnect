@@ -1,22 +1,25 @@
 import Link from "next/link";
+import { fr } from "@wasteconnect/i18n";
 import { AppHeader } from "@/components/app/app-header";
 import { Badge } from "@/components/ui/badge";
 import { Icon, type IconName } from "@/components/icons";
 import { currentUser } from "@/lib/demo";
 
+const a = fr.app.profile;
+
 const menu: Array<{ label: string; icon: IconName }> = [
-  { label: "Mes informations", icon: "user" },
-  { label: "Mes transactions", icon: "wallet" },
-  { label: "Mes abonnements", icon: "card" },
-  { label: "Notifications", icon: "bell" },
-  { label: "Paramètres", icon: "settings" },
-  { label: "Aide & support", icon: "help" },
+  { label: a.menu[0]!, icon: "user" },
+  { label: a.menu[1]!, icon: "wallet" },
+  { label: a.menu[2]!, icon: "card" },
+  { label: a.menu[3]!, icon: "bell" },
+  { label: a.menu[4]!, icon: "settings" },
+  { label: a.menu[5]!, icon: "help" },
 ];
 
 export default function ProfilePage() {
   return (
     <>
-      <AppHeader title="Profil" />
+      <AppHeader title={a.title} />
 
       <div className="px-4 pb-6 pt-5">
         <section className="rounded-2xl border border-line bg-surface p-5 text-center shadow-sm">
@@ -29,7 +32,7 @@ export default function ProfilePage() {
             {currentUser.location}
           </p>
           <div className="mt-3 flex justify-center">
-            <Badge tone="success">Compte de démonstration</Badge>
+            <Badge tone="success">{a.demoBadge}</Badge>
           </div>
         </section>
 
@@ -46,16 +49,15 @@ export default function ProfilePage() {
               <span className="flex-1 text-sm font-medium text-ink">
                 {item.label}
               </span>
-              <Badge tone="neutral">Bientôt</Badge>
+              <Badge tone="neutral">{fr.app.common.soon}</Badge>
             </div>
           ))}
         </section>
 
         <div className="mt-4 rounded-xl border border-line bg-surface-2 p-4">
-          <p className="text-xs font-semibold text-ink">Prototype</p>
+          <p className="text-xs font-semibold text-ink">{fr.app.common.prototype}</p>
           <p className="mt-1 text-micro leading-relaxed text-muted">
-            Ce profil utilise des données fictives. Aucun compte réel, aucune
-            transaction et aucun abonnement ne sont associés à cet écran.
+            {a.note}
           </p>
         </div>
 
@@ -63,7 +65,7 @@ export default function ProfilePage() {
           href="/"
           className="mt-4 flex h-11 items-center justify-center rounded-full border border-line bg-surface text-sm font-semibold text-ink hover:bg-surface-2"
         >
-          Quitter la démo
+          {a.exit}
         </Link>
       </div>
     </>

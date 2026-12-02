@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { fr } from "@wasteconnect/i18n";
 import { Icon } from "@/components/icons";
 
 export function ListingActions() {
@@ -26,7 +27,7 @@ export function ListingActions() {
     <div className="flex items-center gap-1">
       <button
         type="button"
-        aria-label="Partager l'annonce"
+        aria-label={fr.app.listing.share}
         onClick={share}
         className="flex h-11 w-11 items-center justify-center rounded-full text-ink hover:bg-surface-2"
       >
@@ -35,7 +36,9 @@ export function ListingActions() {
       <button
         type="button"
         aria-label={
-          favorite ? "Retirer des favoris" : "Ajouter aux favoris"
+          favorite
+            ? fr.app.listing.favoriteRemove
+            : fr.app.listing.favoriteAdd
         }
         aria-pressed={favorite}
         onClick={() => setFavorite((value) => !value)}
@@ -48,7 +51,7 @@ export function ListingActions() {
       </button>
       {shared ? (
         <span role="status" className="sr-only">
-          Lien copié
+          {fr.app.listing.linkCopied}
         </span>
       ) : null}
     </div>

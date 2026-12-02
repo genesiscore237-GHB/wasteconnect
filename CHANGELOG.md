@@ -242,6 +242,19 @@ Suite à l'écart CDC du module Clients, mise en place d'un processus obligatoir
 - Preuves : lint/typecheck/test/build verts, `curl /` 200, `/login` 200,
   `/gestion` anonyme 307.
 
+## [S0.8] — 03/12/2026 — I18n de l’UI du prototype `/app`
+
+- Tous les libellés d’interface du prototype `/app` passent par
+  `fr.app` : navigation, accueil, besoin, explorer, détail, collecteurs,
+  proposition, activités, messages, profil, carte, badges et actions.
+- Les composants `DemoBanner`, `BottomNav`, `AppHeader`, `ListingCard`,
+  `CollectorCard`, `MapPreview`, `MediaPlaceholder` et `ListingActions`
+  utilisent le package i18n.
+- Les toasts de prototype utilisent les libellés externalisés.
+- Les **données de démonstration** de `lib/demo.ts` restent à migrer ; elles
+  sont clairement fictives.
+- Build/lint/typecheck/tests verts ; captures `/app` mises à jour.
+
 ## [S0.7] — 02/12/2026 — I18n, landing externalisée et toasts
 
 - Création de `packages/i18n` (`@wasteconnect/i18n`, `fr.json`).
@@ -350,12 +363,12 @@ Suite à l'écart CDC du module Clients, mise en place d'un processus obligatoir
   tables de liaison (P1d.4).
 - **Processus CDC-first** : D0 + matrice de traçabilité + checklist obligatoires
   pour chaque module.
-- **S0.1→S0.7** : page publique, design system, prototype d'onboarding,
+- **S0.1→S0.8** : page publique, design system, prototype d'onboarding,
   prototype mobile marketplace et landing alignée planches 1-3. Les corrections
   S0.6 ont retiré les chiffres de la landing, ajouté la section Territoire et
-  créé les D0/G0 du prototype `/app`. S0.7 ajoute `packages/i18n`, externalise
-  la landing et branche `sonner` sur `/app`. L'audit S0-09 et les questions
-  Q-040→Q-045 suivent les écarts restants (i18n app, CDC client, AA, backend).
+  créé les D0/G0 du prototype `/app`. S0.7/S0.8 ajoutent `packages/i18n`,
+  externalisent la landing et l’UI `/app`, et branchent `sonner`. L'audit S0-09
+  suit les écarts restants (données de démo i18n, CDC client, AA, backend).
 - Prochaine étape : **Sprint 0.2 — D0 comptes/organisations/activités**, avant
   les modules territoriaux et les opérations avancées.
 

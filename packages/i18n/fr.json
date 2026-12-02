@@ -248,5 +248,198 @@
       "copyright": "WasteConnect — GENESIS CORE, 2026.",
       "legal": "Pilote en préparation — aucun paiement réel."
     }
+  },
+  "app": {
+    "meta": {
+      "title": "WasteConnect — Application (démo)"
+    },
+    "demoBanner": {
+      "text": "Démonstration — données fictives",
+      "badge": "Prototype"
+    },
+    "nav": {
+      "home": "Accueil",
+      "explorer": "Explorer",
+      "activities": "Activités",
+      "messages": "Messages",
+      "profile": "Profil",
+      "aria": "Navigation de l'application"
+    },
+    "common": {
+      "back": "Retour",
+      "search": "Rechercher",
+      "filter": "Filtres",
+      "seeAll": "Voir tout",
+      "seeDetail": "Voir le détail",
+      "contact": "Contacter",
+      "close": "Fermer",
+      "reviews": "avis",
+      "soon": "Bientôt",
+      "prototype": "Prototype"
+    },
+    "home": {
+      "greeting": "Bonjour",
+      "subtitle": "Ensemble pour une ville plus propre !",
+      "notifications": "Activités et notifications",
+      "heroKicker": "Agissons pour",
+      "heroTitle": "l'environnement",
+      "heroText": "Réduisons, trions, valorisons.",
+      "heroCta": "Découvrir",
+      "actions": [
+        { "label": "Demander une collecte" },
+        { "label": "Vendre une matière" },
+        { "label": "Trouver un acheteur" },
+        { "label": "Trouver un collecteur" }
+      ],
+      "nearby": "Activités proches",
+      "gestureTitle": "Chaque geste compte.",
+      "gestureText": "Publiez, échangez et valorisez vos matières avec les acteurs de votre territoire."
+    },
+    "need": {
+      "title": "Quel est votre besoin ?",
+      "close": "Fermer",
+      "intro": "Choisissez le type de service recherché.",
+      "typeLabel": "Type de besoin",
+      "options": [
+        {
+          "title": "Collecte",
+          "description": "Faire enlever des déchets."
+        },
+        {
+          "title": "Vente de matière",
+          "description": "Vendre des matières triées."
+        },
+        {
+          "title": "Recherche d'acheteur",
+          "description": "Trouver un acheteur spécifique."
+        },
+        {
+          "title": "Recherche de collecteur",
+          "description": "Trouver un collecteur de confiance."
+        }
+      ],
+      "categories": ["Ménagers", "Plastique", "Carton", "Métaux", "Verre"],
+      "categoryTitle": "Catégorie de déchets",
+      "quantity": "Quantité estimée",
+      "decrease": "Diminuer la quantité",
+      "increase": "Augmenter la quantité",
+      "location": "Votre localisation",
+      "feedbackTitle": "Prototype — demande non envoyée.",
+      "feedbackText": "Aucun serveur n'a été contacté. Vous pouvez consulter les annonces de démonstration.",
+      "feedbackLink": "Voir les annonces",
+      "toastTitle": "Prototype — demande non envoyée.",
+      "toastDescription": "Aucun serveur n'a été contacté.",
+      "continue": "Continuer"
+    },
+    "explorer": {
+      "title": "Autour de vous",
+      "searchAction": "Rechercher",
+      "filterAction": "Filtres",
+      "tabs": [
+        { "value": "besoins", "label": "Besoins" },
+        { "value": "offres", "label": "Offres" }
+      ],
+      "searchPlaceholder": "Rechercher une annonce…",
+      "searchAria": "Rechercher une annonce",
+      "filters": ["Tout", "Collecte", "Vente", "Achat"],
+      "emptyTitle": "Aucune annonce ne correspond.",
+      "emptyText": "Modifiez la recherche ou le filtre."
+    },
+    "detail": {
+      "title": "Détail de l'annonce",
+      "verifiedSeller": "Vendeur vérifié",
+      "verifiedAccount": "Compte vérifié",
+      "details": "Détails",
+      "availability": "Disponibilité",
+      "pickup": "Mode de retrait",
+      "proposal": "Faire une proposition",
+      "contact": "Contacter",
+      "note": "Prototype de démonstration. Aucune transaction réelle n'est effectuée depuis cet écran.",
+      "back": "Revenir aux annonces",
+      "mediaLabelPrefix": "Illustration de"
+    },
+    "collectors": {
+      "title": "Trouver un collecteur",
+      "searchAction": "Rechercher un collecteur",
+      "searchPlaceholder": "Rechercher un collecteur…",
+      "filters": ["Toutes", "Particuliers", "Entreprises"],
+      "emptyTitle": "Aucun collecteur ne correspond.",
+      "emptyText": "Modifiez la recherche ou le filtre.",
+      "note": "Carte illustrative et fiches de démonstration. Les collecteurs ne sont pas réels."
+    },
+    "map": {
+      "location": "Biyem-Assi",
+      "note": "Carte illustrative",
+      "aria": "Carte illustrative de Biyem-Assi, données de démonstration"
+    },
+    "proposal": {
+      "title": "Votre proposition",
+      "offerTitle": "Votre offre",
+      "offerTypes": ["Prix fixe", "Prix négociable", "Sur devis"],
+      "price": "Prix proposé (FCFA/kg)",
+      "decrease": "Diminuer le prix",
+      "increase": "Augmenter le prix",
+      "transport": "Transport",
+      "transportOptions": [
+        "À ma charge",
+        "À la charge du vendeur",
+        "À convenir"
+      ],
+      "estimate": "Estimation totale",
+      "devis": "Le vendeur recevra votre demande et vous répondra avec ses conditions.",
+      "messageLabel": "Message (optionnel)",
+      "messageHint": "Précisez vos conditions, la date d'enlèvement ou toute question utile.",
+      "messagePlaceholder": "Précisez vos conditions…",
+      "submit": "Envoyer la proposition",
+      "note": "Prototype de démonstration. Aucune proposition réelle n'est envoyée.",
+      "successTitle": "Prototype — proposition non envoyée.",
+      "successText": "Aucun serveur n'a été contacté et aucune proposition réelle n'a été transmise. Le parcours sera branché après validation du backend.",
+      "edit": "Modifier la proposition",
+      "back": "Revenir à l'annonce",
+      "toastTitle": "Prototype — proposition non envoyée.",
+      "toastDescription": "Aucun serveur n'a été contacté."
+    },
+    "activities": {
+      "title": "Activités",
+      "month": "Ce mois-ci",
+      "summary": "3 opérations",
+      "summaryDetail": "2 en cours · 1 livrée",
+      "tabs": ["En cours", "Terminées"],
+      "steps": ["Demande", "Collecte", "Livraison"],
+      "note": "Suivi de démonstration. Aucune opération réelle n'est enregistrée."
+    },
+    "messages": {
+      "title": "Messages",
+      "searchPlaceholder": "Rechercher une conversation…",
+      "searchAria": "Rechercher une conversation",
+      "emptyTitle": "Aucune conversation.",
+      "emptyText": "Modifiez votre recherche.",
+      "unread": "Non lu",
+      "offlineTitle": "Messagerie non branchée.",
+      "offlineText": "Prototype : l'ouverture des conversations et l'envoi de messages seront disponibles après intégration du backend."
+    },
+    "profile": {
+      "title": "Profil",
+      "demoBadge": "Compte de démonstration",
+      "menu": [
+        "Mes informations",
+        "Mes transactions",
+        "Mes abonnements",
+        "Notifications",
+        "Paramètres",
+        "Aide & support"
+      ],
+      "note": "Ce profil utilise des données fictives. Aucun compte réel, aucune transaction et aucun abonnement ne sont associés à cet écran.",
+      "exit": "Quitter la démo"
+    },
+    "media": {
+      "label": "Illustration de démonstration"
+    },
+    "listing": {
+      "share": "Partager l'annonce",
+      "favoriteAdd": "Ajouter aux favoris",
+      "favoriteRemove": "Retirer des favoris",
+      "linkCopied": "Lien copié"
+    }
   }
 }

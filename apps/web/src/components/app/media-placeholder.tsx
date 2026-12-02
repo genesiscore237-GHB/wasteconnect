@@ -1,3 +1,4 @@
+import { fr } from "@wasteconnect/i18n";
 import { Icon, type IconName } from "@/components/icons";
 
 const tones = {
@@ -14,7 +15,7 @@ export function MediaPlaceholder({
   icon,
   tone = "green",
   className = "h-24 w-24",
-  label = "Illustration de démonstration",
+  label = fr.app.media.label,
 }: {
   icon: IconName;
   tone?: keyof typeof tones;

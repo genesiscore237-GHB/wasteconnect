@@ -1,3 +1,4 @@
+import { fr } from "@wasteconnect/i18n";
 import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
 import { Icon } from "@/components/icons";
@@ -42,7 +43,8 @@ export function CollectorCard({ collector }: { collector: Collector }) {
           <p className="text-xs text-muted">{collector.specialty}</p>
           <p className="mt-1 flex items-center gap-1 text-micro text-muted">
             <Icon name="star" className="h-3.5 w-3.5 text-[var(--wc-orange)]" />
-            {collector.rating} ({collector.reviews} avis) · {collector.experience}
+            {collector.rating} ({collector.reviews} {fr.app.common.reviews}) ·{" "}
+            {collector.experience}
           </p>
           <p className="mt-1 flex items-center gap-1 text-micro text-muted">
             <Icon name="mapPin" className="h-3.5 w-3.5" />
@@ -53,7 +55,7 @@ export function CollectorCard({ collector }: { collector: Collector }) {
       <div className="mt-3 flex items-center justify-between gap-2">
         <Badge tone="success">{collector.availability}</Badge>
         <ButtonLink href="/app/messages" variant="secondary" size="md">
-          Contacter
+          {fr.app.common.contact}
         </ButtonLink>
       </div>
     </article>

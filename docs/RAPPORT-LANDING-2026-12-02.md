@@ -69,8 +69,8 @@ Les quatre cartes de solutions mènent vers les parcours réels de `/app` :
   planche, faute d'asset fourni. Aucun téléchargement externe.
 - **Comptes** : « Découvrir la démo » ouvre le prototype mobile ; la
   connexion reste `/login`.
-- **Textes** : landing externalisée dans `packages/i18n/fr.json` ; le prototype
-  `/app` reste à migrer.
+- **Textes** : landing externalisée dans `packages/i18n/fr.json` ; l’UI
+  `/app` l’est aussi, les données de démonstration restent à migrer.
 
 ---
 
@@ -99,7 +99,8 @@ Les quatre cartes de solutions mènent vers les parcours réels de `/app` :
 - Pas d'inscription réelle ; le bouton principal ouvre la démo mobile.
 - La landing n'est pas encore reliée à un CMS.
 - Pas de test sur appareil physique.
-- Le prototype `/app` n'est pas encore externalisé en i18n.
+- Le prototype `/app` a son UI externalisée ; ses données de démonstration
+  restent à migrer.
 
 ---
 

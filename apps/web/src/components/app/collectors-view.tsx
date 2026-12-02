@@ -1,12 +1,15 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { fr } from "@wasteconnect/i18n";
 import { AppHeader } from "@/components/app/app-header";
 import { Chip } from "@/components/app/chip";
 import { CollectorCard } from "@/components/app/collector-card";
 import { MapPreview } from "@/components/app/map-preview";
 import { Icon } from "@/components/icons";
 import { collectors } from "@/lib/demo";
+
+const a = fr.app.collectors;
 
 type Filter = "Toutes" | "Particuliers" | "Entreprises";
 
@@ -32,12 +35,12 @@ export function CollectorsView() {
   return (
     <>
       <AppHeader
-        title="Trouver un collecteur"
+        title={a.title}
         backHref="/app"
         action={
           <button
             type="button"
-            aria-label="Rechercher un collecteur"
+            aria-label={a.searchAction}
             onClick={() => inputRef.current?.focus()}
             className="flex h-11 w-11 items-center justify-center rounded-full text-muted hover:bg-surface-2"
           >
@@ -58,22 +61,24 @@ export function CollectorsView() {
             ref={inputRef}
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Rechercher un collecteur…"
-            aria-label="Rechercher un collecteur"
+            placeholder={a.searchPlaceholder}
+            aria-label={a.searchAction}
             className="h-11 w-full rounded-full border border-line bg-surface pl-9 pr-4 text-base text-ink placeholder:text-[var(--wc-faint)] focus-visible:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--wc-focus)]"
           />
         </div>
 
         <div className="mt-3 flex gap-2 overflow-x-auto pb-1">
-          {(["Toutes", "Particuliers", "Entreprises"] as const).map((item) => (
-            <Chip
-              key={item}
-              active={filter === item}
-              onClick={() => setFilter(item)}
-            >
-              {item}
-            </Chip>
-          ))}
+          {(["Toutes", "Particuliers", "Entreprises"] as const).map(
+            (item, index) => (
+              <Chip
+                key={item}
+                active={filter === item}
+                onClick={() => setFilter(item)}
+              >
+                {a.filters[index]}
+              </Chip>
+            ),
+          )}
         </div>
 
         <div className="mt-4 grid gap-3">
@@ -85,18 +90,15 @@ export function CollectorsView() {
             <div className="rounded-2xl border border-line bg-surface p-6 text-center">
               <Icon name="users" className="mx-auto h-6 w-6 text-muted" />
               <p className="mt-2 text-sm font-semibold text-ink">
-                Aucun collecteur ne correspond.
+                {a.emptyTitle}
               </p>
-              <p className="mt-1 text-xs text-muted">
-                Modifiez la recherche ou le filtre.
-              </p>
+              <p className="mt-1 text-xs text-muted">{a.emptyText}</p>
             </div>
           )}
         </div>
 
         <p className="mt-4 text-center text-micro leading-relaxed text-muted">
-          Carte illustrative et fiches de démonstration. Les collecteurs ne sont
-          pas réels.
+          {a.note}
         </p>
       </div>
     </>
