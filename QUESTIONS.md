@@ -50,11 +50,20 @@
 | Q-035 | 01/12/2026 | Valider le recadrage SaaS et les décisions D1→D16 | Oui / Oui avec modifications / Non | Voir `docs/06-RECADRAGE-SAAS.md` §13 | |
 | Q-036 | 01/12/2026 | Valider le moteur territorial et les décisions T1→T15 | Oui / Oui avec modifications / Non | Voir `docs/07-RECADRAGE-TERRITORIAL.md` §18 | |
 | Q-037 | 01/12/2026 | Valider la série de conception approfondie 04-06 | Oui / Oui avec modifications / Non | Voir les trois documents et leurs registres de décisions | |
-| Q-038 | 01/12/2026 | Valider la palette écologique et la page publique | Oui / Oui avec modifications / Non | Voir `docs/09-IDENTITE-VISUELLE.md` et `/` | |
-| Q-039 | 02/12/2026 | Valider la direction « Cadastre vivant », le design system et le prototype onboarding | Oui / Oui avec modifications / Non | Voir `03_SPECIFICATIONS_UX_UI.md` §17-20, `docs/09`, `/prototype/onboarding` | |
+| Q-038 | 01/12/2026 | Valider la palette écologique et la page publique | Oui / Oui avec modifications / Non | Voir `docs/09-IDENTITE-VISUELLE.md` et `/` | **Remplacée par Q-040** |
+| Q-039 | 02/12/2026 | Valider la direction « Cadastre vivant », le design system et le prototype onboarding | Oui / Oui avec modifications / Non | Voir `03_SPECIFICATIONS_UX_UI.md` §17-20, `docs/09`, `/prototype/onboarding` | **Remplacée par Q-040** |
+| Q-040 | 02/12/2026 | Valider la direction planches 3/1/2 : Inter, palette accessible, logo feuille, cartes, 5 onglets | Oui / Oui avec modifications / Non | Oui, avec ADR et mise à jour de `03_SPECIFICATIONS_UX_UI.md` et `docs/09` | **GO porteur 02/12/2026 — ADR à formaliser** |
+| Q-041 | 02/12/2026 | Les chiffres 25k+ / 1 200+ / 87 % sur la landing publique | Retirer du public / garder en interne ou prototype / amender le D0 | Retirer du public ; ne jamais présenter comme résultats réels | |
+| Q-042 | 02/12/2026 | Statut de `/app` : prototype interne, prototype public ou futur produit | Interne `noindex` / public avec D0 dédié / futur produit CDC | Prototype interne `noindex` jusqu'à D0 dédié ; retirer le lien public sinon | |
+| Q-043 | 02/12/2026 | 4 onglets client CDC ou 5 onglets marketplace | 4 onglets CDC / 5 onglets marketplace / hybride | 5 onglets pour le prototype marketplace, avec D0 distinct ; ne pas confondre avec le flux client CDC | **5 onglets validés pour la démo — à formaliser** |
+| Q-044 | 02/12/2026 | Priorité de l'internationalisation `M-I18N` | Créer `packages/i18n` maintenant / reporter | Maintenant : invariant AGENTS, aucun texte en dur | |
+| Q-045 | 02/12/2026 | Canal de contact public | Attendre une adresse validée / formulaire dédié / ne pas publier | Attendre une adresse validée ; ne pas inventer | |
 
 ## 3. Points bloquants avant production
 
 - Q-001, Q-005, Q-006, Q-009, Q-011, Q-019, Q-022 sont **bloquants** pour un pilote facturé.
+- Q-040, Q-041, Q-042, Q-043 et Q-044 sont **bloquants avant toute
+  revendication de conformité CDC ou de mise en production publique** du
+  prototype S0.3/S0.4 (voir `docs/AUDIT-CONFORMITE-S0.3-S0.4.md`).
 - Tant qu'ils ne sont pas tranchés, le travail continue sur le socle technique et les
   écrans non dépendants, conformément à la règle “continuer sur ce qui n'est pas bloqué”.

@@ -8,6 +8,10 @@
 
 **Accès local** : `/app` (serveur de production local sur le port 3100)
 
+> **Audit de conformité** : voir `docs/AUDIT-CONFORMITE-S0.3-S0.4.md`. Le
+> prototype est fidèle à la planche 1, mais il n’est pas le flux client CDC §8
+> et ne possède ni D0/G0 dédié ni traçabilité CDC.
+
 ---
 
 ## 1. Référence retenue

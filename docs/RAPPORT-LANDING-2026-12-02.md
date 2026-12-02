@@ -6,6 +6,11 @@
 
 **Statut** : implémentée — à auditer
 
+> **Audit de conformité** : voir `docs/AUDIT-CONFORMITE-S0.3-S0.4.md`. Les
+> chiffres 25k+/1 200+/87 % sont marqués « démonstration », mais restent
+> contraires au D0 public-site tant qu’une décision humaine n’a pas amendé
+> explicitement ce D0.
+
 ---
 
 ## 1. Référence

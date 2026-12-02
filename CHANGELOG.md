@@ -242,6 +242,19 @@ Suite à l'écart CDC du module Clients, mise en place d'un processus obligatoir
 - Preuves : lint/typecheck/test/build verts, `curl /` 200, `/login` 200,
   `/gestion` anonyme 307.
 
+## [S0.5] — 02/12/2026 — Audit d’écart S0.3/S0.4
+
+- Audit formel `docs/AUDIT-CONFORMITE-S0.3-S0.4.md` : 10 P0, 10 P1, 6 P2.
+- Constats bloquants : chiffres fictifs sur la landing publique contraires au
+  D0 ; absence de D0/G0 et de traçabilité pour `/app` ; contradiction avec
+  `03_SPECIFICATIONS_UX_UI.md` (4 onglets, Manrope, « Cadastre vivant ») ;
+  textes en dur et absence de `packages/i18n` ; G0 public-site obsolète.
+- Constats majeurs : `/app` n’est pas le flux client CDC §8 ; section
+  territoire/matching absente ; tailles arbitraires et cibles tactiles
+  incomplètes ; pas de backend/guards/RLS sur les parcours de démonstration.
+- Questions ouvertes Q-040→Q-045 ajoutées ; aucune correction produit ni
+  changement de statut de module appliqué.
+
 ## [S0.4] — 02/12/2026 — Landing publique alignée sur la planche 3
 
 - Header public : logo feuille, navigation Accueil / Solutions / À propos /
