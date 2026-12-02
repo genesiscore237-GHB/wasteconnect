@@ -28,6 +28,8 @@
 | `docs/08-PLAN-MISE-EN-OEUVRE.md` | Plan de mise en œuvre par tranches, dépendances, portes, DoD |
 | `docs/09-IDENTITE-VISUELLE.md` | Palette écologique, contrastes, composants, accessibilité |
 | `docs/VALIDATION-SITE-PUBLIC-2026-12-01.md` | Preuve du site public et des contrastes |
+| `docs/VALIDATION-DESIGN-2026-12-02.md` | Preuve design system, prototype et audit visuel |
+| `docs/screenshots/` | Captures desktop/mobile et prototype |
 | `docs/modules/public-site/00_D0_CADRAGE.md` | D0 du site public de découverte |
 | `docs/modules/public-site/01_G0_PLAN.md` | G0 du site public |
 | `cdc.md` | Annexe technique détaillée (subordonnée, ADR-001) |

@@ -5,19 +5,43 @@
   --color-bg: var(--wc-bg);
   --color-surface: var(--wc-surface);
   --color-surface-2: var(--wc-surface-2);
+  --color-surface-3: var(--wc-surface-3);
   --color-ink: var(--wc-ink);
   --color-muted: var(--wc-muted);
   --color-line: var(--wc-line);
+  --color-line-2: var(--wc-line-2);
+  --color-navy: var(--wc-navy);
+  --color-navy-2: var(--wc-navy-2);
+  --color-navy-ink: var(--wc-navy-ink);
+  --color-navy-dim: var(--wc-navy-dim);
   --color-accent: var(--wc-accent);
   --color-accent-hover: var(--wc-accent-hover);
+  --color-accent-2: var(--wc-accent-2);
+  --color-accent-ink: var(--wc-accent-ink);
   --color-mark: var(--wc-mark);
+  --color-mark-ink: var(--wc-mark-ink);
   --color-success: var(--wc-success);
+  --color-success-bg: var(--wc-success-bg);
+  --color-success-text: var(--wc-success-text);
   --color-warn: var(--wc-warn);
+  --color-warn-bg: var(--wc-warn-bg);
+  --color-warn-text: var(--wc-warn-text);
   --color-crit: var(--wc-crit);
+  --color-crit-bg: var(--wc-crit-bg);
+  --color-crit-text: var(--wc-crit-text);
   --color-info: var(--wc-info);
+  --color-info-bg: var(--wc-info-bg);
+  --color-info-text: var(--wc-info-text);
   --font-sans: var(--wc-font-sans);
   --font-display: var(--wc-font-display);
   --font-mono: var(--wc-font-mono);
+  --radius-sm: var(--wc-radius-sm);
+  --radius-md: var(--wc-radius-md);
+  --radius-lg: var(--wc-radius-lg);
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 html,
@@ -27,11 +51,119 @@ body {
   font-family: var(--wc-font-sans);
 }
 
+body {
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
 * {
   box-sizing: border-box;
+}
+
+button,
+a {
+  touch-action: manipulation;
+}
+
+::selection {
+  background: var(--wc-selection);
+  color: var(--wc-ink);
 }
 
 :focus-visible {
   outline: 3px solid var(--wc-focus);
   outline-offset: 2px;
+}
+
+/* Mouvement orchestré : un seul moment au chargement, pas de révélation
+ * répétée section par section. Les propriétés animées sont opacity/transform
+ * ou stroke-dashoffset (peinture), pas de recalcul de layout. */
+
+@keyframes wc-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes wc-map-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes wc-node-in {
+  from {
+    opacity: 0;
+    transform: scale(0.72);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes wc-step-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.wc-rise {
+  animation: wc-rise var(--wc-duration-reveal) var(--wc-ease-out) both;
+}
+
+.wc-rise-delay-1 {
+  animation-delay: 90ms;
+}
+
+.wc-rise-delay-2 {
+  animation-delay: 180ms;
+}
+
+.wc-map-path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: wc-map-draw 1100ms var(--wc-ease-out) 250ms forwards;
+}
+
+.wc-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wc-node-in 500ms var(--wc-ease-out) 650ms both;
+}
+
+.wc-step {
+  animation: wc-step-in var(--wc-duration-slow) var(--wc-ease-out) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .wc-rise,
+  .wc-map-path,
+  .wc-node,
+  .wc-step {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

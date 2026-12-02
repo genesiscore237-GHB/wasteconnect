@@ -1,5 +1,9 @@
 # Validation — Site public et identité visuelle
 
+> **Note** : la palette et l'audit visuel ont été révisés le 02/12/2026
+> (direction « Cadastre vivant », design system, prototype). Voir
+> `docs/VALIDATION-DESIGN-2026-12-02.md`.
+
 **Date** : 01/12/2026
 **Périmètre** : Sprint 0.1 — page publique `/`, palette écologique, D0/G0.
 **Environnement** : PostgreSQL local non requis pour la page ; build de

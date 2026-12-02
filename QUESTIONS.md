@@ -51,6 +51,7 @@
 | Q-036 | 01/12/2026 | Valider le moteur territorial et les décisions T1→T15 | Oui / Oui avec modifications / Non | Voir `docs/07-RECADRAGE-TERRITORIAL.md` §18 | |
 | Q-037 | 01/12/2026 | Valider la série de conception approfondie 04-06 | Oui / Oui avec modifications / Non | Voir les trois documents et leurs registres de décisions | |
 | Q-038 | 01/12/2026 | Valider la palette écologique et la page publique | Oui / Oui avec modifications / Non | Voir `docs/09-IDENTITE-VISUELLE.md` et `/` | |
+| Q-039 | 02/12/2026 | Valider la direction « Cadastre vivant », le design system et le prototype onboarding | Oui / Oui avec modifications / Non | Voir `03_SPECIFICATIONS_UX_UI.md` §17-20, `docs/09`, `/prototype/onboarding` | |
 
 ## 3. Points bloquants avant production
 

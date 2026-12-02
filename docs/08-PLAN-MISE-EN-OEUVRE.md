@@ -29,7 +29,7 @@
 | Phase | Contenu | Dépendances | Critère de sortie | Statut |
 |---|---|---|---|---|
 | **0. Cadrage** | Valider D1→D16, T1→T15, M1→M15 ; aligner 01/02/03/05 | — | Décisions tracées | En cours |
-| **1. Identité visuelle + site public** | Palette écologique, page de découverte, profils, fonctionnement, FAQ, CTA login | 0 partiel | Page publique accessible, build vert, aucun faux bouton | **IMPLÉMENTÉ — À AUDITER** |
+| **1. Identité visuelle + site public + design system** | Palette écologique, design system, page de découverte, prototype d'onboarding, profils, fonctionnement, FAQ, CTA login | 0 partiel | Page publique accessible, build vert, aucun faux bouton, prototype mobile testable | **IMPLÉMENTÉ — À AUDITER** |
 | **2. Comptes, organisations, activités** | Schéma, memberships, rôles par org, vérification, invitations | 1 | Un compte peut créer/rejoindre une org, changer d'activité, être vérifié | À faire |
 | **3. Territoires, publications, matching** | Zones, besoins/offres, recherche, matching, intérêts, propositions | 2 | Un besoin trouve des offreurs ; une offre trouve des demandeurs | À faire |
 | **4. Offres, abonnements, droits** | Catalogue, souscriptions, entitlements, paiements d'accès, expiration | 2 | Paiement confirmé → activation ; expiration → restriction | À faire |
@@ -50,10 +50,14 @@ explique le produit sans promettre de fonctionnalité non disponible.
 
 ### 3.2 Livrables
 
-- `docs/09-IDENTITE-VISUELLE.md` : palette, contrastes, usages.
+- `docs/09-IDENTITE-VISUELLE.md` : palette, typographie, usages.
 - `packages/ui/src/tokens.css` : déclinaison écologique des tokens.
+- `apps/web/src/components/ui/*` : boutons, badges, champs, progression, logo.
+- `apps/web/src/components/territory-map.tsx` : carte territoriale.
 - `apps/web/src/app/page.tsx` : page publique.
-- `apps/web/src/app/layout.tsx` : métadonnées alignées.
+- `apps/web/src/app/prototype/onboarding/page.tsx` : prototype mobile.
+- `apps/web/src/components/onboarding-prototype.tsx` : parcours en 5 étapes.
+- `apps/web/src/app/layout.tsx` : polices et métadonnées.
 - `docs/modules/public-site/00_D0_CADRAGE.md` et `01_G0_PLAN.md`.
 
 ### 3.3 Hors périmètre
@@ -82,9 +86,25 @@ explique le produit sans promettre de fonctionnalité non disponible.
 - `pnpm lint` : vert.
 - `pnpm typecheck` : 7/7.
 - `pnpm test` : 82 tests.
-- `pnpm build` : vert, `/` statique.
+- `pnpm build` : vert, `/` et `/prototype/onboarding` statiques.
 - `curl /` : 200 ; `/login` : 200 ; `/gestion` anonyme : 307.
-- Palette : contrastes documentés dans `docs/09-IDENTITE-VISUELLE.md`.
+- Captures desktop/mobile dans `docs/screenshots/`.
+- Métriques CDP : mobile 390/390, desktop 1440/1425, aucun débordement.
+- Palette et contrastes documentés dans `docs/09-IDENTITE-VISUELLE.md`.
+
+### 3.6 Sprint 0.1b — Design system et prototype
+
+- Tokens : couleurs, typographie, espacements, rayons, ombres, mouvement,
+  z-index.
+- Composants : `Button`, `ButtonLink`, `Badge`, `Field`, `Progress`, `Logo`,
+  `SectionLabel`, `TerritoryMap`.
+- Prototype `/prototype/onboarding` : 5 étapes, mobile-first, sans serveur,
+  `noindex`, aucune donnée enregistrée.
+- Audit visuel Chrome headless + CDP : captures et métriques.
+- Skills installés : `frontend-design`, `design-system`, `mobile-native`,
+  `animation-performance` ; licences conservées.
+- Figma MCP et Penpot non disponibles ; Vercel skills non installés faute de
+  licence explicite.
 
 ---
 

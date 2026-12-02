@@ -34,6 +34,9 @@ non disponible.
 - Sections : hero, trois moteurs, fonctionnement, profils, territoire,
   confiance, offres (sans prix), FAQ, pied de page.
 - CTA réel vers `/login`.
+- Design system : tokens, boutons, badges, champs, progression, logo.
+- Prototype `/prototype/onboarding` : parcours visuel en 5 étapes, mobile-first,
+  sans enregistrement serveur, `noindex`.
 - Palette écologique appliquée.
 - Responsive, accessibilité AA, focus visible.
 - Aucune ressource externe.
@@ -65,6 +68,8 @@ non disponible.
 | PUB-10 | Tokens | Aucune couleur en dur dans la page |
 | PUB-11 | Aucune ressource externe | Pas de CDN, police, image distante |
 | PUB-12 | Build | lint/typecheck/build verts |
+| PUB-13 | Design system | Tokens et composants réutilisables, aucune couleur en dur |
+| PUB-14 | Prototype | 5 étapes, mobile-first, aucune donnée enregistrée, mention explicite |
 
 ---
 

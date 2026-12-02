@@ -684,3 +684,210 @@ Les écrans doivent être la représentation fidèle des règles métier, et
 non l'inverse. Aucun élément d'interface ne doit laisser croire qu'une
 action, une validation, une collecte, une réception ou un paiement a eu
 lieu si le système ne dispose pas de la confirmation correspondante.
+
+---
+
+## 17. Direction artistique 2026 — « Cadastre vivant »
+
+### 17.1 Intention
+
+WasteConnect est un réseau territorial de besoins, de capacités et de
+matières. La direction artistique s'inspire d'un **cadastre de terrain** :
+cartes, lignes, zones, relevés, matières, itinéraires. Elle doit évoquer la
+précision, la confiance et la circulation, pas une marque « éco » décorative.
+
+Décisions prises :
+
+- **Une seule famille sans-serif** (Manrope) pour les titres et le corps,
+  avec **IBM Plex Mono** pour les codes, zones et données. Pas de serif
+  éditorial générique.
+- **Fond chalk froid** `#F1F3EE`, encre forêt `#14201A`, vert forêt
+  `#1F5A3D`, signal terre `#C2410C` utilisé rarement (itinéraires, alertes).
+- **Cartes réduites au minimum** : sections séparées par des filets, listes,
+  compositions asymétriques. Les cartes ne servent que lorsqu'elles portent
+  une information structurée.
+- **Un seul moment de mouvement** : entrée du hero + tracé de la carte.
+  Pas de révélation répétée section par section.
+- **Motif distinctif** : la carte territoriale dessinée (nœuds, zones,
+  itinéraires), pas une feuille ou un pictogramme de recyclage.
+- **Logo** : marque réseau en cycle (nœuds reliés), lisible en petit.
+
+### 17.2 Palette
+
+| Token | Hex | Usage |
+|---|---|---|
+| `--wc-bg` | `#F1F3EE` | Fond chalk |
+| `--wc-surface` | `#FFFFFF` | Surfaces |
+| `--wc-surface-2` | `#E4EAE3` | Bandes alternées |
+| `--wc-ink` | `#14201A` | Texte principal |
+| `--wc-muted` | `#536257` | Texte secondaire |
+| `--wc-line` | `#D3DBD2` | Filets |
+| `--wc-navy` | `#0F2E22` | Fonds profonds, footer |
+| `--wc-accent` | `#1F5A3D` | Actions, liens |
+| `--wc-accent-2` | `#E0EEE5` | Fonds d'accent |
+| `--wc-mark` | `#C2410C` | Itinéraires, signal rare |
+| `--wc-mark-ink` | `#7C2D12` | Texte terre |
+| `--wc-focus` | `#2E7D4F` | Focus clavier |
+
+Contrastes : encre/fond 15,02:1 ; muted/fond 5,78:1 ; accent/blanc 8,11:1 ;
+terre/blanc 5,18:1 ; texte clair/forêt 11,37:1.
+
+### 17.3 Typographie
+
+- **Manrope** via `next/font`, auto-hébergée au build.
+- **IBM Plex Mono** pour les codes, zones, statuts et micro-données.
+- Échelle : display `clamp(2.75rem, 6vw, 5rem)`, H1, H2, H3, corps, small,
+  micro.
+- Interlignes généreux, longueur de ligne < 80 caractères, pas de
+  majuscules décoratives systématiques.
+
+### 17.4 Composition
+
+- Grille max 1200 px, marges 20 px mobile / 32 px desktop.
+- Sections séparées par des filets, pas par des cartes empilées.
+- Asymétrie maîtrisée : texte à gauche, carte ou liste à droite.
+- Numérotation uniquement pour les séquences réelles (les 5 étapes).
+- Hiérarchie visuelle par taille, graisse et espace, pas par couleur seule.
+
+### 17.5 Mouvement
+
+| Famille | Durée | Courbe | Usage |
+|---|---|---|---|
+| Entrée hero | 700 ms | `cubic-bezier(0.16,1,0.3,1)` | Titre, texte, CTA |
+| Tracé carte | 1100 ms | `cubic-bezier(0.16,1,0.3,1)` | Itinéraires |
+| Nœuds | 500 ms | `cubic-bezier(0.16,1,0.3,1)` | Apparition |
+| Étapes formulaire | 320 ms | `cubic-bezier(0.16,1,0.3,1)` | Transition |
+| Hover/focus | 120–180 ms | linéaire/ease-out | Boutons, liens |
+
+`prefers-reduced-motion` désactive toutes les animations non essentielles.
+Aucune animation ne bloque une action ni ne porte seule une information.
+
+---
+
+## 18. Design System
+
+### 18.1 Tokens
+
+`packages/ui/src/tokens.css` contient :
+
+- couleurs sémantiques ;
+- échelle typographique ;
+- espacements `--wc-space-1` → `--wc-space-9` ;
+- rayons, ombres, container ;
+- durées et courbes de mouvement ;
+- niveaux de superposition.
+
+`apps/web/src/app/globals.css` expose les tokens à Tailwind via `@theme` et
+définit les animations, la sélection, le focus et la réduction de mouvement.
+
+### 18.2 Composants
+
+| Composant | Fichier | Variantes / états |
+|---|---|---|
+| `Button` / `ButtonLink` | `apps/web/src/components/ui/button.tsx` | primary, secondary, ghost, signal, inverse, outline-inverse ; sm/md/lg ; hover, focus, disabled |
+| `Badge` | `apps/web/src/components/ui/badge.tsx` | neutral, accent, signal, success, warning, danger, info |
+| `Field` | `apps/web/src/components/ui/field.tsx` | label, hint, error ; input 16 px |
+| `Progress` | `apps/web/src/components/ui/progress.tsx` | valeur, max, label accessible |
+| `Logo` | `apps/web/src/components/ui/logo.tsx` | clair / inverse |
+| `SectionLabel` | `apps/web/src/components/ui/section-label.tsx` | clair / inverse |
+| `TerritoryMap` | `apps/web/src/components/territory-map.tsx` | carte illustrative animée |
+
+### 18.3 Règles de composant
+
+- Aucune couleur en dur : tokens uniquement.
+- Aucune taille de police arbitraire hors échelle.
+- États hover/focus/disabled/loading/error documentés.
+- Zones tactiles ≥ 44 px sur mobile.
+- Inputs à 16 px minimum pour éviter le zoom iOS.
+- Pas de composant qui ressemble à un autre avec un comportement différent
+  sans justification.
+- Les composants doivent rester utilisables sans animation.
+
+---
+
+## 19. Environnement design, skills et outils
+
+### 19.1 Skills installés et vérifiés
+
+| Skill | Source | Licence | Usage |
+|---|---|---|---|
+| `frontend-design` | github.com/anthropics/skills | Apache-2.0 | Direction artistique, éviter les défauts génériques |
+| `design-system` | github.com/nextlevelbuilder/ui-ux-pro-max-skill | MIT | Tokens, composants, états |
+| `mobile-native` | github.com/emilkowalski/skills | MIT | Comportements tactiles, viewport, 100dvh, inputs |
+| `animation-performance` | github.com/emilkowalski/skills | MIT | Propriétés animées, budget de frame |
+
+Installation vérifiée dans `~/.config/opencode/skills`. Les fichiers de
+licence sont conservés.
+
+### 19.2 Étudiés, non installés
+
+| Ressource | Statut | Raison |
+|---|---|---|
+| `ui-ux-pro-max` (skill principal) | Étudié, non installé | Redondance avec `design-system` ; données volumineuses |
+| `rcs-frontend` | Étudié, non installé | Workflow large, risque de conflit avec les skills retenus |
+| Vercel Agent Skills (`web-design-guidelines`, `react-best-practices`) | Étudié, non installé | Aucune licence explicite dans le dépôt : pas de copie |
+| OpenAI `figma-implement-design` | Étudié, non installé | Nécessite un serveur MCP Figma connecté |
+
+### 19.3 Outils
+
+| Outil | Statut | Usage |
+|---|---|---|
+| Chrome headless + CDP | Disponible et utilisé | Captures desktop/mobile, métriques de largeur |
+| Figma MCP | Non connecté | Aucun token/compte Figma vérifié |
+| Penpot | Non installé | Pas d'instance/Docker disponible |
+| Storybook | Non installé | Non nécessaire à cette tranche |
+| Playwright | Non branché | Tests visuels automatisés à planifier |
+
+### 19.4 Hiérarchie
+
+1. Identité et CDC WasteConnect.
+2. Spécifications 03/04-10.
+3. Skills génériques (conseils, jamais décisions produit).
+4. Références externes (inspiration, jamais copie).
+
+---
+
+## 20. Prototype et audit visuel
+
+### 20.1 Routes
+
+- `/` : page publique de découverte.
+- `/prototype/onboarding` : prototype d'inscription en 5 étapes, sans
+  enregistrement serveur, `noindex`.
+
+### 20.2 Captures
+
+Les captures sont dans `docs/screenshots/` :
+
+- `public-desktop-0.png` … `public-desktop-4500.png` ;
+- `public-mobile-0.png` … `public-mobile-7500.png` ;
+- `onboarding-mobile.png`.
+
+### 20.3 Métriques
+
+| Contexte | Largeur | Scroll width | Hauteur |
+|---|---|---|---|
+| Mobile | 390 | 390 | 8258 |
+| Desktop | 1440 | 1425 | 4783 |
+
+Aucun débordement horizontal détecté. Les captures ont été produites via
+Chrome headless + CDP, après `Emulation.setDeviceMetricsOverride`.
+
+### 20.4 Corrections issues de l'audit
+
+- Header mobile : bouton de connexion déplacé dans le menu pour éviter le
+  débordement.
+- Carte : largeur contrainte, ratio carré, `min-w-0` sur les colonnes.
+- Garde `overflow-x-clip` sur la page.
+- Contrastes vérifiés et documentés.
+- Focus visible, `prefers-reduced-motion`, zones tactiles, inputs 16 px,
+  `min-h-dvh`, `safe-area-inset-bottom` dans le prototype.
+
+### 20.5 Limites
+
+- Pas de test sur appareil physique réel.
+- Pas de test visuel automatisé (Playwright non branché).
+- Pas de Figma/Penpot : la conception est directement dans le code.
+- `next/font` télécharge les polices au build ; les fallbacks système
+  restent définis.
+- Le prototype ne réalise aucune inscription ni paiement.

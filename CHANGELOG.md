@@ -242,6 +242,20 @@ Suite à l'écart CDC du module Clients, mise en place d'un processus obligatoir
 - Preuves : lint/typecheck/test/build verts, `curl /` 200, `/login` 200,
   `/gestion` anonyme 307.
 
+## [S0.2] — 02/12/2026 — Design system, prototype et audit visuel
+
+- Direction artistique « Cadastre vivant » : fond chalk froid, encre forêt,
+  accent forêt, terre rare ; Manrope + IBM Plex Mono ; carte territoriale.
+- Design system : tokens couleurs/typographie/espacements/mouvement, composants
+  Button, Badge, Field, Progress, Logo, SectionLabel, TerritoryMap.
+- Prototype mobile `/prototype/onboarding` en 5 étapes, sans serveur, `noindex`,
+  aucune donnée enregistrée.
+- Audit visuel Chrome headless + CDP : mobile 390/390, desktop 1440/1425,
+  aucun débordement horizontal ; captures dans `docs/screenshots/`.
+- Skills installés et documentés : `frontend-design`, `design-system`,
+  `mobile-native`, `animation-performance`.
+- Aucun prix, partenaire, chiffre ou bouton d'inscription factice.
+
 ## État actuel
 
 - Socle P1b/P1c/P1d livré et testé : auth, sessions, RLS, référentiels, clients,
@@ -254,8 +268,8 @@ Suite à l'écart CDC du module Clients, mise en place d'un processus obligatoir
   tables de liaison (P1d.4).
 - **Processus CDC-first** : D0 + matrice de traçabilité + checklist obligatoires
   pour chaque module.
-- **S0.1** : identité visuelle écologique et page publique de découverte livrées,
-  sans inscription ni tarif. À auditer.
+- **S0.1/S0.2** : page publique, direction artistique, design system et
+  prototype d'onboarding livrés, sans inscription ni tarif. À auditer.
 - Prochaine étape : **Sprint 0.2 — D0 comptes/organisations/activités**, avant
   les modules territoriaux et les opérations avancées.
 

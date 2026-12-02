@@ -1,43 +1,41 @@
 /*
- * Tokens WasteConnect — déclinaison locale des tokens Genesis Core.
- * Source structurelle : libracore-platform/DOC/CHARTE-GRAPHIQUE/design-tokens.json
- * Accents adaptés au contexte écologique et territorial (vert forêt, terre,
- * papier recyclé). Le fichier Genesis externe n'est pas modifié.
+ * Tokens WasteConnect — direction « Cadastre vivant ».
+ * Structure héritée de Genesis Core ; palette, typographie, espacements et
+ * mouvement adaptés au réseau territorial des déchets et des matières.
  *
  * Contrastes vérifiés :
- * ink #1E2A24 / bg #F5F2E9 = 13.29:1
- * muted #4F5F55 / bg #F5F2E9 = 6.05:1
+ * ink #14201A / bg #F1F3EE = 15.02:1
+ * muted #536257 / bg #F1F3EE = 5.78:1
  * accent #1F5A3D / blanc = 8.11:1
- * mark #A65E1F / blanc = 4.95:1
- * navy-ink #D8E6DC / navy #123326 = 6.44:1
+ * mark #C2410C / blanc = 5.18:1
+ * navy-ink #D9E6DD / navy #0F2E22 = 11.37:1
  *
- * Aucune ressource externe : les polices DM Sans / Cormorant Garamond /
- * JetBrains Mono doivent être embarquées localement. En attendant, fallback
- * système.
+ * Aucune ressource externe : les polices sont chargées via next/font et
+ * auto-hébergées au build. Fallback système si indisponible.
  */
 
 :root {
-  --wc-bg: #f5f2e9;
+  --wc-bg: #f1f3ee;
   --wc-surface: #ffffff;
-  --wc-surface-2: #e7ede7;
-  --wc-surface-3: #faf9f4;
-  --wc-ink: #1e2a24;
-  --wc-muted: #4f5f55;
-  --wc-faint: #6b7a70;
-  --wc-line: #d5ddd4;
-  --wc-line-2: #e9ede7;
-  --wc-navy: #123326;
-  --wc-navy-2: #1b4a36;
-  --wc-navy-ink: #d8e6dc;
-  --wc-navy-dim: #9db8a6;
+  --wc-surface-2: #e4eae3;
+  --wc-surface-3: #f8f9f5;
+  --wc-ink: #14201a;
+  --wc-muted: #536257;
+  --wc-faint: #6e7b72;
+  --wc-line: #d3dbd2;
+  --wc-line-2: #e7ece6;
+  --wc-navy: #0f2e22;
+  --wc-navy-2: #17452f;
+  --wc-navy-ink: #d9e6dd;
+  --wc-navy-dim: #9db6a7;
   --wc-accent: #1f5a3d;
   --wc-accent-hover: #17472f;
-  --wc-accent-2: #e3f0e7;
+  --wc-accent-2: #e0eee5;
   --wc-accent-ink: #ffffff;
-  --wc-mark: #a65e1f;
-  --wc-mark-ink: #6f3d12;
+  --wc-mark: #c2410c;
+  --wc-mark-ink: #7c2d12;
   --wc-focus: #2e7d4f;
-  --wc-selection: #dcebe1;
+  --wc-selection: #d8e8de;
   --wc-success: #1d8556;
   --wc-success-bg: #ddf1e6;
   --wc-success-text: #126b43;
@@ -51,13 +49,45 @@
   --wc-info-bg: #daf0f4;
   --wc-info-text: #0b5c6b;
 
-  --wc-font-sans: "DM Sans", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --wc-font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-  --wc-font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --wc-font-sans: var(--font-manrope, "Segoe UI"), Roboto, Helvetica, Arial, sans-serif;
+  --wc-font-display: var(--font-manrope, "Segoe UI"), Roboto, Helvetica, Arial, sans-serif;
+  --wc-font-mono: var(--font-plex-mono, "JetBrains Mono"), "SFMono-Regular", Consolas, monospace;
+
+  --wc-text-display: clamp(2.75rem, 6vw, 5rem);
+  --wc-text-h1: clamp(2.25rem, 4.5vw, 3.5rem);
+  --wc-text-h2: clamp(1.75rem, 3vw, 2.5rem);
+  --wc-text-h3: 1.25rem;
+  --wc-text-body: 1rem;
+  --wc-text-small: 0.875rem;
+  --wc-text-micro: 0.75rem;
+
+  --wc-space-1: 4px;
+  --wc-space-2: 8px;
+  --wc-space-3: 12px;
+  --wc-space-4: 16px;
+  --wc-space-5: 24px;
+  --wc-space-6: 32px;
+  --wc-space-7: 48px;
+  --wc-space-8: 64px;
+  --wc-space-9: 96px;
+  --wc-container: 1200px;
 
   --wc-radius-sm: 6px;
   --wc-radius-md: 10px;
   --wc-radius-lg: 14px;
-  --wc-shadow-sm: 0 1px 2px rgba(30, 42, 36, 0.06);
-  --wc-shadow-md: 0 6px 18px rgba(30, 42, 36, 0.08);
+  --wc-radius-pill: 999px;
+
+  --wc-shadow-sm: 0 1px 2px rgba(20, 32, 26, 0.06);
+  --wc-shadow-md: 0 8px 24px rgba(20, 32, 26, 0.08);
+
+  --wc-duration-fast: 120ms;
+  --wc-duration-base: 180ms;
+  --wc-duration-slow: 320ms;
+  --wc-duration-reveal: 700ms;
+  --wc-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --wc-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --wc-z-header: 40;
+  --wc-z-overlay: 50;
+  --wc-z-toast: 60;
 }

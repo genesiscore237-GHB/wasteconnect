@@ -401,13 +401,16 @@ un contexte écologique et territorial sans inventer une charte concurrente.
 **Décision** :
 - Conserver la structure des tokens Genesis (fond, surfaces, texte, lignes,
   statuts, typographie).
-- Décliner les accents en vert forêt (`#1F5A3D`), terre (`#A65E1F`) et papier
-  recyclé (`#F5F2E9`) dans `packages/ui/src/tokens.css`.
+- Décliner les accents en vert forêt (`#1F5A3D`), terre (`#C2410C`) et fond
+  chalk (`#F1F3EE`) dans `packages/ui/src/tokens.css`.
+- Utiliser Manrope et IBM Plex Mono via `next/font`, auto-hébergées au build.
 - Vérifier les contrastes AA et documenter la palette dans
   `docs/09-IDENTITE-VISUELLE.md`.
 - Aucune couleur en dur dans les composants ; aucune ressource externe.
+- Construire un design system de composants et un prototype mobile
+  `/prototype/onboarding` pour tester la direction.
 
 **Conséquences** :
 - La page publique et le back-office utilisent la même base.
-- Le logo, les polices embarquées et les illustrations restent à valider.
+- Le logo, les photographies et les tests sur appareil réel restent à valider.
 - Toute évolution de la palette doit passer par les tokens.

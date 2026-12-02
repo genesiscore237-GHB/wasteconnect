@@ -16,7 +16,7 @@ Composante de l'écosystème **Genesis Core**, construite selon la
 | Profil | **SaaS** (Vercel + PostgreSQL Supabase/Neon) — pas de profil Edge, pas de mode hors ligne métier |
 | Devise / locale | FCFA sans centimes, français, `Africa/Douala` |
 | Plan | `PLAN_DEFINITIONS` uniquement — mapping à valider (voir `DECISIONS.md` ADR-006) |
-| Statut | **S0.1 — identité visuelle écologique et site public de découverte livrés, à auditer.** Socle P1d.4 conservé (auth, clients, demandes, RBAC, RLS). Conception approfondie 04-06 et recadrages SaaS/territorial à valider. |
+| Statut | **S0.2 — direction artistique, design system, page publique et prototype d'onboarding livrés, à auditer.** Socle P1d.4 conservé (auth, clients, demandes, RBAC, RLS). Conception approfondie 04-06 et recadrages SaaS/territorial à valider. |
 
 ## Périmètre produit
 
@@ -57,6 +57,7 @@ explicitement, sans faux succès ni double soumission.
 | `docs/modules/auth-rbac/01_G0_PLAN.md` | G0 du socle Auth/RBAC |
 | `docs/AUDITS/2026-12-01-RBAC-RUNTIME.md` | Audit RBAC runtime (corrigé P1d.4) |
 | `docs/VALIDATION-DB-2026-12-01.md` | Preuve RBAC/RLS/E2E |
+| `docs/VALIDATION-DESIGN-2026-12-02.md` | Preuve design system, prototype et audit visuel |
 | `docs/INCIDENTS/2026-11-30-CLIENT-CDC-GAP.md` | Post-mortem écart CDC clients |
 | `cdc.md` | Annexe technique détaillée (subordonnée au CDC maître, ADR-001) |
 | `DECISIONS.md` | ADR et arbitrages |

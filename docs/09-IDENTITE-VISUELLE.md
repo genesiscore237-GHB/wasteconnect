@@ -1,192 +1,182 @@
 # 09 — Identité visuelle WasteConnect
 
-> **Statut** : proposition de charte appliquée à la page publique — à valider
-> par le porteur.
-> **Date** : 01/12/2026.
-> **Base** : tokens Genesis Core
-> (`libracore-platform/DOC/CHARTE-GRAPHIQUE/design-tokens.json`), déclinés pour
-> la solution WasteConnect.
+> **Statut** : direction artistique appliquée à la page publique et au
+> prototype — à valider.
+> **Date** : 02/12/2026.
+> **Référence principale** : `03_SPECIFICATIONS_UX_UI.md` §17–20.
+> **Base** : tokens Genesis, déclinés pour WasteConnect.
 
 ---
 
-## 1. Intention
+## 1. Intention — « Cadastre vivant »
 
-WasteConnect doit évoquer :
+WasteConnect est un réseau territorial de besoins, de capacités et de
+matières. L'identité s'inspire d'un **cadastre de terrain** : zones, lignes,
+relevés, itinéraires, matières. Elle doit évoquer la précision, la confiance
+et la circulation, sans reprendre les clichés « éco » (feuilles, vert partout,
+pictogrammes de recyclage).
 
-- **le territoire** : proximité, zones, réseau, ancrage local ;
-- **la matière** : recyclage, tri, valorisation, économie circulaire ;
-- **la confiance** : vérification, preuves, traçabilité, sobriété ;
-- **l'action** : collecter, transporter, acheter, vendre, transformer.
+La direction retenue :
 
-La palette ne doit pas être un « greenwashing » décoratif. Le vert est utilisé
-comme **couleur d'action et de confiance**, pas comme fond permanent. Les
-couleurs terre rappellent la matière et le compost. Le bleu reste réservé à
-l'information et à l'eau.
+- fond **chalk froid**, pas crème ;
+- encre **forêt profonde** ;
+- accent **vert forêt** pour l'action ;
+- **terre brûlée** utilisée rarement pour les itinéraires et alertes ;
+- typographie **sans-serif** (Manrope) + **mono** (IBM Plex Mono) ;
+- **carte territoriale dessinée** comme motif distinctif ;
+- sections par **filets et compositions**, pas par cartes empilées ;
+- **un seul moment de mouvement** au chargement.
+
+Cette direction évite volontairement le combo générique
+« crème + serif + terracotta + cartes arrondies » et les libellés
+tout-en-majuscules.
 
 ---
 
 ## 2. Palette
 
-### 2.1 Fondations
-
 | Token | Hex | Usage | Contraste |
 |---|---|---|---|
-| `--wc-bg` | `#F5F2E9` | Fond général, papier recyclé | Texte `ink` : 13,29:1 |
-| `--wc-surface` | `#FFFFFF` | Cartes, formulaires | — |
-| `--wc-surface-2` | `#E7EDE7` | Sections alternées, badges | — |
-| `--wc-surface-3` | `#FAF9F4` | Surface secondaire claire | — |
-| `--wc-ink` | `#1E2A24` | Texte principal | 13,29:1 sur `bg` |
-| `--wc-muted` | `#4F5F55` | Texte secondaire | 6,05:1 sur `bg` |
-| `--wc-faint` | `#6B7A70` | Texte tertiaire | À vérifier au cas par cas |
-| `--wc-line` | `#D5DDD4` | Bordures | — |
-| `--wc-line-2` | `#E9EDE7` | Bordures légères | — |
-
-### 2.2 Accents
-
-| Token | Hex | Usage | Contraste |
-|---|---|---|---|
-| `--wc-navy` | `#123326` | Barre latérale, fonds profonds | `navy-ink` : 6,44:1 |
-| `--wc-navy-2` | `#1B4A36` | Dégradés, hover | — |
-| `--wc-navy-ink` | `#D8E6DC` | Texte sur fond forêt | 6,44:1 |
-| `--wc-navy-dim` | `#9DB8A6` | Texte secondaire sur forêt | — |
-| `--wc-accent` | `#1F5A3D` | Boutons, liens, actions | Blanc : 8,11:1 |
+| `--wc-bg` | `#F1F3EE` | Fond chalk | Encre 15,02:1 |
+| `--wc-surface` | `#FFFFFF` | Surfaces | — |
+| `--wc-surface-2` | `#E4EAE3` | Bandes alternées | — |
+| `--wc-surface-3` | `#F8F9F5` | Surface claire | — |
+| `--wc-ink` | `#14201A` | Texte principal | 15,02:1 |
+| `--wc-muted` | `#536257` | Texte secondaire | 5,78:1 |
+| `--wc-faint` | `#6E7B72` | Texte tertiaire | À vérifier au cas par cas |
+| `--wc-line` | `#D3DBD2` | Filets | — |
+| `--wc-line-2` | `#E7ECE6` | Filets légers | — |
+| `--wc-navy` | `#0F2E22` | Fonds profonds, footer | — |
+| `--wc-navy-2` | `#17452F` | Surfaces sur fond forêt | — |
+| `--wc-navy-ink` | `#D9E6DD` | Texte sur forêt | 11,37:1 |
+| `--wc-navy-dim` | `#9DB6A7` | Texte secondaire sur forêt | — |
+| `--wc-accent` | `#1F5A3D` | Actions, liens | Blanc 8,11:1 |
 | `--wc-accent-hover` | `#17472F` | Hover | — |
-| `--wc-accent-2` | `#E3F0E7` | Fonds d'accent | — |
+| `--wc-accent-2` | `#E0EEE5` | Fonds d'accent | — |
 | `--wc-accent-ink` | `#FFFFFF` | Texte sur accent | 8,11:1 |
-| `--wc-mark` | `#A65E1F` | Terre, matière, mise en avant | Blanc : 4,95:1 |
-| `--wc-mark-ink` | `#6F3D12` | Texte terre | 7,98:1 sur `bg` |
+| `--wc-mark` | `#C2410C` | Itinéraires, signal rare | Blanc 5,18:1 |
+| `--wc-mark-ink` | `#7C2D12` | Texte terre | — |
 | `--wc-focus` | `#2E7D4F` | Focus clavier | 5,05:1 sur blanc |
-| `--wc-selection` | `#DCEBE1` | Sélection | — |
+| `--wc-selection` | `#D8E8DE` | Sélection | — |
 
-### 2.3 Statuts
-
-Les couleurs de statut restent celles de Genesis, pour la cohérence groupe :
-
-| Statut | Base | Fond | Texte |
-|---|---|---|---|
-| Succès | `#1D8556` | `#DDF1E6` | `#126B43` |
-| Avertissement | `#A86A12` | `#F8ECD5` | `#7A4A00` |
-| Critique | `#BF3A2F` | `#F7DEDB` | `#9B2C22` |
-| Information | `#0E7490` | `#DAF0F4` | `#0B5C6B` |
-
-Ne jamais coder un statut uniquement par la couleur : ajouter un libellé et une
-icône/forme.
+Statuts : succès `#1D8556`, avertissement `#A86A12`, critique `#BF3A2F`,
+information `#0E7490`, avec leurs fonds/textes Genesis.
 
 ---
 
 ## 3. Typographie
 
-- **Sans** : DM Sans, fallback Segoe UI/Roboto/Helvetica.
-- **Display** : Cormorant Garamond, fallback Georgia/serif.
-- **Mono** : JetBrains Mono, fallback Consolas.
-
-Les polices doivent être **embarquées localement** avant production. Aucun CDN,
-aucune ressource externe à l'exécution. En attendant, les fallbacks système sont
-utilisés.
-
-Hiérarchie recommandée :
-
-- H1 : 2,5–3,5 rem, 700, interligne 1,05–1,1.
-- H2 : 1,75–2,25 rem, 700.
-- H3 : 1,25–1,5 rem, 600.
-- Corps : 1 rem, 1,6.
-- Petit : 0,875 rem, 1,5.
-- Micro : 0,75 rem, 1,4, majuscules pour les badges.
+- **Manrope** : titres, corps, boutons, navigation.
+- **IBM Plex Mono** : codes, zones, statuts, micro-données, libellés de
+  formulaire.
+- Échelle : `clamp(2.75rem, 6vw, 5rem)` pour le display, puis H1/H2/H3,
+  corps, small, micro.
+- Interlignes généreux, longueur de ligne < 80 caractères.
+- Pas de majuscules décoratives systématiques ; les libellés sont en
+  casse de phrase.
+- Les polices sont chargées via `next/font` et auto-hébergées au build.
+  Fallbacks système définis.
 
 ---
 
-## 4. Composants
+## 4. Logo
 
-### 4.1 Boutons
+Marque **réseau en cycle** : quatre nœuds reliés par des arcs, avec un
+cercle central discret. Elle évoque le réseau territorial et la circulation
+des matières, sans feuille ni flèche de recyclage.
 
-- **Primaire** : fond `accent`, texte `accent-ink`, rayon 10 px.
-- **Secondaire** : fond `surface`, bordure `line`, texte `ink`.
-- **Terre** : fond `mark`, texte blanc, pour les actions de matière.
-- **Fantôme** : texte `accent`, pas de fond.
-- Focus visible : anneau `focus` 3 px.
+- Fond vert forêt, trait clair.
+- Lisible en 24 px.
+- Déclinée en clair et en inverse.
+- Le nom « WasteConnect » est en Manrope, avec « Connect » en accent.
 
-### 4.2 Cartes
-
-- Fond `surface`, bordure `line`, rayon 14 px, ombre légère.
-- Titre `ink`, description `muted`.
-- Pas de bordure colorée gratuite ; utiliser `accent-2` pour les sections
-  actives.
-
-### 4.3 Badges
-
-- Fond `accent-2`, texte `accent`.
-- Statut : fond `success-bg`/`warn-bg`/`crit-bg`, texte correspondant.
-- Toujours avec un libellé.
-
-### 4.4 Navigation
-
-- Publique : fond `bg`, bordure `line`, liens `muted` → `accent` au hover.
-- Back-office : barre latérale `navy`, texte `navy-ink`, actif `accent-2`/`navy`.
-- Focus clavier visible.
+Aucun logo externe n'est utilisé. Le logo définitif reste à valider.
 
 ---
 
-## 5. Accessibilité
+## 5. Composants
 
-- Contraste AA minimum pour le texte courant.
-- Ne pas utiliser le vert sur le vert sans contraste.
+| Composant | Usage |
+|---|---|
+| `Button` / `ButtonLink` | Actions primaires, secondaires, fantômes, signaux, inverses |
+| `Badge` | Statuts, prototype, catégories |
+| `Field` | Formulaire, hint, erreur, input 16 px |
+| `Progress` | Progression d'un parcours |
+| `Logo` | Marque claire/inverse |
+| `SectionLabel` | Repère de section, casse de phrase, point coloré |
+| `TerritoryMap` | Illustration territoriale animée |
+
+Règles : tokens uniquement, focus visible, zones tactiles ≥ 44 px,
+contrastes AA, pas de composant qui imite un autre avec un comportement
+différent.
+
+---
+
+## 6. Mouvement
+
+- Entrée hero : 700 ms, `cubic-bezier(0.16,1,0.3,1)`.
+- Tracé carte : 1100 ms, une seule fois.
+- Nœuds : 500 ms.
+- Transition d'étape : 320 ms.
+- Hover/focus : 120–180 ms.
+
+Aucune animation ne bloque une action, ne masque une information ou ne
+porte seule un statut. `prefers-reduced-motion` désactive les animations
+non essentielles.
+
+---
+
+## 7. Accessibilité
+
+- Contraste AA sur les textes principaux.
 - Focus visible sur tous les éléments interactifs.
-- Pas de information uniquement par couleur.
-- Tailles de texte lisibles sur mobile.
-- `prefers-reduced-motion` respecté si animations ajoutées.
-- Aucune police/icône externe.
+- Pas d'information uniquement par la couleur.
+- Libellés explicites, `aria-live` pour les étapes du prototype.
+- Inputs à 16 px pour éviter le zoom iOS.
+- `min-h-dvh`, `safe-area-inset-bottom` sur les barres mobiles.
+- Navigation clavier et `details/summary` natifs.
+- Aucune ressource externe à l'exécution.
 
 ---
 
-## 6. À faire / à ne pas faire
+## 8. À faire / à ne pas faire
 
 **À faire**
 
-- Vert forêt pour l'action, terre pour la matière, bleu pour l'information.
-- Fond papier recyclé, surfaces blanches, bordures douces.
-- Illustrations simples, symboliques, sans photos inventées.
-- Vocabulaire concret : collecter, trier, transporter, vendre, acheter.
+- Utiliser le vert forêt pour l'action, la terre pour le signal rare.
+- Laisser respirer les sections ; préférer les filets aux cartes.
+- Utiliser la carte et les codes mono comme motifs propres.
+- Écrire des libellés courts, actifs, en casse de phrase.
+- Tester sur mobile réel avant validation.
 
 **À ne pas faire**
 
-- Vert néon ou dégradés « éco » artificiels.
-- Feuilles/clichés partout.
-- Textes gris trop clairs.
-- Photos de déchets réels sans validation.
-- Chiffres ou témoignages inventés.
-- Promesses de recyclage sans preuve.
+- Fond crème + serif + terracotta + cartes arrondies (combo générique).
+- Feuilles, pictogrammes de recyclage répétés, vert néon.
+- Libellés tout-en-majuscules et numérotation décorative.
+- Ombres lourdes, verre, dégradés gratuits.
+- Chiffres, témoignages ou partenaires inventés.
+- Promesse de recyclage sans preuve.
 
 ---
 
-## 7. Application
+## 9. Application
 
 | Élément | Tokens |
 |---|---|
 | Page publique | `bg`, `surface`, `ink`, `muted`, `accent` |
-| Hero | `navy` → `accent` en dégradé, texte `navy-ink`/blanc |
-| Cartes de profils | `surface`, `line`, `accent-2` |
-| Statuts | `success/warn/crit/info` |
+| Hero | `navy`, `navy-ink`, `accent-2`, `mark` |
+| Profils / étapes | `surface`, `line`, `ink`, `muted` |
+| Statuts | `success`, `warn`, `crit`, `info` |
+| Prototype | `surface`, `accent`, `warn-bg`, `progress` |
 | Back-office | `navy` sidebar, `surface` contenu |
-| Graphiques | `accent`, `mark`, `info`, `success`, `warn` |
 
 ---
 
-## 8. Décisions ouvertes
+## 10. Décisions ouvertes
 
-- Logo définitif (aucun logo inventé pour l'instant).
-- Photographies/illustrations : à valider.
-- Polices embarquées : à intégrer.
+- Validation du logo définitif.
+- Photographies/illustrations : aucune pour l'instant.
 - Mode sombre : non prioritaire.
-- Déclinaison par profil : à étudier sans multiplier les identités.
-
----
-
-## 9. Mise en œuvre technique
-
-Les tokens sont définis dans `packages/ui/src/tokens.css` comme **déclinaison
-WasteConnect** des tokens Genesis. Le fichier Genesis externe n'est pas modifié.
-`apps/web/src/app/globals.css` expose les tokens à Tailwind via `@theme`.
-
-Aucune couleur ne doit être écrite en dur dans les composants : utiliser les
-classes `bg-bg`, `text-ink`, `text-muted`, `bg-accent`, `text-accent`,
-`border-line`, etc.
+- Déclinaison par espace : à étudier sans multiplier les identités.
+- Tests sur appareils Android modestes réels.
