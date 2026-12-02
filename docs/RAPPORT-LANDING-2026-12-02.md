@@ -7,9 +7,9 @@
 **Statut** : implémentée — à auditer
 
 > **Audit de conformité** : voir `docs/AUDIT-CONFORMITE-S0.3-S0.4.md`. Les
-> chiffres 25k+/1 200+/87 % sont marqués « démonstration », mais restent
-> contraires au D0 public-site tant qu’une décision humaine n’a pas amendé
-> explicitement ce D0.
+> chiffres 25k+/1 200+/87 % de la planche ont été retirés de `/` le 02/12/2026
+> pour respecter le D0 public-site. La landing présente désormais trois piliers
+> qualitatifs, sans chiffre d’activité.
 
 ---
 
@@ -22,8 +22,9 @@ La landing reprend la structure de la planche 3 :
 - hero « Ensemble pour une ville plus propre et un avenir durable » ;
 - deux CTA ;
 - visuel principal de collecte ;
-- trois indicateurs ;
-- section « Une plateforme, plusieurs possibilités » avec quatre entrées.
+- trois piliers qualitatifs, sans chiffres d’activité ;
+- section « Une plateforme, plusieurs possibilités » avec quatre entrées ;
+- section territoire / matching.
 
 La planche 2 a fourni les compléments : étapes, profils, confiance, offres,
 FAQ et logique de compte.
@@ -35,8 +36,9 @@ FAQ et logique de compte.
 | Section | Contenu |
 |---|---|
 | Header | Logo, nav desktop, menu mobile, Démo mobile, Se connecter |
-| Hero | Titre, sous-titre, CTA, checklist, illustration, stats |
+| Hero | Titre, sous-titre, CTA, checklist, illustration, trois piliers sans chiffres |
 | Solutions | Demande de collecte, Vente de matières, Recherche de prestataire, Offres de services |
+| Territoire | Zones déclarées, besoin → capacité, couverture progressive |
 | Comment ça marche | Publier, recevoir des propositions, suivre jusqu'à la preuve |
 | À propos | Réseau territorial + vérification, modération, preuves, données |
 | Pour qui | Producteurs, collecteurs, marché, partenaires |
@@ -56,16 +58,16 @@ Les quatre cartes de solutions mènent vers les parcours réels de `/app` :
 
 ## 3. Choix et honnêteté
 
-- **Chiffres 25k+ / 1 200+ / 87 %** : repris de la planche pour la fidélité
-  visuelle, mais explicitement marqués **« Chiffres de démonstration, non
-  contractuels »**. Ils ne sont pas présentés comme des résultats réels.
+- **Chiffres 25k+ / 1 200+ / 87 %** : retirés de `/` pour respecter le D0
+  public-site. La planche est reproduite avec trois piliers qualitatifs :
+  réseau local, propositions comparables, preuves à chaque étape.
 - **Aucun tarif** : les offres restent « à valider ».
 - **Aucun faux canal de contact** : la section Contact indique que le canal
   officiel sera publié à l'ouverture du pilote.
 - **Aucune vidéo factice** : le CTA secondaire mène à la section Solutions.
 - **Visuel** : illustration vectorielle locale à la place de la photo de la
   planche, faute d'asset fourni. Aucun téléchargement externe.
-- **Comptes** : « Commencer maintenant » ouvre la démonstration mobile ; la
+- **Comptes** : « Découvrir la démo » ouvre le prototype mobile ; la
   connexion reste `/login`.
 
 ---
@@ -82,7 +84,7 @@ Les quatre cartes de solutions mènent vers les parcours réels de `/app` :
 | Chrome headless 360 × 844 | aucun débordement horizontal |
 | Chrome headless 1440 × 1000 | aucun débordement horizontal |
 | Menu mobile | ouverture, fermeture au clic d'un lien, à Échap et au clic extérieur |
-| Ancres | Solutions, À propos, Contact, FAQ |
+| Ancres | Solutions, Territoire, À propos, Contact, FAQ |
 | Captures | `docs/screenshots/landing-2026-12-02/` |
 
 ---
@@ -90,11 +92,12 @@ Les quatre cartes de solutions mènent vers les parcours réels de `/app` :
 ## 5. Limites
 
 - Photo de la planche non fournie : illustration vectorielle locale.
-- Chiffres de la planche marqués comme démonstration.
+- Aucun chiffre d'activité affiché ; les résultats du pilote restent à produire.
 - Pas de formulaire de contact ni d'adresse inventée.
 - Pas d'inscription réelle ; le bouton principal ouvre la démo mobile.
 - La landing n'est pas encore reliée à un CMS.
 - Pas de test sur appareil physique.
+- Les textes ne sont pas encore externalisés en i18n.
 
 ---
 

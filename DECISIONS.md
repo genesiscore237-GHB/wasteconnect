@@ -393,7 +393,7 @@ matières. Le porteur demande trois documents complémentaires.
 
 ## ADR-019 — Identité visuelle écologique
 
-**Date** : 01/12/2026 · **Statut** : DÉCIDÉ (provisoire — validation porteur)
+**Date** : 01/12/2026 · **Statut** : REMPLACÉ par ADR-020 (02/12/2026)
 
 **Contexte** : les tokens Genesis sont bleu/orange. WasteConnect doit exprimer
 un contexte écologique et territorial sans inventer une charte concurrente.
@@ -414,3 +414,39 @@ un contexte écologique et territorial sans inventer une charte concurrente.
 - La page publique et le back-office utilisent la même base.
 - Le logo, les photographies et les tests sur appareil réel restent à valider.
 - Toute évolution de la palette doit passer par les tokens.
+
+---
+
+## ADR-020 — Direction planche 3 et prototype marketplace `/app`
+
+**Date** : 02/12/2026 — **Statut** : DÉCIDÉ (GO porteur du 02/12/2026)
+
+**Contexte** : la direction « Cadastre vivant » (ADR-019) et
+`03_SPECIFICATIONS_UX_UI.md` §17 ne correspondent plus aux planches validées.
+La planche 1 décrit un parcours marketplace mobile à 5 onglets, alors que le
+CDC §8 décrit l’application client de collecte. Les deux périmètres doivent
+rester distincts.
+
+**Décision** :
+- Adopter la direction **planche 3 + planche 1 + planche 2** : Inter, palette
+  verte accessible, logo feuille, cartes, boutons pilule.
+- Mettre à jour `03_SPECIFICATIONS_UX_UI.md` §17 et `docs/09-IDENTITE-VISUELLE.md`.
+- Le prototype `/app` est un **prototype marketplace** à 5 onglets, `noindex`,
+  sans backend, documenté par
+  `docs/modules/app-mobile/00_D0_CADRAGE.md`. Il ne remplace pas le flux client
+  CDC §8, qui reste la cible de production avec ses 4 onglets recommandés.
+- Ne pas reprendre les chiffres 25k+/1 200+/87 % sur la landing publique ;
+  aucun chiffre d’activité tant que le pilote n’a pas produit de résultats
+  validés.
+- Conserver le lien « Démo mobile » vers `/app`, à condition qu’il soit
+  libellé comme prototype et couvert par son D0/G0.
+- `MobileNav` est le seul état client de la landing, limité au menu.
+- Le canal de contact public reste à publier ; aucune adresse inventée.
+
+**Conséquences** :
+- `03` et `09` doivent être alignés ; la contradiction 4/5 onglets est résolue
+  par la distinction prototype marketplace / application client CDC.
+- Les chiffres de la planche 3 ne sont pas des résultats produits.
+- `/app` peut rester accessible en démonstration, mais reste `noindex` et hors
+  production.
+- Toute évolution vers l’application client CDC exige un D0 distinct.

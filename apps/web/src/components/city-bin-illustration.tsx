@@ -119,10 +119,10 @@ export function CityBinIllustration({ className = "" }: { className?: string }) 
         </g>
       </svg>
 
-      <div className="absolute left-4 top-4 rounded-full border border-line bg-surface/90 px-3 py-1.5 text-[11px] font-semibold text-accent shadow-sm backdrop-blur">
+      <div className="absolute left-4 top-4 rounded-full border border-line bg-surface/90 px-3 py-1.5 text-micro font-semibold text-accent shadow-sm backdrop-blur">
         Pilote Cameroun
       </div>
-      <div className="absolute bottom-4 right-4 rounded-full border border-line bg-surface/85 px-2.5 py-1 text-[10px] font-medium text-muted shadow-sm backdrop-blur">
+      <div className="absolute bottom-4 right-4 rounded-full border border-line bg-surface/85 px-2.5 py-1 text-2xs font-medium text-muted shadow-sm backdrop-blur">
         Illustration
       </div>
     </div>

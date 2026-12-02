@@ -204,6 +204,8 @@ les grands blocs 24 px.
 - Photographies/illustrations réelles : à fournir ou à produire ; les
   placeholders actuels ne sont pas des assets de production.
 - Canal de contact public : à publier à l'ouverture du pilote.
+- Externalisation des textes (`packages/i18n`) : à brancher ; les textes sont
+  encore dans les TSX.
 - Mode sombre : non prioritaire.
 - Déclinaison par espace : à étudier sans multiplier les identités.
 - Tests sur appareils Android modestes réels.

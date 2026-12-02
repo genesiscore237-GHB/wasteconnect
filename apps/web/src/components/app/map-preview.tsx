@@ -44,7 +44,7 @@ export function MapPreview({ className = "" }: { className?: string }) {
         Biyem-Assi
         <Icon name="chevronDown" className="h-3 w-3 text-muted" />
       </div>
-      <span className="absolute bottom-2 right-2 rounded bg-surface/80 px-1.5 py-0.5 text-[9px] text-muted">
+      <span className="absolute bottom-2 right-2 rounded bg-surface/80 px-1.5 py-0.5 text-3xs text-muted">
         Carte illustrative
       </span>
     </div>

@@ -8,6 +8,10 @@ mobile `/app`, livraison `8c056d7`
 **Nature** : audit documentaire et technique, **sans modification de code ni
 de statut de module**
 
+> **État initial** : cet audit décrit l’état au commit `8c056d7`, avant les
+> corrections S0.6. Voir la mise à jour §8 avant de lire la matrice comme un
+> état courant.
+
 **Verdict général** :
 
 - **Fidélité aux planches** : bonne, avec écarts documentés.
@@ -394,7 +398,56 @@ explicitement non fonctionnel ou implémentation réelle.
 
 ---
 
-## 8. Conclusion
+## 8. Mise à jour post-corrections S0.6 — 02/12/2026
+
+Les corrections suivantes ont été appliquées sans changer le statut des
+modules CDC :
+
+| Point | État |
+|---|---|
+| P0-01 chiffres de la landing | **Fait** : retirés, remplacés par 3 piliers sans chiffres |
+| P0-02 D0 `/app` | **Fait** : `docs/modules/app-mobile/00_D0_CADRAGE.md` |
+| P0-03 G0 `/app` | **Fait** : `docs/modules/app-mobile/01_G0_PLAN.md` |
+| P0-04 spécification / ADR design | **Fait** : ADR-020 + `03` §17 aligné |
+| P0-05 4 vs 5 onglets | **Fait** : prototype marketplace à 5 onglets, CDC client à 4 onglets |
+| P0-06 i18n | **Ouvert** : `packages/i18n` et externalisation restent à faire |
+| P0-07 traçabilité | **Partiel** : bloc S0 ajouté dans `CDC-TRACEABILITY.md`, pas de conformité CDC |
+| P0-08 G0 public-site | **Fait** : `MobileNav`, `/app`, absence de chiffres documentés |
+| P0-09 territoire/matching | **Fait** : section `#territoire` |
+| P0-10 positionnement `/app` | **Fait** : D0 prototype distinct ; application client CDC reste à faire |
+| P1-01 tailles arbitraires | **Fait** : `text-micro`, `text-2xs`, `text-3xs` |
+| P1-02 cibles tactiles | **Partiel** : actions principales à 44 px ; audit exhaustif à finir |
+| P1-04 toasts | **Ouvert** |
+| P1-05 audit AA | **Ouvert** |
+| P1-06 E2E visuel CI | **Partiel** : CDP manuel, pas dans la CI |
+| P1-07 contenu « Ahmed » | **Ouvert** : prototype `noindex` uniquement |
+| P1-08 canal de contact | **Ouvert** |
+| P1-09 performance | **Ouvert** |
+| P1-10 appareil réel | **Ouvert** |
+
+### Ce qui reste bloquant
+
+- **i18n** : `packages/i18n` absent ; textes encore dans les TSX.
+- **Application client CDC §8** : non implémentée ; `/app` est un prototype
+  marketplace distinct.
+- **Backend, guards et RLS** : absents sur les parcours de démonstration.
+- **Audit AA complet, lecteur d’écran, zoom 200 %** : à faire.
+- **Performance et test mobile réel** : non mesurés.
+- **Assets définitifs** : absents.
+- **Canal de contact** : non publié.
+- **Desktop planche 2** : non implémenté.
+- **Toasts** : non branchés.
+
+### Conclusion après corrections
+
+La landing respecte désormais le D0 sur les chiffres, le territoire et le lien
+`/app`. Le prototype `/app` dispose d’un D0/G0 distinct et n’est plus confondu
+avec le flux client CDC. **La conformité CDC complète n’est toujours pas
+atteinte** ; le statut reste `IMPLÉMENTÉ — À AUDITER`.
+
+---
+
+## 9. Conclusion
 
 Le livré est un **bon prototype visuel** et un **mauvais dossier de
 conformité** si on le présente comme terminé. La fidélité aux planches est
@@ -404,9 +457,10 @@ Le statut correct reste :
 
 - **S0-07** : `IMPLÉMENTÉ — À AUDITER`
 - **S0-08** : `IMPLÉMENTÉ — À AUDITER`
+- **S0-09** : audit livré, corrections partielles
+- **S0-10** : corrections post-audit
 - **Aucun module CDC `FAIT`**
 - **Aucune revendication « sans faille »**
 
-La prochaine action n’est pas d’ajouter un écran. C’est de trancher les
-P0-01 à P0-10, en commençant par les chiffres de la landing, le D0 de
-`/app` et la contradiction `03` / planche 3.
+La prochaine action n’est pas d’ajouter un écran. C’est de traiter l’i18n,
+puis le flux client CDC §8 avec son D0/G0, ses guards et ses preuves.

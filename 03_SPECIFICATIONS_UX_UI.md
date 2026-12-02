@@ -76,6 +76,13 @@ publication native, les plateformes cibles et la technologie exacte sont
 Navigation recommandée, à adapter au design existant : - **Accueil** -
 **Mes demandes** - **Aide** - **Profil**
 
+> **Note S0.4 — 02/12/2026** : le prototype `/app` de la planche 1 utilise
+> 5 onglets (Accueil, Explorer, Activités, Messages, Profil). Il s'agit d'un
+> **prototype marketplace** documenté par
+> `docs/modules/app-mobile/00_D0_CADRAGE.md`, pas de la version de production
+> du flux client décrit ici. Le flux client CDC reste la cible des 4 onglets
+> ci-dessus.
+
 L'action « Demander une collecte » doit être très visible depuis
 l'accueil et accessible sans parcourir plusieurs menus.
 
@@ -106,6 +113,11 @@ informations de service utiles à la zone ; - alertes importantes.
 cours ; - action pour créer une demande.
 
 Ne pas remplir l'accueil de statistiques sans utilité pour un client.
+
+> **Note S0.4 — 02/12/2026** : le prototype `/app` est un prototype
+> marketplace et ne couvre pas encore la carte « demande en cours », le dernier
+> statut ni l'historique décrits ici. Ces éléments restent requis pour
+> l'application client CDC et devront être implémentés dans un module dédié.
 
 ### 4.5 Parcours : nouvelle demande
 
@@ -687,80 +699,87 @@ lieu si le système ne dispose pas de la confirmation correspondante.
 
 ---
 
-## 17. Direction artistique 2026 — « Cadastre vivant »
+## 17. Direction artistique 2026 — planches 1-3
+
+> **Décision** : ADR-020 du 02/12/2026, sous GO porteur. La direction
+> « Cadastre vivant » est remplacée. Référence détaillée :
+> `docs/09-IDENTITE-VISUELLE.md`.
 
 ### 17.1 Intention
 
 WasteConnect est un réseau territorial de besoins, de capacités et de
-matières. La direction artistique s'inspire d'un **cadastre de terrain** :
-cartes, lignes, zones, relevés, matières, itinéraires. Elle doit évoquer la
-précision, la confiance et la circulation, pas une marque « éco » décorative.
+matières. La direction validée est celle d'un **marché circulaire de
+proximité** : service fiable, lecture immédiate, matière et territoire, sans
+catalogue écologique générique.
 
 Décisions prises :
 
-- **Une seule famille sans-serif** (Manrope) pour les titres et le corps,
-  avec **IBM Plex Mono** pour les codes, zones et données. Pas de serif
-  éditorial générique.
-- **Fond chalk froid** `#F1F3EE`, encre forêt `#14201A`, vert forêt
-  `#1F5A3D`, signal terre `#C2410C` utilisé rarement (itinéraires, alertes).
-- **Cartes réduites au minimum** : sections séparées par des filets, listes,
-  compositions asymétriques. Les cartes ne servent que lorsqu'elles portent
-  une information structurée.
-- **Un seul moment de mouvement** : entrée du hero + tracé de la carte.
-  Pas de révélation répétée section par section.
-- **Motif distinctif** : la carte territoriale dessinée (nœuds, zones,
-  itinéraires), pas une feuille ou un pictogramme de recyclage.
-- **Logo** : marque réseau en cycle (nœuds reliés), lisible en petit.
+- **Inter** pour les titres, le corps, les boutons, la navigation et les
+  données.
+- Fond gris très clair `#F3F4F6`, surfaces blanches, encre `#111827`,
+  corps `#374151`.
+- Vert marque `#0F9D58`, vert d'action accessible `#0B7A43`, bleu `#2563EB`,
+  orange décoratif `#F97316` / orange d'action `#C2410C`.
+- **Feuille vectorielle** comme marque, avec un mot-symbole simple.
+- **Cartes maîtrisées** (12–24 px), ombres douces, hiérarchie claire.
+- Navigation mobile du prototype : **5 onglets** (Accueil, Explorer,
+  Activités, Messages, Profil).
+- Mouvement discret, jamais bloquant.
+
+Le prototype marketplace et l'application client CDC restent deux périmètres
+distincts : voir §4.2, §4.4 et `docs/modules/app-mobile/00_D0_CADRAGE.md`.
 
 ### 17.2 Palette
 
 | Token | Hex | Usage |
 |---|---|---|
-| `--wc-bg` | `#F1F3EE` | Fond chalk |
+| `--wc-bg` | `#F3F4F6` | Fond général |
 | `--wc-surface` | `#FFFFFF` | Surfaces |
-| `--wc-surface-2` | `#E4EAE3` | Bandes alternées |
-| `--wc-ink` | `#14201A` | Texte principal |
-| `--wc-muted` | `#536257` | Texte secondaire |
-| `--wc-line` | `#D3DBD2` | Filets |
-| `--wc-navy` | `#0F2E22` | Fonds profonds, footer |
-| `--wc-accent` | `#1F5A3D` | Actions, liens |
-| `--wc-accent-2` | `#E0EEE5` | Fonds d'accent |
-| `--wc-mark` | `#C2410C` | Itinéraires, signal rare |
-| `--wc-mark-ink` | `#7C2D12` | Texte terre |
-| `--wc-focus` | `#2E7D4F` | Focus clavier |
+| `--wc-surface-2` | `#F9FAFB` | Bandes, champs |
+| `--wc-ink` | `#111827` | Texte principal |
+| `--wc-body` | `#374151` | Corps |
+| `--wc-muted` | `#4B5563` | Texte secondaire |
+| `--wc-navy` | `#0B5D3B` | Fonds profonds |
+| `--wc-accent` | `#0B7A43` | Actions, liens |
+| `--wc-accent-2` | `#DCFCE7` | Fonds d'accent |
+| `--wc-brand` | `#0F9D58` | Marque décorative |
+| `--wc-blue` | `#2563EB` | Information |
+| `--wc-orange-ink` | `#C2410C` | Vente / signal |
+| `--wc-mark` | `#C2410C` | Signal rare |
+| `--wc-focus` | `#0B7A43` | Focus clavier |
 
-Contrastes : encre/fond 15,02:1 ; muted/fond 5,78:1 ; accent/blanc 8,11:1 ;
-terre/blanc 5,18:1 ; texte clair/forêt 11,37:1.
+Les couleurs décoratives ne portent jamais seules un texte fin ou une action :
+utiliser `accent`, `orange-ink` et les statuts accessibles.
 
 ### 17.3 Typographie
 
-- **Manrope** via `next/font`, auto-hébergée au build.
-- **IBM Plex Mono** pour les codes, zones, statuts et micro-données.
-- Échelle : display `clamp(2.75rem, 6vw, 5rem)`, H1, H2, H3, corps, small,
-  micro.
-- Interlignes généreux, longueur de ligne < 80 caractères, pas de
-  majuscules décoratives systématiques.
+- **Inter** via `next/font`, auto-hébergée au build.
+- Échelle : display/H1/H2/H3, corps, small, micro.
+- Interlignes généreux, longueur de ligne < 80 caractères.
+- Pas de majuscules décoratives systématiques.
+- Le mono reste réservé aux codes techniques, pas un motif de marque.
 
 ### 17.4 Composition
 
 - Grille max 1200 px, marges 20 px mobile / 32 px desktop.
-- Sections séparées par des filets, pas par des cartes empilées.
-- Asymétrie maîtrisée : texte à gauche, carte ou liste à droite.
-- Numérotation uniquement pour les séquences réelles (les 5 étapes).
-- Hiérarchie visuelle par taille, graisse et espace, pas par couleur seule.
+- Sections respirantes, cartes uniquement lorsqu'elles portent une information
+  structurée.
+- Asymétrie maîtrisée : texte à gauche, visuel ou liste à droite.
+- Numérotation uniquement pour les séquences réelles.
+- Hiérarchie par taille, graisse et espace, pas par couleur seule.
 
 ### 17.5 Mouvement
 
 | Famille | Durée | Courbe | Usage |
 |---|---|---|---|
 | Entrée hero | 700 ms | `cubic-bezier(0.16,1,0.3,1)` | Titre, texte, CTA |
-| Tracé carte | 1100 ms | `cubic-bezier(0.16,1,0.3,1)` | Itinéraires |
-| Nœuds | 500 ms | `cubic-bezier(0.16,1,0.3,1)` | Apparition |
+| Cartes | 120–180 ms | ease-out | Hover |
 | Étapes formulaire | 320 ms | `cubic-bezier(0.16,1,0.3,1)` | Transition |
 | Hover/focus | 120–180 ms | linéaire/ease-out | Boutons, liens |
 
 `prefers-reduced-motion` désactive toutes les animations non essentielles.
 Aucune animation ne bloque une action ni ne porte seule une information.
+
 
 ---
 
@@ -790,7 +809,14 @@ définit les animations, la sélection, le focus et la réduction de mouvement.
 | `Progress` | `apps/web/src/components/ui/progress.tsx` | valeur, max, label accessible |
 | `Logo` | `apps/web/src/components/ui/logo.tsx` | clair / inverse |
 | `SectionLabel` | `apps/web/src/components/ui/section-label.tsx` | clair / inverse |
-| `TerritoryMap` | `apps/web/src/components/territory-map.tsx` | carte illustrative animée |
+| `CityBinIllustration` | `apps/web/src/components/city-bin-illustration.tsx` | Illustration de landing |
+| `MobileNav` | `apps/web/src/components/mobile-nav.tsx` | Menu mobile, clic/Échap/extérieur |
+| `AppHeader` | `apps/web/src/components/app/app-header.tsx` | Retour, titre, action |
+| `BottomNav` | `apps/web/src/components/app/bottom-nav.tsx` | 5 onglets, `aria-current` |
+| `ListingCard` / `CollectorCard` | `apps/web/src/components/app/*` | Annonces et collecteurs |
+| `MapPreview` | `apps/web/src/components/app/map-preview.tsx` | Carte illustrative |
+| `DemoBanner` | `apps/web/src/components/app/demo-banner.tsx` | Données fictives |
+| `TerritoryMap` | `apps/web/src/components/territory-map.tsx` | Carte illustrative animée |
 
 ### 18.3 Règles de composant
 
@@ -851,7 +877,11 @@ licence sont conservés.
 
 ### 20.1 Routes
 
-- `/` : page publique de découverte.
+- `/` : landing publique de découverte, planche 3.
+- `/app` : prototype mobile marketplace, `noindex`, données fictives signalées.
+- `/app/besoin`, `/app/explorer`, `/app/annonces/[id]`,
+  `/app/annonces/[id]/proposition`, `/app/collecteurs`,
+  `/app/activites`, `/app/messages`, `/app/profil`.
 - `/prototype/onboarding` : prototype d'inscription en 5 étapes, sans
   enregistrement serveur, `noindex`.
 
@@ -859,29 +889,37 @@ licence sont conservés.
 
 Les captures sont dans `docs/screenshots/` :
 
-- `public-desktop-0.png` … `public-desktop-4500.png` ;
-- `public-mobile-0.png` … `public-mobile-7500.png` ;
-- `onboarding-mobile.png`.
+- `landing-2026-12-02/` : landing mobile/desktop, menu, sections, territoire ;
+- `mobile-2026-12-02/` : 6 écrans, filtres, feedbacks, shell desktop ;
+- `public-desktop-*.png`, `public-mobile-*.png`, `onboarding-mobile.png`
+  (archives S0.1/S0.2).
 
 ### 20.3 Métriques
 
 | Contexte | Largeur | Scroll width | Hauteur |
 |---|---|---|---|
-| Mobile | 390 | 390 | 8258 |
-| Desktop | 1440 | 1425 | 4783 |
+| Landing mobile | 390 | 390 | 9735 |
+| Landing desktop | 1440 | 1440 | 4989 |
+| Prototype mobile | 390 | 390 | 844 (viewport) |
+| Prototype desktop | 1440 | 1440 | 1000 (viewport) |
 
-Aucun débordement horizontal détecté. Les captures ont été produites via
-Chrome headless + CDP, après `Emulation.setDeviceMetricsOverride`.
+Aucun débordement horizontal détecté sur les audits S0.3/S0.4. Les captures
+ont été produites via Chrome headless + CDP, après
+`Emulation.setDeviceMetricsOverride`.
 
 ### 20.4 Corrections issues de l'audit
 
-- Header mobile : bouton de connexion déplacé dans le menu pour éviter le
-  débordement.
+- Header mobile : bouton de connexion dimensionné et menu mobile accessible.
+- Menu mobile : fermeture au clic d'un lien, à Échap et au clic extérieur.
 - Carte : largeur contrainte, ratio carré, `min-w-0` sur les colonnes.
 - Garde `overflow-x-clip` sur la page.
 - Contrastes vérifiés et documentés.
 - Focus visible, `prefers-reduced-motion`, zones tactiles, inputs 16 px,
   `min-h-dvh`, `safe-area-inset-bottom` dans le prototype.
+- Chiffres de la planche 3 retirés de la landing ; trois piliers qualitatifs.
+- Section Territoire ajoutée.
+- Tailles de texte migrées vers les tokens `micro`/`2xs`/`3xs`.
+- Cibles principales portées à 44 px.
 
 ### 20.5 Limites
 

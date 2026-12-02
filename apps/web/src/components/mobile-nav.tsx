@@ -58,7 +58,7 @@ export function MobileNav({
               key={item.href}
               href={item.href}
               onClick={close}
-              className="rounded-xl px-3 py-2 text-sm text-muted hover:bg-surface-2 hover:text-ink"
+              className="flex min-h-11 items-center rounded-xl px-3 py-2 text-sm text-muted hover:bg-surface-2 hover:text-ink"
             >
               {item.label}
             </a>
@@ -66,21 +66,21 @@ export function MobileNav({
           <a
             href="#faq"
             onClick={close}
-            className="rounded-xl px-3 py-2 text-sm text-muted hover:bg-surface-2 hover:text-ink"
+            className="flex min-h-11 items-center rounded-xl px-3 py-2 text-sm text-muted hover:bg-surface-2 hover:text-ink"
           >
             FAQ
           </a>
           <Link
             href="/app"
             onClick={close}
-            className="rounded-xl px-3 py-2 text-sm font-semibold text-accent hover:bg-surface-2"
+            className="flex min-h-11 items-center rounded-xl px-3 py-2 text-sm font-semibold text-accent hover:bg-surface-2"
           >
             Démo mobile
           </Link>
           <Link
             href="/login"
             onClick={close}
-            className="mt-1 rounded-xl border-t border-line px-3 py-2 text-sm font-semibold text-accent hover:bg-surface-2"
+            className="mt-1 flex min-h-11 items-center rounded-xl border-t border-line px-3 py-2 text-sm font-semibold text-accent hover:bg-surface-2"
           >
             Se connecter
           </Link>

@@ -53,7 +53,7 @@ export default function ProfilePage() {
 
         <div className="mt-4 rounded-xl border border-line bg-surface-2 p-4">
           <p className="text-xs font-semibold text-ink">Prototype</p>
-          <p className="mt-1 text-[11px] leading-relaxed text-muted">
+          <p className="mt-1 text-micro leading-relaxed text-muted">
             Ce profil utilise des données fictives. Aucun compte réel, aucune
             transaction et aucun abonnement ne sont associés à cet écran.
           </p>

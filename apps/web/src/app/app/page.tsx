@@ -35,7 +35,7 @@ export default function MobileHomePage() {
 
       <section className="relative mt-5 overflow-hidden rounded-2xl bg-[var(--wc-navy)] p-5 text-[var(--wc-navy-ink)] shadow-sm">
         <div className="relative z-10 max-w-[72%]">
-          <p className="text-[11px] font-medium text-[var(--wc-navy-dim)]">
+          <p className="text-micro font-medium text-[var(--wc-navy-dim)]">
             Agissons pour
           </p>
           <h2 className="mt-1 text-2xl font-bold leading-tight text-[var(--wc-accent-ink)]">
@@ -46,7 +46,7 @@ export default function MobileHomePage() {
           </p>
           <Link
             href="/app/besoin?type=collecte"
-            className="mt-4 inline-flex items-center gap-1 rounded-full bg-[var(--wc-surface)] px-4 py-2 text-xs font-semibold text-[var(--wc-navy)]"
+            className="mt-4 inline-flex min-h-11 items-center justify-center gap-1 rounded-full bg-[var(--wc-surface)] px-4 py-2 text-xs font-semibold text-[var(--wc-navy)]"
           >
             Découvrir
             <Icon name="arrowRight" className="h-3.5 w-3.5" />
@@ -93,7 +93,7 @@ export default function MobileHomePage() {
               >
                 <Icon name={action.icon} className="h-6 w-6" />
               </span>
-              <span className="mt-2 block text-[11px] font-medium leading-tight text-ink">
+              <span className="mt-2 block text-micro font-medium leading-tight text-ink">
                 {action.label}
               </span>
             </Link>
@@ -106,7 +106,7 @@ export default function MobileHomePage() {
           <h2 className="text-base font-bold text-ink">Activités proches</h2>
           <Link
             href="/app/explorer"
-            className="flex items-center gap-1 text-xs font-semibold text-accent"
+            className="flex min-h-11 items-center gap-1 text-xs font-semibold text-accent"
           >
             Voir tout
             <Icon name="chevronRight" className="h-3.5 w-3.5" />

@@ -82,3 +82,27 @@ RLS des tables de liaison conformes (P1d.4, preuve `docs/VALIDATION-DB-2026-12-0
 
 Aucun de ces modules ne peut être marqué `FAIT` sans D0, lignes de traçabilité et
 preuves.
+
+---
+
+## S0 — Présentation et prototype marketplace (hors CDC métier)
+
+> Ces lignes tracent la tranche de présentation et le prototype `/app`. Elles
+> ne valent **pas** conformité CDC métier : le prototype marketplace est
+> distinct de l’application client CDC §8. Voir ADR-020,
+> `docs/modules/public-site/00_D0_CADRAGE.md` et
+> `docs/modules/app-mobile/00_D0_CADRAGE.md`.
+
+| ID | Exigence | Source | Code / donnée | Preuve | Statut |
+|---|---|---|---|---|---|
+| S0-PUB-01 | Landing `/` accessible sans session | PUB-01 | `apps/web/src/app/page.tsx` | HTTP 200 | N/A CDC — vérifié |
+| S0-PUB-02 | Aucun chiffre d’activité sur `/` | PUB-17 | `page.tsx` (pillars sans chiffres) | Revue + capture | N/A CDC — vérifié |
+| S0-PUB-03 | Territoire/matching expliqué | PUB-04 | section `#territoire` | Capture | N/A CDC — vérifié |
+| S0-PUB-04 | Lien `/app` prototype documenté | PUB-15 | `page.tsx`, D0 app | D0 + `noindex` | N/A CDC — vérifié |
+| S0-PUB-05 | Menu mobile limité au client | PUB-16 | `components/mobile-nav.tsx` | CDP clic/Échap/extérieur | N/A CDC — vérifié |
+| S0-APP-01 | 6 écrans planche 1 | APP-PROTO-01 | `apps/web/src/app/app/*` | Captures | N/A CDC — vérifié |
+| S0-APP-02 | 5 onglets prototype | APP-PROTO-02 | `bottom-nav.tsx` | Capture | N/A CDC — vérifié |
+| S0-APP-03 | Aucun faux succès | APP-PROTO-11 | `need-form.tsx`, `proposal-form.tsx` | Texte + CDP | N/A CDC — vérifié |
+| S0-APP-04 | Données fictives signalées | APP-PROTO-10 | `demo-banner.tsx`, `noindex` | Capture + HTML | N/A CDC — vérifié |
+| S0-APP-05 | Aucun backend/DB/API | APP-PROTO-12 | `lib/demo.ts` | Revue de code | N/A CDC — vérifié |
+| S0-DESIGN-01 | Direction planches 1-3 | ADR-020 | `09-IDENTITE-VISUELLE.md`, `03` §17 | ADR + captures | N/A CDC — vérifié |

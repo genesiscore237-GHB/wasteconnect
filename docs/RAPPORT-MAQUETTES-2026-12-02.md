@@ -209,7 +209,8 @@ La reproduction est donc **une refonte visuelle et une extension fonctionnelle**
 - Suivi temps réel : GPS/positions à intégrer.
 - Notes/avis : à collecter réellement.
 - Abonnements/paiements : modèle commercial et backend à construire.
-- Stats 25k/1 200/87 %/12,5 M : données fictives, interdites en production.
+- Stats 25k/1 200/87 %/12,5 M : données fictives, interdites en production ;
+  les trois premiers ont été retirés de la landing publique en S0.6.
 
 ---
 

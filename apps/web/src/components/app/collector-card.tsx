@@ -40,11 +40,11 @@ export function CollectorCard({ collector }: { collector: Collector }) {
             <Icon name="shield" className="h-4 w-4 shrink-0 text-[var(--wc-brand)]" />
           </div>
           <p className="text-xs text-muted">{collector.specialty}</p>
-          <p className="mt-1 flex items-center gap-1 text-[11px] text-muted">
+          <p className="mt-1 flex items-center gap-1 text-micro text-muted">
             <Icon name="star" className="h-3.5 w-3.5 text-[var(--wc-orange)]" />
             {collector.rating} ({collector.reviews} avis) · {collector.experience}
           </p>
-          <p className="mt-1 flex items-center gap-1 text-[11px] text-muted">
+          <p className="mt-1 flex items-center gap-1 text-micro text-muted">
             <Icon name="mapPin" className="h-3.5 w-3.5" />
             {collector.location}
           </p>

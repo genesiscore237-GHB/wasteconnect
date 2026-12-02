@@ -100,7 +100,7 @@ export function ProposalForm({ listing }: { listing: DemoListing }) {
                 key={type.value}
                 type="button"
                 onClick={() => setOfferType(type.value)}
-                className={`flex-1 rounded-full py-2 text-xs font-semibold transition-colors ${
+                className={`flex min-h-11 flex-1 items-center justify-center rounded-full py-2 text-xs font-semibold transition-colors ${
                   offerType === type.value
                     ? "bg-[var(--wc-surface)] text-ink shadow-sm"
                     : "text-muted"
@@ -124,7 +124,7 @@ export function ProposalForm({ listing }: { listing: DemoListing }) {
                     type="button"
                     aria-label="Diminuer le prix"
                     onClick={() => setPrice((value) => Math.max(10, value - 10))}
-                    className="flex h-10 w-10 items-center justify-center rounded-full border border-line text-ink hover:bg-surface-2"
+                    className="flex h-11 w-11 items-center justify-center rounded-full border border-line text-ink hover:bg-surface-2"
                   >
                     <Icon name="minus" className="h-4 w-4" />
                   </button>
@@ -135,7 +135,7 @@ export function ProposalForm({ listing }: { listing: DemoListing }) {
                     type="button"
                     aria-label="Augmenter le prix"
                     onClick={() => setPrice((value) => value + 10)}
-                    className="flex h-10 w-10 items-center justify-center rounded-full border border-line text-ink hover:bg-surface-2"
+                    className="flex h-11 w-11 items-center justify-center rounded-full border border-line text-ink hover:bg-surface-2"
                   >
                     <Icon name="plus" className="h-4 w-4" />
                   </button>
@@ -210,7 +210,7 @@ export function ProposalForm({ listing }: { listing: DemoListing }) {
           <Icon name="send" className="h-4 w-4" />
         </Button>
 
-        <p className="mt-3 text-center text-[11px] leading-relaxed text-muted">
+        <p className="mt-3 text-center text-micro leading-relaxed text-muted">
           Prototype de démonstration. Aucune proposition réelle n&apos;est
           envoyée.
         </p>

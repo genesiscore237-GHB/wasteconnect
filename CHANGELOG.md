@@ -242,6 +242,23 @@ Suite à l'écart CDC du module Clients, mise en place d'un processus obligatoir
 - Preuves : lint/typecheck/test/build verts, `curl /` 200, `/login` 200,
   `/gestion` anonyme 307.
 
+## [S0.6] — 02/12/2026 — Corrections post-audit
+
+- Chiffres 25k+/1 200+/87 % retirés de la landing publique ; remplacés par
+  trois piliers qualitatifs sans chiffre d’activité.
+- Section **Territoire** ajoutée : zones déclarées, besoin → capacité,
+  couverture progressive.
+- `ADR-020` : direction planches 3/1/2, 5 onglets du prototype marketplace,
+  `noindex`, stats retirées.
+- D0/G0 dédiés au prototype `/app` (`docs/modules/app-mobile/`) ; D0/G0
+  public-site amendés pour le lien `/app`, `MobileNav` et l’absence de chiffres.
+- `03_SPECIFICATIONS_UX_UI.md` §17 aligné sur Inter/palette/cartes ; §4.2/4.4
+  distinguent explicitement le prototype marketplace du flux client CDC.
+- Tailles de texte migrées vers les tokens (`text-micro`, `text-2xs`,
+  `text-3xs`) ; cibles tactiles principales portées à 44 px.
+- CTA principal renommé « Découvrir la démo » ; i18n, toasts, audit AA complet,
+  backend/guards/RLS et assets définitifs restent ouverts.
+
 ## [S0.5] — 02/12/2026 — Audit d’écart S0.3/S0.4
 
 - Audit formel `docs/AUDIT-CONFORMITE-S0.3-S0.4.md` : 10 P0, 10 P1, 6 P2.
@@ -264,7 +281,7 @@ Suite à l'écart CDC du module Clients, mise en place d'un processus obligatoir
   végétation) à la place de la photo non fournie.
 - Trois indicateurs de la planche (25k+, 1 200+, 87 %) repris pour la fidélité
   visuelle, explicitement marqués **chiffres de démonstration non
-  contractuels**.
+  contractuels** ; retirés en S0.6 pour respecter le D0.
 - Section « Une plateforme, plusieurs possibilités » avec quatre cartes menant
   vers les parcours `/app`.
 - Sections Comment ça marche, À propos/confiance, Pour qui, Offres sans tarif,
@@ -320,10 +337,12 @@ Suite à l'écart CDC du module Clients, mise en place d'un processus obligatoir
   tables de liaison (P1d.4).
 - **Processus CDC-first** : D0 + matrice de traçabilité + checklist obligatoires
   pour chaque module.
-- **S0.1/S0.2/S0.3/S0.4** : page publique, design system et prototypes
-  d'onboarding et mobile livrés, sans inscription ni tarif. La direction
-  visuelle de S0.2 est remplacée par la palette validée de S0.3 ; la landing
-  publique a été migrée en S0.4.
+- **S0.1→S0.6** : page publique, design system, prototype d'onboarding,
+  prototype mobile marketplace et landing alignée planches 1-3. La direction
+  de S0.2 est remplacée par celle de S0.3/S0.4 ; les corrections S0.6 ont retiré
+  les chiffres de la landing, ajouté la section Territoire et créé les D0/G0
+  du prototype `/app`. L'audit S0-09 et les questions Q-040→Q-045 suivent les
+  écarts restants (i18n, CDC client, AA, backend).
 - Prochaine étape : **Sprint 0.2 — D0 comptes/organisations/activités**, avant
   les modules territoriaux et les opérations avancées.
 

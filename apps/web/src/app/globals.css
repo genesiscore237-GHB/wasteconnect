@@ -45,6 +45,9 @@
   --font-sans: var(--wc-font-sans);
   --font-display: var(--wc-font-display);
   --font-mono: var(--wc-font-mono);
+  --text-micro: 0.6875rem;
+  --text-2xs: 0.625rem;
+  --text-3xs: 0.5625rem;
   --radius-sm: var(--wc-radius-sm);
   --radius-md: var(--wc-radius-md);
   --radius-lg: var(--wc-radius-lg);

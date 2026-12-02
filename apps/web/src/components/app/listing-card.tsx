@@ -29,12 +29,12 @@ export function ListingCard({ listing }: { listing: DemoListing }) {
         <p className="mt-1.5 line-clamp-2 text-sm font-semibold leading-snug text-ink">
           {listing.title}
         </p>
-        <p className="mt-1 line-clamp-1 text-[11px] text-muted">
+        <p className="mt-1 line-clamp-1 text-micro text-muted">
           {listing.location} · {listing.time}
         </p>
         <div className="mt-auto flex items-center justify-between gap-2 pt-2">
           <span className="text-sm font-bold text-accent">{listing.price}</span>
-          <span className="flex items-center gap-1 text-[10px] font-medium text-muted">
+          <span className="flex items-center gap-1 text-2xs font-medium text-muted">
             Voir le détail
             <Icon name="chevronRight" className="h-3.5 w-3.5" />
           </span>

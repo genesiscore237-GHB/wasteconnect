@@ -160,7 +160,7 @@ export function NeedForm({ initialNeed = "collecte" }: { initialNeed?: string })
                 type="button"
                 aria-pressed={selected}
                 onClick={() => setCategory(item.label)}
-                className={`flex min-w-[62px] flex-col items-center gap-1.5 rounded-xl border px-2 py-2.5 text-[10px] font-medium ${
+                className={`flex min-w-[62px] flex-col items-center gap-1.5 rounded-xl border px-2 py-2.5 text-2xs font-medium ${
                   selected
                     ? "border-accent bg-[var(--wc-accent-2)] text-accent"
                     : "border-line bg-surface text-muted"
@@ -183,7 +183,7 @@ export function NeedForm({ initialNeed = "collecte" }: { initialNeed?: string })
                 type="button"
                 aria-label="Diminuer la quantité"
                 onClick={() => setQuantity((value) => Math.max(10, value - 10))}
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-line text-ink hover:bg-surface-2"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-line text-ink hover:bg-surface-2"
               >
                 <Icon name="minus" className="h-4 w-4" />
               </button>
@@ -194,7 +194,7 @@ export function NeedForm({ initialNeed = "collecte" }: { initialNeed?: string })
                 type="button"
                 aria-label="Augmenter la quantité"
                 onClick={() => setQuantity((value) => value + 10)}
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-line text-ink hover:bg-surface-2"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-line text-ink hover:bg-surface-2"
               >
                 <Icon name="plus" className="h-4 w-4" />
               </button>

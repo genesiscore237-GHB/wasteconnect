@@ -48,7 +48,7 @@ export function ActivitiesView() {
               key={item}
               type="button"
               onClick={() => setTab(item)}
-              className={`flex-1 rounded-full py-2 text-xs font-semibold transition-colors ${
+              className={`flex min-h-11 flex-1 items-center justify-center rounded-full py-2 text-xs font-semibold transition-colors ${
                 tab === item
                   ? "bg-[var(--wc-surface)] text-ink shadow-sm"
                   : "text-muted"
@@ -78,10 +78,10 @@ export function ActivitiesView() {
                       {operation.status}
                     </Badge>
                   </div>
-                  <p className="mt-1 text-[11px] text-muted">
+                  <p className="mt-1 text-micro text-muted">
                     {operation.reference}
                   </p>
-                  <p className="mt-2 flex items-center gap-1 text-[11px] text-muted">
+                  <p className="mt-2 flex items-center gap-1 text-micro text-muted">
                     <Icon name="clock" className="h-3.5 w-3.5" />
                     {operation.date}
                   </p>
@@ -94,7 +94,7 @@ export function ActivitiesView() {
                 <span className="h-px flex-1 bg-line" />
                 <span className="h-2 w-2 rounded-full bg-[var(--wc-line)]" />
               </div>
-              <div className="mt-2 flex justify-between text-[10px] text-muted">
+              <div className="mt-2 flex justify-between text-2xs text-muted">
                 <span>Demande</span>
                 <span>Collecte</span>
                 <span>Livraison</span>
@@ -103,7 +103,7 @@ export function ActivitiesView() {
           ))}
         </div>
 
-        <p className="mt-4 text-center text-[11px] leading-relaxed text-muted">
+        <p className="mt-4 text-center text-micro leading-relaxed text-muted">
           Suivi de démonstration. Aucune opération réelle n&apos;est enregistrée.
         </p>
       </div>

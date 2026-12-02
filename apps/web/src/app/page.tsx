@@ -21,10 +21,22 @@ const checklist: Array<{ label: string; icon: IconName }> = [
   { label: "Agissez pour l'environnement", icon: "leaf" },
 ];
 
-const stats: Array<{ value: string; label: string; icon: IconName }> = [
-  { value: "25k+", label: "Utilisateurs actifs", icon: "users" },
-  { value: "1 200+", label: "Missions réalisées", icon: "truck" },
-  { value: "87 %", label: "Taux de réussite", icon: "chart" },
+const pillars: Array<{ title: string; text: string; icon: IconName }> = [
+  {
+    title: "Un réseau local",
+    text: "Besoins, capacités et matières d'un même territoire.",
+    icon: "mapPin",
+  },
+  {
+    title: "Des propositions comparables",
+    text: "Prix, conditions et disponibilités à confronter.",
+    icon: "message",
+  },
+  {
+    title: "Des preuves à chaque étape",
+    text: "Collecte, réception et paiement laissent une trace.",
+    icon: "shield",
+  },
 ];
 
 const solutions: Array<{
@@ -222,8 +234,8 @@ export default function HomePage() {
       </a>
 
       <header className="sticky top-0 z-40 border-b border-line bg-surface/95 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 lg:px-8">
-          <Link href="/" aria-label="WasteConnect, accueil" className="shrink-0">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-4 lg:px-8">
+          <Link href="/" aria-label="WasteConnect, accueil" className="flex min-h-11 shrink-0 items-center">
             <Logo />
           </Link>
 
@@ -249,7 +261,7 @@ export default function HomePage() {
               </ButtonLink>
             </div>
             <div className="hidden min-[380px]:flex">
-              <ButtonLink href="/login" size="sm">
+              <ButtonLink href="/login" size="md">
                 Se connecter
               </ButtonLink>
             </div>
@@ -289,7 +301,7 @@ export default function HomePage() {
 
               <div className="mt-7 flex flex-wrap gap-3">
                 <ButtonLink href="/app" size="lg">
-                  Commencer maintenant
+                  Découvrir la démo
                   <Icon name="arrowRight" className="h-4 w-4" />
                 </ButtonLink>
                 <ButtonLink href="#solutions" variant="secondary" size="lg">
@@ -324,7 +336,7 @@ export default function HomePage() {
                 <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--wc-accent-2)] text-accent">
                   <Icon name="shield" className="h-4 w-4" />
                 </span>
-                <span className="text-[11px] leading-tight text-muted">
+                <span className="text-micro leading-tight text-muted">
                   Preuves conservées
                   <span className="block font-semibold text-ink">
                     à chaque étape
@@ -335,26 +347,28 @@ export default function HomePage() {
           </div>
 
           <div className="mt-8 grid gap-3 sm:grid-cols-3">
-            {stats.map((stat) => (
+            {pillars.map((pillar) => (
               <div
-                key={stat.label}
-                className="flex items-center gap-3 rounded-2xl border border-line bg-surface p-4 shadow-sm"
+                key={pillar.title}
+                className="flex items-start gap-3 rounded-2xl border border-line bg-surface p-4 shadow-sm"
               >
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--wc-accent-2)] text-accent">
-                  <Icon name={stat.icon} className="h-5 w-5" />
+                  <Icon name={pillar.icon} className="h-5 w-5" />
                 </span>
                 <div>
-                  <p className="text-2xl font-bold leading-none tracking-tight text-ink">
-                    {stat.value}
+                  <p className="text-sm font-semibold text-ink">
+                    {pillar.title}
                   </p>
-                  <p className="mt-1 text-xs text-muted">{stat.label}</p>
+                  <p className="mt-1 text-xs leading-relaxed text-muted">
+                    {pillar.text}
+                  </p>
                 </div>
               </div>
             ))}
           </div>
-          <p className="mt-2 text-center text-[10px] leading-relaxed text-[var(--wc-faint)]">
-            Chiffres de démonstration, non contractuels — à remplacer par les
-            résultats du pilote.
+          <p className="mt-2 text-center text-2xs leading-relaxed text-[var(--wc-faint)]">
+            Aucun chiffre d&apos;activité n&apos;est affiché : les résultats du
+            pilote seront publiés après validation.
           </p>
         </div>
       </section>
@@ -395,7 +409,7 @@ export default function HomePage() {
                     {solution.text}
                   </p>
                 </div>
-                <span className="mt-4 flex items-center gap-1 text-[11px] font-semibold text-accent">
+                <span className="mt-4 flex items-center gap-1 text-micro font-semibold text-accent">
                   Explorer
                   <Icon
                     name="arrowRight"
@@ -404,6 +418,64 @@ export default function HomePage() {
                 </span>
               </Link>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="territoire" className="scroll-mt-24 bg-surface py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl px-5 lg:px-8">
+          <div className="grid gap-10 lg:grid-cols-[0.78fr_1.22fr] lg:gap-16">
+            <div>
+              <Eyebrow>Territoire</Eyebrow>
+              <h2 className="mt-3 max-w-lg text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+                Une correspondance locale, pas une promesse.
+              </h2>
+              <p className="mt-4 max-w-lg text-sm leading-relaxed text-muted">
+                Les acteurs déclarent leurs zones, leurs capacités et leurs
+                matières. WasteConnect rapproche un besoin d&apos;une capacité
+                disponible, sans confondre une mise en relation avec une
+                exécution garantie.
+              </p>
+              <p className="mt-3 max-w-lg text-xs leading-relaxed text-[var(--wc-faint)]">
+                La couverture réelle du pilote sera annoncée zone par zone.
+                Aucune couverture nationale n&apos;est promise à ce stade.
+              </p>
+            </div>
+
+            <div className="grid gap-3 sm:grid-cols-3">
+              {[
+                {
+                  title: "Zones déclarées",
+                  text: "Les lieux et zones de service sont explicites, pas devinés.",
+                  icon: "mapPin" as const,
+                },
+                {
+                  title: "Besoin → capacité",
+                  text: "La mise en relation rapproche une demande et une offre disponibles.",
+                  icon: "users" as const,
+                },
+                {
+                  title: "Couverture progressive",
+                  text: "Le pilote ouvre ses zones au fur et à mesure des validations.",
+                  icon: "shield" as const,
+                },
+              ].map((item) => (
+                <article
+                  key={item.title}
+                  className="rounded-2xl border border-line bg-bg p-4"
+                >
+                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--wc-surface)] text-accent">
+                    <Icon name={item.icon} className="h-4 w-4" />
+                  </span>
+                  <h3 className="mt-3 text-sm font-semibold text-ink">
+                    {item.title}
+                  </h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-muted">
+                    {item.text}
+                  </p>
+                </article>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -589,8 +661,8 @@ export default function HomePage() {
                 key={faq.question}
                 className="group rounded-2xl border border-line bg-surface px-5 py-4"
               >
-                <summary className="cursor-pointer list-none text-sm font-semibold text-ink marker:hidden">
-                  <span className="flex items-start justify-between gap-4">
+                <summary className="flex min-h-11 cursor-pointer list-none items-center text-sm font-semibold text-ink marker:hidden">
+                  <span className="flex w-full items-start justify-between gap-4">
                     <span>{faq.question}</span>
                     <span
                       aria-hidden="true"
@@ -623,7 +695,7 @@ export default function HomePage() {
                   du canal de contact officiel, découvrez le parcours mobile ou
                   connectez-vous à votre espace.
                 </p>
-                <p className="mt-3 text-[10px] leading-relaxed text-[var(--wc-navy-dim)]">
+                <p className="mt-3 text-2xs leading-relaxed text-[var(--wc-navy-dim)]">
                   Le canal de contact officiel sera publié à l&apos;ouverture du
                   pilote. Aucune adresse ou promesse de réponse n&apos;est
                   inventée.
@@ -655,7 +727,7 @@ export default function HomePage() {
               Plateforme territoriale de coordination, de mise en relation et de
               traçabilité pour la collecte et la valorisation des déchets.
             </p>
-            <p className="mt-3 max-w-sm text-[10px] leading-relaxed text-[var(--wc-navy-dim)]">
+            <p className="mt-3 max-w-sm text-2xs leading-relaxed text-[var(--wc-navy-dim)]">
               Pilote en préparation. Aucune fonctionnalité non disponible
               n&apos;est présentée comme active.
             </p>
@@ -666,14 +738,14 @@ export default function HomePage() {
               Plateforme
             </h2>
             <div className="mt-3 flex flex-col gap-2 text-sm">
-              <Link className="hover:text-[var(--wc-accent-ink)]" href="/app">
+              <Link className="flex min-h-11 items-center hover:text-[var(--wc-accent-ink)]" href="/app">
                 Démo mobile
               </Link>
-              <Link className="hover:text-[var(--wc-accent-ink)]" href="/login">
+              <Link className="flex min-h-11 items-center hover:text-[var(--wc-accent-ink)]" href="/login">
                 Se connecter
               </Link>
               <a
-                className="hover:text-[var(--wc-accent-ink)]"
+                className="flex min-h-11 items-center hover:text-[var(--wc-accent-ink)]"
                 href="/api/health"
               >
                 État du service
@@ -687,18 +759,24 @@ export default function HomePage() {
             </h2>
             <div className="mt-3 flex flex-col gap-2 text-sm">
               <a
-                className="hover:text-[var(--wc-accent-ink)]"
+                className="flex min-h-11 items-center hover:text-[var(--wc-accent-ink)]"
                 href="#solutions"
               >
                 Solutions
               </a>
               <a
-                className="hover:text-[var(--wc-accent-ink)]"
+                className="flex min-h-11 items-center hover:text-[var(--wc-accent-ink)]"
                 href="#a-propos"
               >
                 Le réseau
               </a>
-              <a className="hover:text-[var(--wc-accent-ink)]" href="#faq">
+              <a
+                className="flex min-h-11 items-center hover:text-[var(--wc-accent-ink)]"
+                href="#territoire"
+              >
+                Territoire
+              </a>
+              <a className="flex min-h-11 items-center hover:text-[var(--wc-accent-ink)]" href="#faq">
                 FAQ
               </a>
             </div>
@@ -710,13 +788,13 @@ export default function HomePage() {
             </h2>
             <div className="mt-3 flex flex-col gap-2 text-sm">
               <a
-                className="hover:text-[var(--wc-accent-ink)]"
+                className="flex min-h-11 items-center hover:text-[var(--wc-accent-ink)]"
                 href="/api/genesis/status"
               >
                 Statut Genesis
               </a>
               <Link
-                className="hover:text-[var(--wc-accent-ink)]"
+                className="flex min-h-11 items-center hover:text-[var(--wc-accent-ink)]"
                 href="/prototype/onboarding"
               >
                 Prototype d&apos;inscription
@@ -729,7 +807,7 @@ export default function HomePage() {
         </div>
 
         <div className="border-t border-[var(--wc-navy-2)]">
-          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-5 py-4 text-[10px] text-[var(--wc-navy-dim)] lg:px-8">
+          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-5 py-4 text-2xs text-[var(--wc-navy-dim)] lg:px-8">
             <span>WasteConnect — GENESIS CORE, 2026.</span>
             <span>Pilote en préparation — aucun paiement réel.</span>
           </div>

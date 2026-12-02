@@ -59,7 +59,7 @@ export function MessagesView() {
                     <p className="truncate text-sm font-semibold text-ink">
                       {conversation.name}
                     </p>
-                    <span className="shrink-0 text-[10px] text-muted">
+                    <span className="shrink-0 text-2xs text-muted">
                       {conversation.time}
                     </span>
                   </div>
@@ -93,7 +93,7 @@ export function MessagesView() {
           <p className="mt-2 text-xs font-semibold text-ink">
             Messagerie non branchée.
           </p>
-          <p className="mt-1 text-[11px] leading-relaxed text-muted">
+          <p className="mt-1 text-micro leading-relaxed text-muted">
             Prototype : l&apos;ouverture des conversations et l&apos;envoi de
             messages seront disponibles après intégration du backend.
           </p>

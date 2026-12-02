@@ -65,7 +65,9 @@
   --wc-text-h3: 1.125rem;
   --wc-text-body: 1rem;
   --wc-text-small: 0.875rem;
-  --wc-text-micro: 0.75rem;
+  --wc-text-micro: 0.6875rem;
+  --wc-text-2xs: 0.625rem;
+  --wc-text-3xs: 0.5625rem;
 
   --wc-space-1: 4px;
   --wc-space-2: 8px;

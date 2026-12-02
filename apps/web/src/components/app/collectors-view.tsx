@@ -94,7 +94,7 @@ export function CollectorsView() {
           )}
         </div>
 
-        <p className="mt-4 text-center text-[11px] leading-relaxed text-muted">
+        <p className="mt-4 text-center text-micro leading-relaxed text-muted">
           Carte illustrative et fiches de démonstration. Les collecteurs ne sont
           pas réels.
         </p>

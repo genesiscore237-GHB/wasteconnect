@@ -75,7 +75,7 @@ export function Explorer({ initialTab = "besoins" }: { initialTab?: Tab }) {
               key={value}
               type="button"
               onClick={() => setTab(value)}
-              className={`flex-1 rounded-full py-2 text-xs font-semibold transition-colors ${
+              className={`flex min-h-11 flex-1 items-center justify-center rounded-full py-2 text-xs font-semibold transition-colors ${
                 tab === value
                   ? "bg-[var(--wc-navy)] text-[var(--wc-accent-ink)] shadow-sm"
                   : "text-muted"

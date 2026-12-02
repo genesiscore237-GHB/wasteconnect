@@ -97,7 +97,7 @@ export default async function ListingDetailPage({
           </ButtonLink>
         </div>
 
-        <p className="mt-4 text-center text-[11px] leading-relaxed text-muted">
+        <p className="mt-4 text-center text-micro leading-relaxed text-muted">
           Prototype de démonstration. Aucune transaction réelle n&apos;est
           effectuée depuis cet écran.
         </p>

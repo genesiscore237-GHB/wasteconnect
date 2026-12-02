@@ -9,8 +9,9 @@
 **Accès local** : `/app` (serveur de production local sur le port 3100)
 
 > **Audit de conformité** : voir `docs/AUDIT-CONFORMITE-S0.3-S0.4.md`. Le
-> prototype est fidèle à la planche 1, mais il n’est pas le flux client CDC §8
-> et ne possède ni D0/G0 dédié ni traçabilité CDC.
+> prototype possède désormais un D0/G0 dédié
+> (`docs/modules/app-mobile/`), mais il reste un **prototype marketplace**
+> distinct du flux client CDC §8.
 
 ---
 
@@ -160,7 +161,8 @@ Captures complémentaires :
 
 ## 6. Statut projet
 
-- `PROGRESS.md` : lignes **S0-07** et **S0-08 — IMPLÉMENTÉ — À AUDITER**.
-- `CHANGELOG.md` : entrées **S0.3** et **S0.4**.
+- `PROGRESS.md` : lignes **S0-07** à **S0-10** en `IMPLÉMENTÉ — À AUDITER`.
+- `CHANGELOG.md` : entrées **S0.3**, **S0.4**, **S0.5** et **S0.6**.
 - `docs/09-IDENTITE-VISUELLE.md` : direction validée et limites.
+- D0/G0 : `docs/modules/app-mobile/`.
 - Aucun module métier CDC n'est passé à `FAIT`.
