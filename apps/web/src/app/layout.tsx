@@ -9,9 +9,10 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "WasteConnect — Chaque besoin a une capacité quelque part",
+  title:
+    "WasteConnect — Ensemble pour une ville plus propre et un avenir durable",
   description:
-    "WasteConnect relie producteurs, collecteurs, transporteurs, dépôts, vendeurs, acheteurs et recycleurs pour organiser la collecte, la réception et la valorisation des déchets.",
+    "WasteConnect relie producteurs, collecteurs, transporteurs, dépôts, vendeurs et acheteurs pour organiser la collecte, la réception et la valorisation des déchets sur un territoire.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

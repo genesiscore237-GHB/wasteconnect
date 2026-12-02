@@ -131,9 +131,9 @@ Captures complémentaires :
    pas une écriture backend.
 5. **Collecteurs** : le CTA « Contacter » mène à la messagerie de démonstration ;
    il n'existe pas encore de fiche collecteur détaillée.
-6. **Landing publique** : la page `/` garde sa structure précédente « Cadastre
-   vivant », même si les tokens, le logo et les boutons ont été mis à jour. Sa
-   migration vers la direction validée reste à faire.
+6. **Landing publique** : la page `/` a été migrée vers la direction validée
+   le 02/12/2026. Elle reste à auditer avec les assets définitifs
+   (`docs/RAPPORT-LANDING-2026-12-02.md`).
 7. **Desktop / tablette** : le shell mobile est centré sur desktop ; les écrans
    desktop de la planche 2 (dashboard, abonnements, paiements, reporting) ne
    sont pas implémentés.
@@ -144,19 +144,19 @@ Captures complémentaires :
 
 ## 5. Prochaines étapes proposées
 
-1. Migrer la landing publique vers la direction validée (planche 3).
-2. Fournir/valider les photos et illustrations définitives, puis remplacer les
+1. Fournir/valider les photos et illustrations définitives, puis remplacer les
    placeholders.
-3. Brancher la messagerie et les parcours demande/proposition sur le backend,
+2. Brancher la messagerie et les parcours demande/proposition sur le backend,
    avec guards et statuts réels.
-4. Ajouter une fiche collecteur et les écrans desktop de la planche 2.
+3. Ajouter une fiche collecteur et les écrans desktop de la planche 2.
+4. Brancher un canal de contact public et l'inscription réelle.
 5. Tester sur mobile réel et vérifier les performances.
 
 ---
 
 ## 6. Statut projet
 
-- `PROGRESS.md` : ligne **S0-07 — IMPLÉMENTÉ — À AUDITER**.
-- `CHANGELOG.md` : entrée **S0.3**.
+- `PROGRESS.md` : lignes **S0-07** et **S0-08 — IMPLÉMENTÉ — À AUDITER**.
+- `CHANGELOG.md` : entrées **S0.3** et **S0.4**.
 - `docs/09-IDENTITE-VISUELLE.md` : direction validée et limites.
 - Aucun module métier CDC n'est passé à `FAIT`.

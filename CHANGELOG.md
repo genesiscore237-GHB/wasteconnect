@@ -242,6 +242,25 @@ Suite à l'écart CDC du module Clients, mise en place d'un processus obligatoir
 - Preuves : lint/typecheck/test/build verts, `curl /` 200, `/login` 200,
   `/gestion` anonyme 307.
 
+## [S0.4] — 02/12/2026 — Landing publique alignée sur la planche 3
+
+- Header public : logo feuille, navigation Accueil / Solutions / À propos /
+  Contact, **Démo mobile**, **Se connecter**, menu mobile accessible.
+- Hero « Ensemble pour une ville plus propre et un avenir durable », deux CTA,
+  checklist et illustration vectorielle locale (bac de collecte, ville,
+  végétation) à la place de la photo non fournie.
+- Trois indicateurs de la planche (25k+, 1 200+, 87 %) repris pour la fidélité
+  visuelle, explicitement marqués **chiffres de démonstration non
+  contractuels**.
+- Section « Une plateforme, plusieurs possibilités » avec quatre cartes menant
+  vers les parcours `/app`.
+- Sections Comment ça marche, À propos/confiance, Pour qui, Offres sans tarif,
+  FAQ, Contact et footer.
+- Aucun tarif, partenaire, chiffre réel ou canal de contact inventé.
+- Menu mobile : fermeture au clic d'un lien, à Échap et au clic extérieur.
+- Audit 360 / 390 / 1440 px sans débordement horizontal ; captures dans
+  `docs/screenshots/landing-2026-12-02/`.
+
 ## [S0.3] — 02/12/2026 — Direction validée et prototype mobile 6 écrans
 
 - Référence maître validée : planche 3 (marque/design system) + planche 1
@@ -260,7 +279,7 @@ Suite à l'écart CDC du module Clients, mise en place d'un processus obligatoir
   recherche/filtres, sélection de collecteur, envoi simulé de proposition.
 - Limites : photos/illustrations exactes non fournies, carte illustrative
   locale, messagerie et transactions non branchées, landing publique encore à
-  migrer.
+  migrer avant S0.4.
 
 ## [S0.2] — 02/12/2026 — Design system, prototype et audit visuel
 
@@ -288,10 +307,10 @@ Suite à l'écart CDC du module Clients, mise en place d'un processus obligatoir
   tables de liaison (P1d.4).
 - **Processus CDC-first** : D0 + matrice de traçabilité + checklist obligatoires
   pour chaque module.
-- **S0.1/S0.2/S0.3** : page publique, design system et prototypes
+- **S0.1/S0.2/S0.3/S0.4** : page publique, design system et prototypes
   d'onboarding et mobile livrés, sans inscription ni tarif. La direction
   visuelle de S0.2 est remplacée par la palette validée de S0.3 ; la landing
-  publique reste à migrer.
+  publique a été migrée en S0.4.
 - Prochaine étape : **Sprint 0.2 — D0 comptes/organisations/activités**, avant
   les modules territoriaux et les opérations avancées.
 

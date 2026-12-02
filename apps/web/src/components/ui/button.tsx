@@ -14,7 +14,7 @@ type Variant =
 type Size = "sm" | "md" | "lg";
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--wc-focus)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--wc-bg)] disabled:pointer-events-none disabled:opacity-55";
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--wc-focus)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--wc-bg)] disabled:pointer-events-none disabled:opacity-55";
 
 const variants: Record<Variant, string> = {
   primary:

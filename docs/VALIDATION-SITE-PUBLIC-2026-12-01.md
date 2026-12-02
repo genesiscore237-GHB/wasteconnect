@@ -3,6 +3,11 @@
 > **Note** : la palette et l'audit visuel ont été révisés le 02/12/2026
 > (direction « Cadastre vivant », design system, prototype). Voir
 > `docs/VALIDATION-DESIGN-2026-12-02.md`.
+>
+> **Succession (02/12/2026)** : la landing publique a ensuite été alignée sur
+> la direction validée S0.3/S0.4. Voir `docs/09-IDENTITE-VISUELLE.md` et
+> `docs/RAPPORT-LANDING-2026-12-02.md`. Ce document reste l'audit historique du
+> 01/12/2026.
 
 **Date** : 01/12/2026
 **Périmètre** : Sprint 0.1 — page publique `/`, palette écologique, D0/G0.

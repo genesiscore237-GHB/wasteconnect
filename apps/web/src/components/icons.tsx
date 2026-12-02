@@ -41,7 +41,8 @@ export type IconName =
   | "building"
   | "droplet"
   | "bottle"
-  | "bolt";
+  | "bolt"
+  | "play";
 
 function Svg({
   children,
@@ -364,6 +365,12 @@ export function Icon({
       return (
         <Svg {...p}>
           <path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z" />
+        </Svg>
+      );
+    case "play":
+      return (
+        <Svg {...p}>
+          <path d="M8 5v14l11-7L8 5Z" fill="currentColor" stroke="none" />
         </Svg>
       );
   }

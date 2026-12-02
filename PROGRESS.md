@@ -10,8 +10,8 @@
 > une validation D0. Voir `docs/CHECKLIST-MODULE.md` et
 > `docs/INCIDENTS/2026-11-30-CLIENT-CDC-GAP.md`.
 >
-> Dernière mise à jour : 02/12/2026 (S0.2 — direction validée, design system et
-> prototype mobile).
+> Dernière mise à jour : 02/12/2026 (S0.4 — landing publique, direction validée
+> et prototype mobile).
 >
 > **Recadrages SaaS, territorial et conception approfondie (01/12/2026)** : la
 > vision produit est en cours de validation dans `docs/06-RECADRAGE-SAAS.md`,
@@ -29,11 +29,12 @@
 |---|---|---|---|---|
 | S0-01 | Plan de mise en œuvre | 04-06 | FAIT | `docs/08-PLAN-MISE-EN-OEUVRE.md` |
 | S0-02 | Direction artistique et design system | 03, 09 | IMPLÉMENTÉ — À AUDITER | `docs/09-IDENTITE-VISUELLE.md`, tokens, composants, captures |
-| S0-03 | Site public de découverte | 04, 05, 07 | IMPLÉMENTÉ — À AUDITER | `apps/web/src/app/page.tsx`, `docs/screenshots/`, `docs/VALIDATION-DESIGN-2026-12-02.md` |
+| S0-03 | Site public de découverte | 04, 05, 07 | IMPLÉMENTÉ — À AUDITER | Première version `apps/web/src/app/page.tsx` et `docs/screenshots/` ; remplacée visuellement par S0-08 |
 | S0-04 | D0/G0 site public | Checklist | FAIT | `docs/modules/public-site/00_D0_CADRAGE.md`, `01_G0_PLAN.md` |
 | S0-05 | Prototype onboarding mobile | 04, 05 | IMPLÉMENTÉ — À AUDITER | `/prototype/onboarding`, 5 étapes, sans serveur, `noindex` |
 | S0-06 | Audit visuel et responsive | 03 | IMPLÉMENTÉ — À AUDITER | Chrome headless + CDP, 390/390 et 1440/1425, captures |
 | S0-07 | Prototype application mobile — 6 écrans planche 1 | Planches 1-3 | IMPLÉMENTÉ — À AUDITER | `/app` (accueil, besoin, explorer, détail, collecteurs, proposition) + activités/messages/profil ; données fictives signalées ; `noindex` ; lint/typecheck/test/build verts ; `docs/RAPPORT-PROTOTYPE-MOBILE-2026-12-02.md` |
+| S0-08 | Landing publique alignée planche 3 | Planche 3 | IMPLÉMENTÉ — À AUDITER | `apps/web/src/app/page.tsx`, `CityBinIllustration`, `MobileNav` ; chiffres marqués démonstration ; captures `docs/screenshots/landing-2026-12-02/` ; `docs/RAPPORT-LANDING-2026-12-02.md` |
 
 > **S0.1/S0.2 — limites** : présentation et prototype uniquement. Aucune
 > inscription, aucun tarif, aucune recherche/publication réelle, aucun paiement.

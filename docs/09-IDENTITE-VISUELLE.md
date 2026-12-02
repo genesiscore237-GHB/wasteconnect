@@ -1,8 +1,7 @@
 # 09 — Identité visuelle WasteConnect
 
 > **Statut** : direction validée par le porteur le 02/12/2026, appliquée au
-> design system et au prototype mobile `/app`. La page publique actuelle reste
-> à migrer vers cette direction.
+> design system, au prototype mobile `/app` et à la landing publique `/`.
 > **Date** : 02/12/2026.
 > **Références maîtres** : planche 1 (parcours mobile), planche 3 (marque et
 > design system), planche 2 (desktop, abonnements, paiements).
@@ -34,7 +33,9 @@ La direction retenue :
 
 Cette direction reprend les planches validées sans copier les photographies,
 illustrations ou cartes Google Maps des maquettes. Les visuels locaux sont des
-placeholders explicitement identifiés comme démonstration.
+placeholders explicitement identifiés comme démonstration. La landing publique
+utilise une illustration vectorielle locale (bac de collecte, ville, végétation)
+à la place de la photo de la planche.
 
 ---
 
@@ -123,6 +124,8 @@ reprendre un pictogramme de recyclage standard.
 | `MediaPlaceholder` | Visuel local de démonstration, sans photo copiée |
 | `MapPreview` | Carte illustrative, sans tuiles externes |
 | `Chip` | Filtres et catégories |
+| `CityBinIllustration` | Illustration vectorielle de la landing |
+| `MobileNav` | Menu mobile accessible, fermeture au clic/lien/Échap |
 | `DemoBanner` | Bandeau « Démonstration — données fictives » |
 
 Règles : tokens uniquement, focus visible, zones tactiles ≥ 44 px,
@@ -185,12 +188,12 @@ les grands blocs 24 px.
 | Élément | Tokens |
 |---|---|
 | Application mobile `/app` | `bg`, `surface`, `ink`, `body`, `accent` |
+| Landing publique | `surface`, `bg`, `navy`, `accent`, `brand-2` |
 | Bannière d'accueil | `navy`, `navy-ink`, `accent-ink` |
 | Actions rapides | `accent-2`, `blue-2`, `orange-2`, `purple-2` |
 | Annonces | `surface`, `line`, `info` / `warn` / `success` |
 | Collecteurs | `surface`, `line`, `brand`, `success` |
 | Prototype | `warn-bg`, `warn-text`, `surface` |
-| Page publique | **à migrer** vers la direction validée |
 | Back-office | `navy` sidebar, `surface` contenu |
 
 ---
@@ -200,7 +203,7 @@ les grands blocs 24 px.
 - Validation du logo définitif.
 - Photographies/illustrations réelles : à fournir ou à produire ; les
   placeholders actuels ne sont pas des assets de production.
-- Migration de la page publique vers la direction validée.
+- Canal de contact public : à publier à l'ouverture du pilote.
 - Mode sombre : non prioritaire.
 - Déclinaison par espace : à étudier sans multiplier les identités.
 - Tests sur appareils Android modestes réels.

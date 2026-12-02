@@ -7,9 +7,10 @@
 > **Note de succession (02/12/2026)** : la direction « Cadastre vivant » et la
 > palette de cette validation ont été remplacées par la direction validée
 > S0.3 (planches 1-3) : Inter, feuille vectorielle, palette verte accessible.
-> Voir `docs/09-IDENTITE-VISUELLE.md` et
-> `docs/RAPPORT-PROTOTYPE-MOBILE-2026-12-02.md`. Les captures et métriques de
-> ce document restent des preuves de l'audit S0.2.
+> La landing publique a été migrée en S0.4. Voir
+> `docs/09-IDENTITE-VISUELLE.md`, `docs/RAPPORT-PROTOTYPE-MOBILE-2026-12-02.md`
+> et `docs/RAPPORT-LANDING-2026-12-02.md`. Les captures et métriques de ce
+> document restent des preuves de l'audit S0.2.
 
 ---
 
