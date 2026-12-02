@@ -1,0 +1,252 @@
+{
+  "common": {
+    "menu": "Menu",
+    "demoMobile": "Démo mobile",
+    "login": "Se connecter",
+    "faq": "FAQ",
+    "skipToContent": "Aller au contenu",
+    "brandHome": "WasteConnect, accueil",
+    "mainNavigation": "Navigation principale"
+  },
+  "meta": {
+    "title": "WasteConnect — Ensemble pour une ville plus propre et un avenir durable",
+    "description": "WasteConnect relie producteurs, collecteurs, transporteurs, dépôts, vendeurs et acheteurs pour organiser la collecte, la réception et la valorisation des déchets sur un territoire."
+  },
+  "landing": {
+    "nav": {
+      "home": "Accueil",
+      "solutions": "Solutions",
+      "about": "À propos",
+      "contact": "Contact"
+    },
+    "hero": {
+      "badge": "Plateforme territoriale · Cameroun",
+      "titleBefore": "Ensemble pour une ville plus propre et un",
+      "titleAccent": "avenir durable",
+      "description": "Trouvez, proposez et échangez des services et des matières recyclables en toute confiance. WasteConnect relie les acteurs du territoire, du besoin jusqu'à la preuve.",
+      "primaryCta": "Découvrir la démo",
+      "secondaryCta": "Voir le fonctionnement",
+      "note": "Pilote en préparation. La démonstration mobile est ouverte ; l'inscription reste progressive. Aucun paiement réel.",
+      "checklist": [
+        { "label": "Connectez les acteurs" },
+        { "label": "Trouvez des solutions" },
+        { "label": "Valorisez les matières" },
+        { "label": "Agissez pour l'environnement" }
+      ],
+      "illustrationBadge": "Pilote Cameroun",
+      "illustrationLabel": "Illustration",
+      "proofTitle": "Preuves conservées",
+      "proofSubtitle": "à chaque étape",
+      "pillars": [
+        {
+          "title": "Un réseau local",
+          "text": "Besoins, capacités et matières d'un même territoire."
+        },
+        {
+          "title": "Des propositions comparables",
+          "text": "Prix, conditions et disponibilités à confronter."
+        },
+        {
+          "title": "Des preuves à chaque étape",
+          "text": "Collecte, réception et paiement laissent une trace."
+        }
+      ],
+      "noFigures": "Aucun chiffre d'activité n'est affiché : les résultats du pilote seront publiés après validation."
+    },
+    "solutions": {
+      "eyebrow": "Une plateforme, plusieurs possibilités",
+      "title": "Un point d'entrée pour chaque acteur.",
+      "intro": "Que vous ayez un besoin, une matière ou une capacité, le parcours reste simple : publier, comparer, choisir, suivre jusqu'à la preuve.",
+      "cta": "Explorer",
+      "items": [
+        {
+          "title": "Demande de collecte",
+          "text": "Faites enlever vos déchets au bon moment, avec des conditions claires."
+        },
+        {
+          "title": "Vente de matières",
+          "text": "Publiez vos matières triées et trouvez un débouché local."
+        },
+        {
+          "title": "Recherche de prestataire",
+          "text": "Identifiez un collecteur ou un transporteur disponible près de vous."
+        },
+        {
+          "title": "Offres de services",
+          "text": "Comparez les propositions et choisissez la mieux adaptée."
+        }
+      ]
+    },
+    "territory": {
+      "eyebrow": "Territoire",
+      "title": "Une correspondance locale, pas une promesse.",
+      "body": "Les acteurs déclarent leurs zones, leurs capacités et leurs matières. WasteConnect rapproche un besoin d'une capacité disponible, sans confondre une mise en relation avec une exécution garantie.",
+      "note": "La couverture réelle du pilote sera annoncée zone par zone. Aucune couverture nationale n'est promise à ce stade.",
+      "items": [
+        {
+          "title": "Zones déclarées",
+          "text": "Les lieux et zones de service sont explicites, pas devinés."
+        },
+        {
+          "title": "Besoin → capacité",
+          "text": "La mise en relation rapproche une demande et une offre disponibles."
+        },
+        {
+          "title": "Couverture progressive",
+          "text": "Le pilote ouvre ses zones au fur et à mesure des validations."
+        }
+      ]
+    },
+    "steps": {
+      "eyebrow": "Comment ça marche",
+      "title": "Du besoin à la preuve, sans zone d'ombre.",
+      "body": "Chaque demande, proposition, collecte et réception peut laisser une trace. Le pilote teste ce parcours avec des données contrôlées, avant d'ouvrir plus largement.",
+      "cta": "Ouvrir la démonstration",
+      "items": [
+        {
+          "title": "Publiez votre besoin",
+          "text": "Une zone, une matière, une quantité, des conditions."
+        },
+        {
+          "title": "Recevez des propositions",
+          "text": "Des acteurs vérifiés, des offres comparables, un choix éclairé."
+        },
+        {
+          "title": "Suivez jusqu'à la preuve",
+          "text": "Collecte, transport, pesée, réception : chaque étape laisse une trace."
+        }
+      ]
+    },
+    "about": {
+      "eyebrow": "À propos",
+      "title": "Un réseau territorial, pas une simple application de collecte.",
+      "body": "WasteConnect rend visibles les besoins, les services et les matières d'un territoire. Producteurs, collecteurs, transporteurs, dépôts, vendeurs et acheteurs s'y trouvent, négocient et suivent l'opération jusqu'à sa preuve.",
+      "note": "Le pilote démarre progressivement. Les fonctionnalités et les zones réellement disponibles sont annoncées au fur et à mesure de leur validation.",
+      "items": [
+        {
+          "title": "Vérification",
+          "text": "Les comptes et activités sensibles peuvent être contrôlés avant les transactions."
+        },
+        {
+          "title": "Modération",
+          "text": "Les publications peuvent être signalées, suspendues ou retirées avec un motif."
+        },
+        {
+          "title": "Preuves",
+          "text": "Collecte, transport, pesée, réception et paiement conservent leurs preuves."
+        },
+        {
+          "title": "Données",
+          "text": "Les données sont cloisonnées par organisation et les actions sensibles sont journalisées."
+        }
+      ]
+    },
+    "profiles": {
+      "eyebrow": "Pour qui ?",
+      "title": "Chaque acteur a sa place dans le réseau.",
+      "items": [
+        {
+          "title": "Producteurs",
+          "text": "Ménages, commerces et institutions qui demandent une collecte ou vendent des matières."
+        },
+        {
+          "title": "Collecteurs",
+          "text": "Précollecteurs, collecteurs et transporteurs qui proposent leurs capacités."
+        },
+        {
+          "title": "Marché",
+          "text": "Vendeurs, acheteurs, agrégateurs et recycleurs qui valorisent les matières."
+        },
+        {
+          "title": "Partenaires",
+          "text": "Dépôts, institutions et partenaires qui structurent la filière locale."
+        }
+      ]
+    },
+    "offers": {
+      "eyebrow": "Offres",
+      "title": "Un modèle adapté à chaque situation.",
+      "intro": "Tous les profils ne paient pas de la même manière. Les conditions définitives seront publiées après validation. Aucun tarif n'est affiché à ce stade.",
+      "items": [
+        {
+          "title": "Ménages",
+          "access": "Accès gratuit",
+          "text": "Paiement de la collecte selon les conditions acceptées.",
+          "status": "Modèle proposé, à valider"
+        },
+        {
+          "title": "Organisations",
+          "access": "Offre ou contrat",
+          "text": "Selon l'activité, les sites et les utilisateurs.",
+          "status": "Conditions à valider"
+        },
+        {
+          "title": "Collecteurs",
+          "access": "Accès gratuit",
+          "text": "Rémunération par commission sur les missions réalisées.",
+          "status": "Modèle proposé, à valider"
+        }
+      ]
+    },
+    "faq": {
+      "eyebrow": "Questions fréquentes",
+      "title": "Comprendre avant de s'engager.",
+      "intro": "Les réponses disponibles aujourd'hui. Les points encore ouverts seront publiés avec les décisions du pilote.",
+      "items": [
+        {
+          "question": "WasteConnect est-il une simple application de collecte ?",
+          "answer": "Non. WasteConnect est un réseau territorial de besoins et de solutions : collecte, transport, réception, vente et achat de matières, capacités et services. La collecte reste une partie du système, pas sa limite."
+        },
+        {
+          "question": "Tous les utilisateurs paient-ils de la même manière ?",
+          "answer": "Non. Le modèle est étudié par profil : les ménages peuvent accéder gratuitement et payer la collecte, les organisations professionnelles peuvent souscrire une offre, les collecteurs peuvent être rémunérés par commission. Les tarifs ne sont pas encore publiés."
+        },
+        {
+          "question": "Comment sont séparés les paiements ?",
+          "answer": "Le paiement d'un accès à la plateforme, le paiement d'une collecte, le prix d'une matière et le transport sont des flux distincts. Un paiement déclaré n'est jamais considéré comme confirmé automatiquement."
+        },
+        {
+          "question": "Puis-je vendre des matières ?",
+          "answer": "Oui, lorsque la catégorie, la qualité, les acheteurs et les conditions de réception sont validés. Aucune matière n'est déclarée recyclée sans preuve fiable."
+        },
+        {
+          "question": "Dans quelles zones le service est-il disponible ?",
+          "answer": "Le pilote démarre progressivement. Les zones réellement couvertes seront annoncées. Une demande hors couverture ne doit jamais produire une fausse promesse d'affectation."
+        }
+      ]
+    },
+    "contact": {
+      "eyebrow": "Contact",
+      "title": "Parlons de votre territoire.",
+      "body": "Le pilote ouvre progressivement. En attendant l'ouverture du canal de contact officiel, découvrez le parcours mobile ou connectez-vous à votre espace.",
+      "note": "Le canal de contact officiel sera publié à l'ouverture du pilote. Aucune adresse ou promesse de réponse n'est inventée.",
+      "primary": "Ouvrir la démo",
+      "secondary": "Se connecter"
+    },
+    "footer": {
+      "description": "Plateforme territoriale de coordination, de mise en relation et de traçabilité pour la collecte et la valorisation des déchets.",
+      "note": "Pilote en préparation. Aucune fonctionnalité non disponible n'est présentée comme active.",
+      "platformTitle": "Plateforme",
+      "platformLinks": {
+        "demo": "Démo mobile",
+        "login": "Se connecter",
+        "health": "État du service"
+      },
+      "aboutTitle": "À propos",
+      "aboutLinks": {
+        "solutions": "Solutions",
+        "network": "Le réseau",
+        "territory": "Territoire",
+        "faq": "FAQ"
+      },
+      "contactTitle": "Contact",
+      "contactLinks": {
+        "genesis": "Statut Genesis",
+        "prototype": "Prototype d'inscription",
+        "note": "Canal de contact à publier à l'ouverture du pilote."
+      },
+      "copyright": "WasteConnect — GENESIS CORE, 2026.",
+      "legal": "Pilote en préparation — aucun paiement réel."
+    }
+  }
+}

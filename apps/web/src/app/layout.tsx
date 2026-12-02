@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import { fr } from "@wasteconnect/i18n";
 import "./globals.css";
 
 const inter = Inter({
@@ -9,10 +10,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title:
-    "WasteConnect — Ensemble pour une ville plus propre et un avenir durable",
-  description:
-    "WasteConnect relie producteurs, collecteurs, transporteurs, dépôts, vendeurs et acheteurs pour organiser la collecte, la réception et la valorisation des déchets sur un territoire.",
+  title: fr.meta.title,
+  description: fr.meta.description,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

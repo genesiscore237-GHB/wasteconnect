@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { Toaster } from "sonner";
 import { BottomNav } from "@/components/app/bottom-nav";
 import { DemoBanner } from "@/components/app/demo-banner";
 
@@ -26,6 +27,7 @@ export default function MobileAppLayout({
         <div className="flex-1 pb-[calc(5rem+env(safe-area-inset-bottom))]">
           {children}
         </div>
+        <Toaster position="top-center" richColors closeButton />
         <BottomNav />
       </div>
     </div>

@@ -65,6 +65,9 @@ importers:
       '@wasteconnect/genesis-connector':
         specifier: workspace:*
         version: link:../../packages/genesis-connector
+      '@wasteconnect/i18n':
+        specifier: workspace:*
+        version: link:../../packages/i18n
       '@wasteconnect/rbac':
         specifier: workspace:*
         version: link:../../packages/rbac
@@ -206,6 +209,8 @@ importers:
       vitest:
         specifier: ^3.0.0
         version: 3.2.7(@types/node@22.20.7)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.15)
+
+  packages/i18n: {}
 
   packages/rbac:
     devDependencies:

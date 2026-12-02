@@ -242,6 +242,19 @@ Suite à l'écart CDC du module Clients, mise en place d'un processus obligatoir
 - Preuves : lint/typecheck/test/build verts, `curl /` 200, `/login` 200,
   `/gestion` anonyme 307.
 
+## [S0.7] — 02/12/2026 — I18n, landing externalisée et toasts
+
+- Création de `packages/i18n` (`@wasteconnect/i18n`, `fr.json`).
+- Landing `/` externalisée : navigation, hero, solutions, territoire, étapes,
+  à propos, profils, offres, FAQ, contact, footer et métadonnées passent par
+  `fr.landing` / `fr.meta`.
+- `CityBinIllustration` et `MobileNav` reçoivent/utilisent les libellés i18n.
+- `sonner` activé dans le shell `/app` ; les formulaires besoin/proposition
+  affichent un toast explicite « prototype non envoyé » en plus du bandeau.
+- Le prototype `/app` reste à externaliser intégralement (textes de composants
+  et données de démonstration).
+- Build plus léger sur la landing : le Toaster n’est chargé que dans `/app`.
+
 ## [S0.6] — 02/12/2026 — Corrections post-audit
 
 - Chiffres 25k+/1 200+/87 % retirés de la landing publique ; remplacés par
@@ -337,12 +350,12 @@ Suite à l'écart CDC du module Clients, mise en place d'un processus obligatoir
   tables de liaison (P1d.4).
 - **Processus CDC-first** : D0 + matrice de traçabilité + checklist obligatoires
   pour chaque module.
-- **S0.1→S0.6** : page publique, design system, prototype d'onboarding,
-  prototype mobile marketplace et landing alignée planches 1-3. La direction
-  de S0.2 est remplacée par celle de S0.3/S0.4 ; les corrections S0.6 ont retiré
-  les chiffres de la landing, ajouté la section Territoire et créé les D0/G0
-  du prototype `/app`. L'audit S0-09 et les questions Q-040→Q-045 suivent les
-  écarts restants (i18n, CDC client, AA, backend).
+- **S0.1→S0.7** : page publique, design system, prototype d'onboarding,
+  prototype mobile marketplace et landing alignée planches 1-3. Les corrections
+  S0.6 ont retiré les chiffres de la landing, ajouté la section Territoire et
+  créé les D0/G0 du prototype `/app`. S0.7 ajoute `packages/i18n`, externalise
+  la landing et branche `sonner` sur `/app`. L'audit S0-09 et les questions
+  Q-040→Q-045 suivent les écarts restants (i18n app, CDC client, AA, backend).
 - Prochaine étape : **Sprint 0.2 — D0 comptes/organisations/activités**, avant
   les modules territoriaux et les opérations avancées.
 

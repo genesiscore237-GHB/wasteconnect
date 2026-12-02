@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { toast } from "sonner";
 import { AppHeader } from "@/components/app/app-header";
 import { MediaPlaceholder } from "@/components/app/media-placeholder";
 import { Button } from "@/components/ui/button";
@@ -203,6 +204,9 @@ export function ProposalForm({ listing }: { listing: DemoListing }) {
           className="mt-5 w-full"
           onClick={() => {
             setSubmitted(true);
+            toast.info("Prototype — proposition non envoyée.", {
+              description: "Aucun serveur n'a été contacté.",
+            });
             window.scrollTo({ top: 0, behavior: "smooth" });
           }}
         >

@@ -23,6 +23,7 @@
     "@wasteconnect/contracts": "workspace:*",
     "@wasteconnect/db": "workspace:*",
     "@wasteconnect/genesis-connector": "workspace:*",
+    "@wasteconnect/i18n": "workspace:*",
     "@wasteconnect/rbac": "workspace:*",
     "@wasteconnect/ui": "workspace:*",
     "drizzle-orm": "^0.45.2",

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { fr } from "@wasteconnect/i18n";
 
 export function MobileNav({
   items,
@@ -45,7 +46,7 @@ export function MobileNav({
         onClick={() => setOpen((value) => !value)}
         className="flex h-11 items-center rounded-full border border-line bg-surface px-3 text-sm font-medium text-ink"
       >
-        Menu
+        {fr.common.menu}
       </button>
 
       {open ? (
@@ -68,21 +69,21 @@ export function MobileNav({
             onClick={close}
             className="flex min-h-11 items-center rounded-xl px-3 py-2 text-sm text-muted hover:bg-surface-2 hover:text-ink"
           >
-            FAQ
+            {fr.common.faq}
           </a>
           <Link
             href="/app"
             onClick={close}
             className="flex min-h-11 items-center rounded-xl px-3 py-2 text-sm font-semibold text-accent hover:bg-surface-2"
           >
-            Démo mobile
+            {fr.common.demoMobile}
           </Link>
           <Link
             href="/login"
             onClick={close}
             className="mt-1 flex min-h-11 items-center rounded-xl border-t border-line px-3 py-2 text-sm font-semibold text-accent hover:bg-surface-2"
           >
-            Se connecter
+            {fr.common.login}
           </Link>
         </div>
       ) : null}

@@ -799,6 +799,9 @@ Aucune animation ne bloque une action ni ne porte seule une information.
 `apps/web/src/app/globals.css` expose les tokens à Tailwind via `@theme` et
 définit les animations, la sélection, le focus et la réduction de mouvement.
 
+`packages/i18n/fr.json` contient les libellés de la landing. Le prototype
+`/app` doit encore être migré vers ce package (P0 de l'audit S0-09).
+
 ### 18.2 Composants
 
 | Composant | Fichier | Variantes / états |

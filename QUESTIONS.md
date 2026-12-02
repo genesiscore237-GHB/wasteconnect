@@ -56,7 +56,7 @@
 | Q-041 | 02/12/2026 | Les chiffres 25k+ / 1 200+ / 87 % sur la landing publique | Retirer du public / garder en interne ou prototype / amender le D0 | Retirer du public ; ne jamais présenter comme résultats réels | **Retirés de `/` le 02/12/2026** |
 | Q-042 | 02/12/2026 | Statut de `/app` : prototype interne, prototype public ou futur produit | Interne `noindex` / public avec D0 dédié / futur produit CDC | Prototype interne `noindex` jusqu'à D0 dédié ; retirer le lien public sinon | **Prototype public `noindex` avec D0/G0 dédiés, GO 02/12/2026** |
 | Q-043 | 02/12/2026 | 4 onglets client CDC ou 5 onglets marketplace | 4 onglets CDC / 5 onglets marketplace / hybride | 5 onglets pour le prototype marketplace, avec D0 distinct ; ne pas confondre avec le flux client CDC | **5 onglets prototype + 4 onglets CDC cible ; ADR-020** |
-| Q-044 | 02/12/2026 | Priorité de l'internationalisation `M-I18N` | Créer `packages/i18n` maintenant / reporter | Maintenant : invariant AGENTS, aucun texte en dur | |
+| Q-044 | 02/12/2026 | Priorité de l'internationalisation `M-I18N` | Créer `packages/i18n` maintenant / reporter | Maintenant : invariant AGENTS, aucun texte en dur | **Package créé et landing externalisée le 02/12/2026 ; prototype `/app` encore à migrer** |
 | Q-045 | 02/12/2026 | Canal de contact public | Attendre une adresse validée / formulaire dédié / ne pas publier | Attendre une adresse validée ; ne pas inventer | |
 
 ## 3. Points bloquants avant production

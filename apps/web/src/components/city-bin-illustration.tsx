@@ -1,4 +1,12 @@
-export function CityBinIllustration({ className = "" }: { className?: string }) {
+export function CityBinIllustration({
+  className = "",
+  badge,
+  label,
+}: {
+  className?: string;
+  badge: string;
+  label: string;
+}) {
   return (
     <div
       className={`relative overflow-hidden rounded-[2rem] border border-line bg-[var(--wc-brand-2)] shadow-sm ${className}`}
@@ -120,10 +128,10 @@ export function CityBinIllustration({ className = "" }: { className?: string }) 
       </svg>
 
       <div className="absolute left-4 top-4 rounded-full border border-line bg-surface/90 px-3 py-1.5 text-micro font-semibold text-accent shadow-sm backdrop-blur">
-        Pilote Cameroun
+        {badge}
       </div>
       <div className="absolute bottom-4 right-4 rounded-full border border-line bg-surface/85 px-2.5 py-1 text-2xs font-medium text-muted shadow-sm backdrop-blur">
-        Illustration
+        {label}
       </div>
     </div>
   );

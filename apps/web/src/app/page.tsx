@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { fr } from "@wasteconnect/i18n";
 import { CityBinIllustration } from "@/components/city-bin-illustration";
 import { MobileNav } from "@/components/mobile-nav";
 import { ButtonLink } from "@/components/ui/button";
@@ -7,37 +8,33 @@ import { Badge } from "@/components/ui/badge";
 import { Logo } from "@/components/ui/logo";
 import { Icon, type IconName } from "@/components/icons";
 
+const l = fr.landing;
+
 const navItems = [
-  { label: "Accueil", href: "#accueil" },
-  { label: "Solutions", href: "#solutions" },
-  { label: "À propos", href: "#a-propos" },
-  { label: "Contact", href: "#contact" },
+  { label: l.nav.home, href: "#accueil" },
+  { label: l.nav.solutions, href: "#solutions" },
+  { label: l.nav.about, href: "#a-propos" },
+  { label: l.nav.contact, href: "#contact" },
 ];
 
 const checklist: Array<{ label: string; icon: IconName }> = [
-  { label: "Connectez les acteurs", icon: "users" },
-  { label: "Trouvez des solutions", icon: "search" },
-  { label: "Valorisez les matières", icon: "recycle" },
-  { label: "Agissez pour l'environnement", icon: "leaf" },
+  { label: l.hero.checklist[0]!.label, icon: "users" },
+  { label: l.hero.checklist[1]!.label, icon: "search" },
+  { label: l.hero.checklist[2]!.label, icon: "recycle" },
+  { label: l.hero.checklist[3]!.label, icon: "leaf" },
 ];
 
 const pillars: Array<{ title: string; text: string; icon: IconName }> = [
-  {
-    title: "Un réseau local",
-    text: "Besoins, capacités et matières d'un même territoire.",
-    icon: "mapPin",
-  },
-  {
-    title: "Des propositions comparables",
-    text: "Prix, conditions et disponibilités à confronter.",
-    icon: "message",
-  },
-  {
-    title: "Des preuves à chaque étape",
-    text: "Collecte, réception et paiement laissent une trace.",
-    icon: "shield",
-  },
+  { ...l.hero.pillars[0]!, icon: "mapPin" },
+  { ...l.hero.pillars[1]!, icon: "message" },
+  { ...l.hero.pillars[2]!, icon: "shield" },
 ];
+
+const territoryIcons: IconName[] = ["mapPin", "users", "shield"];
+const territoryItems = l.territory.items.map((item, index) => ({
+  ...item,
+  icon: territoryIcons[index]!,
+}));
 
 const solutions: Array<{
   title: string;
@@ -47,49 +44,32 @@ const solutions: Array<{
   tone: string;
 }> = [
   {
-    title: "Demande de collecte",
-    text: "Faites enlever vos déchets au bon moment, avec des conditions claires.",
+    ...l.solutions.items[0]!,
     icon: "truck",
     href: "/app/besoin?type=collecte",
     tone: "bg-[var(--wc-accent-2)] text-accent",
   },
   {
-    title: "Vente de matières",
-    text: "Publiez vos matières triées et trouvez un débouché local.",
+    ...l.solutions.items[1]!,
     icon: "package",
     href: "/app/besoin?type=vente",
     tone: "bg-[var(--wc-blue-2)] text-[var(--wc-blue)]",
   },
   {
-    title: "Recherche de prestataire",
-    text: "Identifiez un collecteur ou un transporteur disponible près de vous.",
+    ...l.solutions.items[2]!,
     icon: "search",
     href: "/app/collecteurs",
     tone: "bg-[var(--wc-orange-2)] text-[var(--wc-orange-ink)]",
   },
   {
-    title: "Offres de services",
-    text: "Comparez les propositions et choisissez la mieux adaptée.",
+    ...l.solutions.items[3]!,
     icon: "grid",
     href: "/app/explorer?tab=offres",
     tone: "bg-[var(--wc-purple-2)] text-[var(--wc-purple)]",
   },
 ];
 
-const steps = [
-  {
-    title: "Publiez votre besoin",
-    text: "Une zone, une matière, une quantité, des conditions.",
-  },
-  {
-    title: "Recevez des propositions",
-    text: "Des acteurs vérifiés, des offres comparables, un choix éclairé.",
-  },
-  {
-    title: "Suivez jusqu'à la preuve",
-    text: "Collecte, transport, pesée, réception : chaque étape laisse une trace.",
-  },
-];
+const steps = l.steps.items;
 
 const profiles: Array<{
   title: string;
@@ -98,52 +78,32 @@ const profiles: Array<{
   tone: string;
 }> = [
   {
-    title: "Producteurs",
-    text: "Ménages, commerces et institutions qui demandent une collecte ou vendent des matières.",
+    ...l.profiles.items[0]!,
     icon: "home",
     tone: "bg-[var(--wc-accent-2)] text-accent",
   },
   {
-    title: "Collecteurs",
-    text: "Précollecteurs, collecteurs et transporteurs qui proposent leurs capacités.",
+    ...l.profiles.items[1]!,
     icon: "truck",
     tone: "bg-[var(--wc-blue-2)] text-[var(--wc-blue)]",
   },
   {
-    title: "Marché",
-    text: "Vendeurs, acheteurs, agrégateurs et recycleurs qui valorisent les matières.",
+    ...l.profiles.items[2]!,
     icon: "recycle",
     tone: "bg-[var(--wc-orange-2)] text-[var(--wc-orange-ink)]",
   },
   {
-    title: "Partenaires",
-    text: "Dépôts, institutions et partenaires qui structurent la filière locale.",
+    ...l.profiles.items[3]!,
     icon: "building",
     tone: "bg-[var(--wc-purple-2)] text-[var(--wc-purple)]",
   },
 ];
 
 const trust: Array<{ title: string; text: string; icon: IconName }> = [
-  {
-    title: "Vérification",
-    text: "Les comptes et activités sensibles peuvent être contrôlés avant les transactions.",
-    icon: "shield",
-  },
-  {
-    title: "Modération",
-    text: "Les publications peuvent être signalées, suspendues ou retirées avec un motif.",
-    icon: "message",
-  },
-  {
-    title: "Preuves",
-    text: "Collecte, transport, pesée, réception et paiement conservent leurs preuves.",
-    icon: "file",
-  },
-  {
-    title: "Données",
-    text: "Les données sont cloisonnées par organisation et les actions sensibles sont journalisées.",
-    icon: "users",
-  },
+  { ...l.about.items[0]!, icon: "shield" },
+  { ...l.about.items[1]!, icon: "message" },
+  { ...l.about.items[2]!, icon: "file" },
+  { ...l.about.items[3]!, icon: "users" },
 ];
 
 const offers: Array<{
@@ -154,55 +114,29 @@ const offers: Array<{
   icon: IconName;
 }> = [
   {
-    audience: "Ménages",
-    access: "Accès gratuit",
-    model: "Paiement de la collecte selon les conditions acceptées.",
-    status: "Modèle proposé, à valider",
+    audience: l.offers.items[0]!.title,
+    access: l.offers.items[0]!.access,
+    model: l.offers.items[0]!.text,
+    status: l.offers.items[0]!.status,
     icon: "home",
   },
   {
-    audience: "Organisations",
-    access: "Offre ou contrat",
-    model: "Selon l'activité, les sites et les utilisateurs.",
-    status: "Conditions à valider",
+    audience: l.offers.items[1]!.title,
+    access: l.offers.items[1]!.access,
+    model: l.offers.items[1]!.text,
+    status: l.offers.items[1]!.status,
     icon: "building",
   },
   {
-    audience: "Collecteurs",
-    access: "Accès gratuit",
-    model: "Rémunération par commission sur les missions réalisées.",
-    status: "Modèle proposé, à valider",
+    audience: l.offers.items[2]!.title,
+    access: l.offers.items[2]!.access,
+    model: l.offers.items[2]!.text,
+    status: l.offers.items[2]!.status,
     icon: "truck",
   },
 ];
 
-const faqs = [
-  {
-    question: "WasteConnect est-il une simple application de collecte ?",
-    answer:
-      "Non. WasteConnect est un réseau territorial de besoins et de solutions : collecte, transport, réception, vente et achat de matières, capacités et services. La collecte reste une partie du système, pas sa limite.",
-  },
-  {
-    question: "Tous les utilisateurs paient-ils de la même manière ?",
-    answer:
-      "Non. Le modèle est étudié par profil : les ménages peuvent accéder gratuitement et payer la collecte, les organisations professionnelles peuvent souscrire une offre, les collecteurs peuvent être rémunérés par commission. Les tarifs ne sont pas encore publiés.",
-  },
-  {
-    question: "Comment sont séparés les paiements ?",
-    answer:
-      "Le paiement d'un accès à la plateforme, le paiement d'une collecte, le prix d'une matière et le transport sont des flux distincts. Un paiement déclaré n'est jamais considéré comme confirmé automatiquement.",
-  },
-  {
-    question: "Puis-je vendre des matières ?",
-    answer:
-      "Oui, lorsque la catégorie, la qualité, les acheteurs et les conditions de réception sont validés. Aucune matière n'est déclarée recyclée sans preuve fiable.",
-  },
-  {
-    question: "Dans quelles zones le service est-il disponible ?",
-    answer:
-      "Le pilote démarre progressivement. Les zones réellement couvertes seront annoncées. Une demande hors couverture ne doit jamais produire une fausse promesse d'affectation.",
-  },
-];
+const faqs = l.faq.items;
 
 function Eyebrow({
   children,
@@ -230,17 +164,21 @@ export default function HomePage() {
         href="#contenu"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-surface focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-ink"
       >
-        Aller au contenu
+        {fr.common.skipToContent}
       </a>
 
       <header className="sticky top-0 z-40 border-b border-line bg-surface/95 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-4 lg:px-8">
-          <Link href="/" aria-label="WasteConnect, accueil" className="flex min-h-11 shrink-0 items-center">
+          <Link
+            href="/"
+            aria-label={fr.common.brandHome}
+            className="flex min-h-11 shrink-0 items-center"
+          >
             <Logo />
           </Link>
 
           <nav
-            aria-label="Navigation principale"
+            aria-label={fr.common.mainNavigation}
             className="hidden items-center gap-6 text-sm font-medium text-muted md:flex"
           >
             {navItems.map((item) => (
@@ -257,12 +195,12 @@ export default function HomePage() {
           <div className="flex items-center gap-2">
             <div className="hidden items-center sm:flex">
               <ButtonLink href="/app" variant="ghost" size="sm">
-                Démo mobile
+                {fr.common.demoMobile}
               </ButtonLink>
             </div>
             <div className="hidden min-[380px]:flex">
               <ButtonLink href="/login" size="md">
-                Se connecter
+                {fr.common.login}
               </ButtonLink>
             </div>
             <MobileNav items={navItems} />
@@ -285,34 +223,31 @@ export default function HomePage() {
             <div>
               <Badge tone="success">
                 <Icon name="leaf" className="h-3.5 w-3.5" />
-                Plateforme territoriale · Cameroun
+                {l.hero.badge}
               </Badge>
 
               <h1 className="mt-5 max-w-3xl text-4xl font-bold leading-[1.04] tracking-tight text-ink sm:text-5xl lg:text-6xl">
-                Ensemble pour une ville plus propre et un{" "}
-                <span className="text-accent">avenir durable</span>.
+                {l.hero.titleBefore}{" "}
+                <span className="text-accent">{l.hero.titleAccent}</span>.
               </h1>
 
               <p className="mt-5 max-w-xl text-base leading-relaxed text-body sm:text-lg">
-                Trouvez, proposez et échangez des services et des matières
-                recyclables en toute confiance. WasteConnect relie les acteurs
-                du territoire, du besoin jusqu&apos;à la preuve.
+                {l.hero.description}
               </p>
 
               <div className="mt-7 flex flex-wrap gap-3">
                 <ButtonLink href="/app" size="lg">
-                  Découvrir la démo
+                  {l.hero.primaryCta}
                   <Icon name="arrowRight" className="h-4 w-4" />
                 </ButtonLink>
                 <ButtonLink href="#solutions" variant="secondary" size="lg">
-                  Voir le fonctionnement
+                  {l.hero.secondaryCta}
                   <Icon name="chevronDown" className="h-4 w-4" />
                 </ButtonLink>
               </div>
 
               <p className="mt-3 text-xs leading-relaxed text-muted">
-                Pilote en préparation. La démonstration mobile est ouverte ;
-                l&apos;inscription reste progressive. Aucun paiement réel.
+                {l.hero.note}
               </p>
 
               <ul className="mt-7 grid gap-2.5 sm:grid-cols-2">
@@ -331,15 +266,19 @@ export default function HomePage() {
             </div>
 
             <div className="relative">
-              <CityBinIllustration className="aspect-[4/3] w-full lg:aspect-[5/4]" />
+              <CityBinIllustration
+                className="aspect-[4/3] w-full lg:aspect-[5/4]"
+                badge={l.hero.illustrationBadge}
+                label={l.hero.illustrationLabel}
+              />
               <div className="absolute -bottom-3 left-4 hidden items-center gap-2 rounded-2xl border border-line bg-surface/95 px-3 py-2 shadow-md backdrop-blur sm:flex">
                 <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--wc-accent-2)] text-accent">
                   <Icon name="shield" className="h-4 w-4" />
                 </span>
                 <span className="text-micro leading-tight text-muted">
-                  Preuves conservées
+                  {l.hero.proofTitle}
                   <span className="block font-semibold text-ink">
-                    à chaque étape
+                    {l.hero.proofSubtitle}
                   </span>
                 </span>
               </div>
@@ -367,8 +306,7 @@ export default function HomePage() {
             ))}
           </div>
           <p className="mt-2 text-center text-2xs leading-relaxed text-[var(--wc-faint)]">
-            Aucun chiffre d&apos;activité n&apos;est affiché : les résultats du
-            pilote seront publiés après validation.
+            {l.hero.noFigures}
           </p>
         </div>
       </section>
@@ -377,15 +315,13 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div className="max-w-xl">
-              <Eyebrow>Une plateforme, plusieurs possibilités</Eyebrow>
+              <Eyebrow>{l.solutions.eyebrow}</Eyebrow>
               <h2 className="mt-3 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-                Un point d&apos;entrée pour chaque acteur.
+                {l.solutions.title}
               </h2>
             </div>
             <p className="max-w-md text-sm leading-relaxed text-muted">
-              Que vous ayez un besoin, une matière ou une capacité, le parcours
-              reste simple : publier, comparer, choisir, suivre jusqu&apos;à la
-              preuve.
+              {l.solutions.intro}
             </p>
           </div>
 
@@ -410,7 +346,7 @@ export default function HomePage() {
                   </p>
                 </div>
                 <span className="mt-4 flex items-center gap-1 text-micro font-semibold text-accent">
-                  Explorer
+                  {l.solutions.cta}
                   <Icon
                     name="arrowRight"
                     className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
@@ -426,40 +362,20 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
           <div className="grid gap-10 lg:grid-cols-[0.78fr_1.22fr] lg:gap-16">
             <div>
-              <Eyebrow>Territoire</Eyebrow>
+              <Eyebrow>{l.territory.eyebrow}</Eyebrow>
               <h2 className="mt-3 max-w-lg text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-                Une correspondance locale, pas une promesse.
+                {l.territory.title}
               </h2>
               <p className="mt-4 max-w-lg text-sm leading-relaxed text-muted">
-                Les acteurs déclarent leurs zones, leurs capacités et leurs
-                matières. WasteConnect rapproche un besoin d&apos;une capacité
-                disponible, sans confondre une mise en relation avec une
-                exécution garantie.
+                {l.territory.body}
               </p>
               <p className="mt-3 max-w-lg text-xs leading-relaxed text-[var(--wc-faint)]">
-                La couverture réelle du pilote sera annoncée zone par zone.
-                Aucune couverture nationale n&apos;est promise à ce stade.
+                {l.territory.note}
               </p>
             </div>
 
             <div className="grid gap-3 sm:grid-cols-3">
-              {[
-                {
-                  title: "Zones déclarées",
-                  text: "Les lieux et zones de service sont explicites, pas devinés.",
-                  icon: "mapPin" as const,
-                },
-                {
-                  title: "Besoin → capacité",
-                  text: "La mise en relation rapproche une demande et une offre disponibles.",
-                  icon: "users" as const,
-                },
-                {
-                  title: "Couverture progressive",
-                  text: "Le pilote ouvre ses zones au fur et à mesure des validations.",
-                  icon: "shield" as const,
-                },
-              ].map((item) => (
+              {territoryItems.map((item) => (
                 <article
                   key={item.title}
                   className="rounded-2xl border border-line bg-bg p-4"
@@ -483,14 +399,12 @@ export default function HomePage() {
       <section className="bg-[var(--wc-navy)] py-16 text-[var(--wc-navy-ink)] sm:py-20">
         <div className="mx-auto grid max-w-7xl gap-10 px-5 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-16 lg:px-8">
           <div>
-            <Eyebrow inverse>Comment ça marche</Eyebrow>
+            <Eyebrow inverse>{l.steps.eyebrow}</Eyebrow>
             <h2 className="mt-3 max-w-md text-3xl font-bold tracking-tight text-[var(--wc-accent-ink)] sm:text-4xl">
-              Du besoin à la preuve, sans zone d&apos;ombre.
+              {l.steps.title}
             </h2>
             <p className="mt-4 max-w-md text-sm leading-relaxed text-[var(--wc-navy-ink)]">
-              Chaque demande, proposition, collecte et réception peut laisser
-              une trace. Le pilote teste ce parcours avec des données
-              contrôlées, avant d&apos;ouvrir plus largement.
+              {l.steps.body}
             </p>
             <ButtonLink
               href="/app"
@@ -498,7 +412,7 @@ export default function HomePage() {
               size="lg"
               className="mt-6"
             >
-              Ouvrir la démonstration
+              {l.steps.cta}
               <Icon name="arrowRight" className="h-4 w-4" />
             </ButtonLink>
           </div>
@@ -529,20 +443,15 @@ export default function HomePage() {
       <section id="a-propos" className="scroll-mt-24 bg-surface py-16 sm:py-20">
         <div className="mx-auto grid max-w-7xl gap-10 px-5 lg:grid-cols-[0.82fr_1.18fr] lg:gap-16 lg:px-8">
           <div>
-            <Eyebrow>À propos</Eyebrow>
+            <Eyebrow>{l.about.eyebrow}</Eyebrow>
             <h2 className="mt-3 max-w-lg text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-              Un réseau territorial, pas une simple application de collecte.
+              {l.about.title}
             </h2>
             <p className="mt-4 max-w-lg text-sm leading-relaxed text-muted">
-              WasteConnect rend visibles les besoins, les services et les
-              matières d&apos;un territoire. Producteurs, collecteurs,
-              transporteurs, dépôts, vendeurs et acheteurs s&apos;y trouvent,
-              négocient et suivent l&apos;opération jusqu&apos;à sa preuve.
+              {l.about.body}
             </p>
             <p className="mt-4 max-w-lg text-xs leading-relaxed text-[var(--wc-faint)]">
-              Le pilote démarre progressivement. Les fonctionnalités et les
-              zones réellement disponibles sont annoncées au fur et à mesure de
-              leur validation.
+              {l.about.note}
             </p>
           </div>
 
@@ -570,9 +479,9 @@ export default function HomePage() {
       <section id="profils" className="scroll-mt-24 bg-bg py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
           <div className="max-w-xl">
-            <Eyebrow>Pour qui ?</Eyebrow>
+            <Eyebrow>{l.profiles.eyebrow}</Eyebrow>
             <h2 className="mt-3 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-              Chaque acteur a sa place dans le réseau.
+              {l.profiles.title}
             </h2>
           </div>
 
@@ -603,15 +512,13 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
           <div className="grid gap-6 lg:grid-cols-[1fr_1.2fr] lg:items-end lg:gap-16">
             <div>
-              <Eyebrow>Offres</Eyebrow>
+              <Eyebrow>{l.offers.eyebrow}</Eyebrow>
               <h2 className="mt-3 max-w-lg text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-                Un modèle adapté à chaque situation.
+                {l.offers.title}
               </h2>
             </div>
             <p className="max-w-xl text-sm leading-relaxed text-muted">
-              Tous les profils ne paient pas de la même manière. Les conditions
-              définitives seront publiées après validation. Aucun tarif
-              n&apos;est affiché à ce stade.
+              {l.offers.intro}
             </p>
           </div>
 
@@ -645,13 +552,12 @@ export default function HomePage() {
       <section id="faq" className="scroll-mt-24 bg-bg py-16 sm:py-20">
         <div className="mx-auto grid max-w-7xl gap-10 px-5 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16 lg:px-8">
           <div>
-            <Eyebrow>Questions fréquentes</Eyebrow>
+            <Eyebrow>{l.faq.eyebrow}</Eyebrow>
             <h2 className="mt-3 max-w-md text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-              Comprendre avant de s&apos;engager.
+              {l.faq.title}
             </h2>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">
-              Les réponses disponibles aujourd&apos;hui. Les points encore
-              ouverts seront publiés avec les décisions du pilote.
+              {l.faq.intro}
             </p>
           </div>
 
@@ -686,24 +592,20 @@ export default function HomePage() {
           <div className="overflow-hidden rounded-3xl bg-[var(--wc-navy)] p-6 text-[var(--wc-navy-ink)] sm:p-10">
             <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-12">
               <div>
-                <Eyebrow inverse>Contact</Eyebrow>
+                <Eyebrow inverse>{l.contact.eyebrow}</Eyebrow>
                 <h2 className="mt-3 max-w-xl text-3xl font-bold tracking-tight text-[var(--wc-accent-ink)] sm:text-4xl">
-                  Parlons de votre territoire.
+                  {l.contact.title}
                 </h2>
                 <p className="mt-3 max-w-xl text-sm leading-relaxed text-[var(--wc-navy-ink)]">
-                  Le pilote ouvre progressivement. En attendant l&apos;ouverture
-                  du canal de contact officiel, découvrez le parcours mobile ou
-                  connectez-vous à votre espace.
+                  {l.contact.body}
                 </p>
                 <p className="mt-3 text-2xs leading-relaxed text-[var(--wc-navy-dim)]">
-                  Le canal de contact officiel sera publié à l&apos;ouverture du
-                  pilote. Aucune adresse ou promesse de réponse n&apos;est
-                  inventée.
+                  {l.contact.note}
                 </p>
               </div>
               <div className="flex flex-col gap-2 sm:flex-row lg:flex-col">
                 <ButtonLink href="/app" variant="inverse" size="lg">
-                  Ouvrir la démo
+                  {l.contact.primary}
                   <Icon name="arrowRight" className="h-4 w-4" />
                 </ButtonLink>
                 <ButtonLink
@@ -711,7 +613,7 @@ export default function HomePage() {
                   variant="outline-inverse"
                   size="lg"
                 >
-                  Se connecter
+                  {l.contact.secondary}
                 </ButtonLink>
               </div>
             </div>
@@ -724,83 +626,81 @@ export default function HomePage() {
           <div>
             <Logo inverse />
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-[var(--wc-navy-ink)]">
-              Plateforme territoriale de coordination, de mise en relation et de
-              traçabilité pour la collecte et la valorisation des déchets.
+              {l.footer.description}
             </p>
             <p className="mt-3 max-w-sm text-2xs leading-relaxed text-[var(--wc-navy-dim)]">
-              Pilote en préparation. Aucune fonctionnalité non disponible
-              n&apos;est présentée comme active.
+              {l.footer.note}
             </p>
           </div>
 
           <div>
             <h2 className="text-xs font-semibold text-[var(--wc-accent-ink)]">
-              Plateforme
+              {l.footer.platformTitle}
             </h2>
             <div className="mt-3 flex flex-col gap-2 text-sm">
               <Link className="flex min-h-11 items-center hover:text-[var(--wc-accent-ink)]" href="/app">
-                Démo mobile
+                {l.footer.platformLinks.demo}
               </Link>
               <Link className="flex min-h-11 items-center hover:text-[var(--wc-accent-ink)]" href="/login">
-                Se connecter
+                {l.footer.platformLinks.login}
               </Link>
               <a
                 className="flex min-h-11 items-center hover:text-[var(--wc-accent-ink)]"
                 href="/api/health"
               >
-                État du service
+                {l.footer.platformLinks.health}
               </a>
             </div>
           </div>
 
           <div>
             <h2 className="text-xs font-semibold text-[var(--wc-accent-ink)]">
-              À propos
+              {l.footer.aboutTitle}
             </h2>
             <div className="mt-3 flex flex-col gap-2 text-sm">
               <a
                 className="flex min-h-11 items-center hover:text-[var(--wc-accent-ink)]"
                 href="#solutions"
               >
-                Solutions
+                {l.footer.aboutLinks.solutions}
               </a>
               <a
                 className="flex min-h-11 items-center hover:text-[var(--wc-accent-ink)]"
                 href="#a-propos"
               >
-                Le réseau
+                {l.footer.aboutLinks.network}
               </a>
               <a
                 className="flex min-h-11 items-center hover:text-[var(--wc-accent-ink)]"
                 href="#territoire"
               >
-                Territoire
+                {l.footer.aboutLinks.territory}
               </a>
               <a className="flex min-h-11 items-center hover:text-[var(--wc-accent-ink)]" href="#faq">
-                FAQ
+                {l.footer.aboutLinks.faq}
               </a>
             </div>
           </div>
 
           <div>
             <h2 className="text-xs font-semibold text-[var(--wc-accent-ink)]">
-              Contact
+              {l.footer.contactTitle}
             </h2>
             <div className="mt-3 flex flex-col gap-2 text-sm">
               <a
                 className="flex min-h-11 items-center hover:text-[var(--wc-accent-ink)]"
                 href="/api/genesis/status"
               >
-                Statut Genesis
+                {l.footer.contactLinks.genesis}
               </a>
               <Link
                 className="flex min-h-11 items-center hover:text-[var(--wc-accent-ink)]"
                 href="/prototype/onboarding"
               >
-                Prototype d&apos;inscription
+                {l.footer.contactLinks.prototype}
               </Link>
               <span className="text-xs leading-relaxed text-[var(--wc-navy-dim)]">
-                Canal de contact à publier à l&apos;ouverture du pilote.
+                {l.footer.contactLinks.note}
               </span>
             </div>
           </div>
@@ -808,8 +708,8 @@ export default function HomePage() {
 
         <div className="border-t border-[var(--wc-navy-2)]">
           <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-5 py-4 text-2xs text-[var(--wc-navy-dim)] lg:px-8">
-            <span>WasteConnect — GENESIS CORE, 2026.</span>
-            <span>Pilote en préparation — aucun paiement réel.</span>
+            <span>{l.footer.copyright}</span>
+            <span>{l.footer.legal}</span>
           </div>
         </div>
       </footer>

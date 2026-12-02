@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { toast } from "sonner";
 import { AppHeader } from "@/components/app/app-header";
 import { Icon, type IconName } from "@/components/icons";
 import { Button } from "@/components/ui/button";
@@ -234,7 +235,12 @@ export function NeedForm({ initialNeed = "collecte" }: { initialNeed?: string })
         <Button
           size="lg"
           className="mt-5 w-full"
-          onClick={() => setSubmitted(true)}
+          onClick={() => {
+            setSubmitted(true);
+            toast.info("Prototype — demande non envoyée.", {
+              description: "Aucun serveur n'a été contacté.",
+            });
+          }}
         >
           Continuer
           <Icon name="arrowRight" className="h-4 w-4" />
