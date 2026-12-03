@@ -215,7 +215,7 @@ restent à faire.
 | RECL-BO-06 | Réouverture motivée | Réf. §11 | validation serveur | `check-requests` refus sans motif | Conforme |
 | RECL-BO-07 | Audit | Charte M-AUDIT | `COMPLAINT_*` | `check-requests` audit | Conforme |
 | RECL-BO-08 | Permissions | CDC §17 | `complaints.read/write` | `check-requests` refus client | Conforme |
-| RECL-BO-09 | UI | D0 RECL-BO-09 | `/gestion/reclamations` | build/typecheck ; E2E à ajouter | **Partiel** |
+| RECL-BO-09 | UI | D0 RECL-BO-09 | `/gestion/reclamations` | E2E navigateur prise en charge → clôture | Conforme (MVP) |
 
 **Verdict Réclamations** : `EN COURS` — traitement back-office, affectation,
 priorité, cycle de vie et résolution prouvés ; catégories, notes multiples,

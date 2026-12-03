@@ -45,8 +45,8 @@
 - Contrats : priorité, affectation, transition, résolution.
 - Intégration : liste admin, affectation, priorité, résolution, audit,
   refus client.
-- UI : build/typecheck ; E2E à ajouter après cette tranche.
-- CI : `check-complaints` dans `modules:check`.
+- UI : build/typecheck + E2E Chrome admin (prise en charge → clôture).
+- CI : volet réclamations dans `check-requests`, `check:e2e-complaint`.
 
 ## 6. Hors périmètre
 

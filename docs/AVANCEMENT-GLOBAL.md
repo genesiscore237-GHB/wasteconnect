@@ -9,7 +9,7 @@
 | Indicateur | Valeur | Lecture |
 |---|---:|---|
 | **Avancement global pondéré par l’effort** | **≈ 65 %** | Meilleure estimation pour le CDC complet |
-| Taux de lignes de la matrice d’avancement | **≈ 74 %** (158,2 / 213) | Comptage des lignes, non pondéré |
+| Taux de lignes de la matrice d’avancement | **≈ 74 %** (158,4 / 213) | Comptage des lignes, non pondéré |
 | Périmètre pilote (socle + clients + demandes/devis + espace client + collecteurs + missions back-office + UX) | **≈ 89 %** | Presque utilisable en pilote fermé |
 
 La différence entre 65 % et 74 % s’explique par les modules restants, très
@@ -22,7 +22,7 @@ Rapports (5), Administration (6), Sécurité/exploitation (7), Tests de recette
 - Base : 213 lignes suivies dans `PROGRESS.md`.
 - Score de ligne : `FAIT` = 1 ; `IMPLÉMENTÉ — À AUDITER` = 0,8 ;
   `EN COURS` = 0,45 ; `EN ANALYSE` = 0,1 ; `NON COMMENCÉ`/`BLOQUÉ` = 0.
-- Score global matrice : **158,2 / 213 = 74,3 %**.
+- Score global matrice : **158,4 / 213 = 74,4 %**.
 - Score global pondéré : poids par effort approximatif des modules
   (socle 25 %, clients/demandes 16 %, espace client 12 %, collecteurs 5 %,
   missions/réception 18 %, paiements/réclamations/notifications 12 %, reste 12 %).
@@ -45,7 +45,7 @@ Rapports (5), Administration (6), Sécurité/exploitation (7), Tests de recette
 | Rapports / administration | ≈ 30 % | Référentiels/audit partiels ; KPI, exports, utilisateurs à faire |
 | Sécurité / exploitation | ≈ 35 % | RLS, audit, CI ; headers, rate limiting, restauration, PII à faire |
 | Genesis Core | ≈ 45 % | Status/gates/routes ; contexte/SSO/webhooks/facturation à finir |
-| Recette / performance | ≈ 70 % | 101 tests, intégrations, E2E Chrome client + axe AA, réception et paiement en CI ; charge et restauration à faire |
+| Recette / performance | ≈ 71 % | 101 tests, intégrations, E2E Chrome client + axe AA, réception, paiement et réclamation en CI ; charge et restauration à faire |
 
 ## 4. Ce qui manque pour dire « objectif atteint »
 

@@ -131,6 +131,7 @@ jobs:
           pnpm --filter @wasteconnect/web seed:e2e-client
           pnpm --filter @wasteconnect/web seed:e2e-reception
           pnpm --filter @wasteconnect/web seed:e2e-payment
+          pnpm --filter @wasteconnect/web seed:e2e-complaint
           pnpm --filter @wasteconnect/web dev > /tmp/next-e2e.log 2>&1 &
           echo $! > /tmp/next-e2e.pid
           for i in $(seq 1 90); do
@@ -145,6 +146,7 @@ jobs:
           pnpm --filter @wasteconnect/web check:e2e-client
           pnpm --filter @wasteconnect/web check:e2e-reception
           pnpm --filter @wasteconnect/web check:e2e-payment
+          pnpm --filter @wasteconnect/web check:e2e-complaint
       - name: RLS isolation
         env:
           DATABASE_URL: postgres://wasteconnect_app:app@localhost:5432/wasteconnect_test

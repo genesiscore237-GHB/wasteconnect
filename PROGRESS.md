@@ -124,6 +124,9 @@
 - Réclamations : `check-requests` couvre liste back-office, affectation,
   priorité, transitions, résolution obligatoire, clôture, réouverture motivée,
   audit et refus client. Migration `0006_optimal_reaper.sql` appliquée en CI.
+- E2E navigateur réclamation (Chrome 1440×900, CI) : prise en charge,
+  priorité haute, démarrage, résolution et clôture ; fixture
+  `seed-complaint-e2e.ts`.
 - Restent : preuves binaires M-FILES, paiements partiels/rejetés, reçus,
   exports, rémunération, catégories/notes/SLA des réclamations.
 
@@ -369,7 +372,7 @@
 | RECL-07 | Résolution documentée | Réf. §11 | FAIT (MVP) | texte obligatoire testé |
 | RECL-08 | Audit / historique | Charte M-AUDIT | FAIT (MVP) | actions complaint vérifiées |
 | RECL-09 | Permissions serveur | CDC §17 | FAIT | client refusé en back-office |
-| RECL-10 | UI back-office | D0 RECL-BO-09 | IMPLÉMENTÉ — À AUDITER | build/typecheck ; E2E à ajouter |
+| RECL-10 | UI back-office | D0 RECL-BO-09 | FAIT (MVP) | E2E Chrome prise en charge → clôture |
 
 > **D0/G0** : `docs/modules/complaints/00_D0_CADRAGE.md` et
 > `01_G0_PLAN.md` — GO porteur du 04/12/2026. Module `EN COURS` : catégories

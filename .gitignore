@@ -44,6 +44,7 @@ test-results/
 
 # fixtures E2E locales
 apps/web/.e2e-reception.json
+apps/web/.e2e-complaint.json
 
 # sauvegardes locales (dumps - jamais versionnes)
 backups/
