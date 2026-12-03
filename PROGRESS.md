@@ -73,8 +73,8 @@
 
 **Preuves C1 exécutées le 03/12/2026** :
 
-- Code `a1e1d6d` ; `main`, `origin/main`, `preview` et `origin/preview`
-  alignés sur `a1e1d6d` (qualité + intégration DB + E2E navigateur CI).
+- Code `e4c6d54` ; `main`, `origin/main`, `preview` et `origin/preview`
+  alignés sur `e4c6d54` (qualité + intégration DB + E2E navigateur et axe CI).
 - `pnpm lint` : vert.
 - `pnpm typecheck` : 8 packages verts.
 - `pnpm test` : 93 tests verts, dont 11 tests contrats `client-app`.
@@ -98,8 +98,8 @@
 - Alertes in-app : lecture filtrée par utilisateur et marquage comme lue testés
   dans `check-requests`.
 - CI GitHub : `quality` + `db-integration` verts sur `main` et `preview`
-  (runs `47108421324` et `47108436460`, commit `a1e1d6d`). L’E2E navigateur
-  Chrome est exécuté dans le job `db-integration`.
+  (runs `47139473642` et `47139493092`, commit `e4c6d54`). L’E2E navigateur
+  Chrome + axe AA est exécuté dans le job `db-integration`.
 - Restent : E2E CI industrialisé, audit de contraste/clavier et états confirmés
   Missions/Paiements/Réception.
 
