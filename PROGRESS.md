@@ -109,10 +109,11 @@
   motif obligatoire, catégories destination, unicité, audit
   `RECEPTION_CREATED`/`RECEPTION_UPDATED`, correction, verrouillage d’une
   réception confirmée, validation de mission et refus client.
+- E2E navigateur réception (Chrome 1440×900, CI) : login admin, création,
+  toast, liste et fiche ; fixture `seed-reception-e2e.ts`.
 - Référentiel destinations : catégories acceptées configurables dans
   `/gestion/referentiels`, testées par `check-referentials`.
-- Restent : E2E navigateur de réception, preuves binaires M-FILES et états
-  confirmés Paiements.
+- Restent : preuves binaires M-FILES et états confirmés Paiements.
 
 ## C2 — Collecteurs et prestataires
 

@@ -129,6 +129,7 @@ jobs:
         run: |
           trap 'kill "$(cat /tmp/next-e2e.pid)" 2>/dev/null || true' EXIT
           pnpm --filter @wasteconnect/web seed:e2e-client
+          pnpm --filter @wasteconnect/web seed:e2e-reception
           pnpm --filter @wasteconnect/web dev > /tmp/next-e2e.log 2>&1 &
           echo $! > /tmp/next-e2e.pid
           for i in $(seq 1 90); do
@@ -141,6 +142,7 @@ jobs:
           curl -sf http://localhost:3000/api/health > /dev/null
           pnpm auth:e2e
           pnpm --filter @wasteconnect/web check:e2e-client
+          pnpm --filter @wasteconnect/web check:e2e-reception
       - name: RLS isolation
         env:
           DATABASE_URL: postgres://wasteconnect_app:app@localhost:5432/wasteconnect_test

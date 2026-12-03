@@ -48,9 +48,10 @@
 ## 5. Tests
 
 - Contrats réception.
-- Intégration : création, doublon, motif, catégories, audit, refus client.
-- UI : build/typecheck.
-- CI : volet réception dans `check-missions`, exécuté par `modules:check`.
+- Intégration : création, doublon, motif, catégories, audit, correction,
+  refus client.
+- UI : build/typecheck + E2E Chrome admin (création, liste, fiche).
+- CI : volet réception dans `check-missions`, `check:e2e-reception`.
 
 ## 6. Hors périmètre
 
