@@ -70,6 +70,25 @@
 > `Conforme` avec preuve exécutée. Le prototype marketplace `/app` reste
 > distinct. Le router tRPC est `clientApp` (ADR-021).
 
+**Preuves C1 exécutées le 03/12/2026** :
+
+- Commit `3a3b26e` ; `main`, `origin/main`, `preview` et `origin/preview`
+  alignés sur ce SHA.
+- `pnpm lint` : vert.
+- `pnpm typecheck` : 8 packages verts.
+- `pnpm test` : 89 tests verts, dont 7 tests contrats `client-app`.
+- `pnpm build` : vert, 13 routes static/dynamic ; `/espace-client` et ses
+  7 routes présentes.
+- `pnpm modules:check` (rôle applicatif non-superuser) : création portail,
+  devis, réclamation, ownership A→B, refus sans liaison et multi-client.
+- `pnpm db:check` : `audit_logs` et `request_status_history` refusent
+  UPDATE/DELETE ; isolation RLS `request_status_history` A↔B vérifiée.
+- Smoke HTTP local : login client → `/espace-client` et 5 pages en 200,
+  `clientApp.me` et `clientApp.requests.listMine` répondent.
+- CI GitHub : `quality` + `db-integration` verts sur `main` et `preview`
+  (runs `47077362721` et `47077374910`).
+- E2E navigateur (Playwright) et audit d’accessibilité complet : **à faire**.
+
 ## P0 — Cadrage et fondations documentaires
 
 | ID | Exigence | Source | Statut | Preuve / note |
