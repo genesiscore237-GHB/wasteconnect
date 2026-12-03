@@ -23,7 +23,11 @@ const MODULES: Array<{ label: string; status: string; href?: string }> = [
     status: "Actif",
     href: "/gestion/collecteurs",
   },
-  { label: "Paiements & rapprochement", status: "Phase 1 — à livrer" },
+  {
+    label: "Paiements & rapprochement",
+    status: "Actif",
+    href: "/gestion/paiements",
+  },
   {
     label: "Réceptions",
     status: "Actif",

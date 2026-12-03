@@ -5,6 +5,7 @@ import { clientRouter } from "./routers/client";
 import { collectorsRouter } from "./routers/collectors";
 import { collectorAppRouter } from "./routers/collector-app";
 import { missionsRouter } from "./routers/missions";
+import { paymentsRouter } from "./routers/payments";
 import { receptionsRouter } from "./routers/receptions";
 import { referentialsRouter } from "./routers/referentials";
 import { requestsRouter } from "./routers/requests";
@@ -16,6 +17,7 @@ export const appRouter = router({
   collectors: collectorsRouter,
   collectorApp: collectorAppRouter,
   missions: missionsRouter,
+  payments: paymentsRouter,
   receptions: receptionsRouter,
   requests: requestsRouter,
   health: router({

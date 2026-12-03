@@ -185,6 +185,24 @@ E2E restent à faire.
 
 ---
 
+## Module Paiements & rapprochement
+
+| ID | Exigence | Source | Code / données | Preuve | Statut |
+|---|---|---|---|---|---|
+| PAY-BO-01 | Liste des paiements du tenant | CDC §10.7 | `payments.list`, `/gestion/paiements` | `check-requests` liste admin | Conforme (MVP) |
+| PAY-BO-02 | Déclaration ≠ confirmation | CDC §14 | statut `declared` | `check-requests` avant rapprochement | Conforme |
+| PAY-BO-03 | Rapprochement manuel | CDC §7.4 / §10.7 | `payments.reconcile` | `check-requests` `reconciled` + acteur/date | Conforme (MVP) |
+| PAY-BO-04 | Pas de double rapprochement | D0 PAY-BO-04 | contrôle statut | `check-requests` refus | Conforme |
+| PAY-BO-05 | Permissions | CDC §17 | `payments.read/reconcile` | RBAC + refus client | Conforme |
+| PAY-BO-06 | Audit | Charte M-AUDIT | `PAYMENT_RECONCILED` | `check-requests` audit | Conforme |
+| PAY-BO-07 | UI liste/action | D0 PAY-BO-07 | `/gestion/paiements` | build/typecheck ; E2E à ajouter | **Partiel** |
+
+**Verdict Paiements** : `EN COURS` — déclaration client et rapprochement manuel
+prouvés ; paiements partiels/rejetés, reçus, exports, rémunération et E2E
+restent à faire.
+
+---
+
 ## Modules à venir
 
 | Module | D0 requis | Statut |
@@ -193,7 +211,7 @@ E2E restent à faire.
 | Collecteurs & prestataires | `docs/modules/collectors/00_D0_CADRAGE.md` | Non commencé |
 | Missions & affectations | `docs/modules/missions/00_D0_CADRAGE.md` | Non commencé |
 | Preuves & réception | `docs/modules/reception/00_D0_CADRAGE.md` | **D0/G0 validés — réception en cours ; preuves différées** |
-| Paiements | `docs/modules/payments/00_D0_CADRAGE.md` | Non commencé |
+| Paiements | `docs/modules/payments/00_D0_CADRAGE.md` | **D0/G0 validés — rapprochement en cours** |
 | Réclamations | `docs/modules/complaints/00_D0_CADRAGE.md` | Non commencé |
 | Notifications | `docs/modules/notifications/00_D0_CADRAGE.md` | Non commencé |
 | Rapports | `docs/modules/reports/00_D0_CADRAGE.md` | Non commencé |

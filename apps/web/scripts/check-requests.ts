@@ -380,6 +380,52 @@ async function main() {
       "Un second paiement déclaré a été accepté",
     );
 
+    const adminPayments = await adminCaller.payments.list();
+    assert.ok(
+      adminPayments.some((payment) => payment.id === declaredPayment.id),
+      "Paiement absent de la liste back-office",
+    );
+    const reconciled = await adminCaller.payments.reconcile(
+      declaredPayment.id,
+    );
+    assert.equal(reconciled.status, "reconciled");
+    assert.ok(reconciled.reconciledAt, "Date de rapprochement absente");
+
+    let duplicateReconcileRefused = false;
+    try {
+      await adminCaller.payments.reconcile(declaredPayment.id);
+    } catch (error) {
+      duplicateReconcileRefused =
+        error instanceof TRPCError && error.code === "BAD_REQUEST";
+    }
+    assert.equal(
+      duplicateReconcileRefused,
+      true,
+      "Un paiement déjà rapproché a été re-rapproché",
+    );
+
+    const detailAfterReconcile = await portalCaller.clientApp.requests.byId(
+      portalCreated.id,
+    );
+    assert.equal(detailAfterReconcile.payment?.status, "reconciled");
+
+    const paymentAuditRows = await withTenant(
+      db,
+      adminAuth.tenant.id,
+      (tx) =>
+        tx
+          .select({ id: auditLogs.id })
+          .from(auditLogs)
+          .where(
+            and(
+              eq(auditLogs.entity, "payment"),
+              eq(auditLogs.entityId, declaredPayment.id),
+              eq(auditLogs.action, "PAYMENT_RECONCILED"),
+            ),
+          ),
+    );
+    assert.equal(paymentAuditRows.length, 1, "Audit de rapprochement absent");
+
     const secondClient = await adminCaller.clients.create({
       type: "individual",
       name: `Client B ${suffix}`,
@@ -524,7 +570,7 @@ async function main() {
     );
 
     console.log(
-      "Demandes OK — création, transitions, devis, espace client, activation portail, profil, paiement déclaré, ownership, réclamations.",
+      "Demandes OK — création, transitions, devis, espace client, activation portail, profil, paiement déclaré/rapproché, ownership, réclamations.",
     );
   } finally {
     // Les historiques de statut sont append-only : les fixtures de test ne

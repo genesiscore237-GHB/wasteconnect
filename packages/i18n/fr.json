@@ -1202,5 +1202,31 @@
       "updateError": "La réception n’a pas pu être mise à jour.",
       "lockedHint": "Une réception confirmée ne peut pas être repassée en attente ou en refus."
     }
+  },
+  "payments": {
+    "title": "Paiements & rapprochement",
+    "subtitle": "Un paiement déclaré reste non confirmé jusqu’au rapprochement manuel.",
+    "search": "Rechercher une référence ou un client",
+    "filter": "Statut",
+    "all": "Tous",
+    "declared": "Déclarés",
+    "reconciled": "Rapprochés",
+    "empty": "Aucun paiement pour ces critères.",
+    "loading": "Chargement…",
+    "error": "Impossible de charger les paiements.",
+    "reference": "Demande",
+    "client": "Client",
+    "amount": "Montant",
+    "method": "Mode",
+    "declaredAt": "Déclaré le",
+    "reconciledAt": "Rapproché le",
+    "status": "Statut",
+    "reconcile": "Rapprocher",
+    "confirm": "Confirmer le rapprochement",
+    "cancel": "Annuler",
+    "reconciledToast": "Paiement rapproché",
+    "actionError": "Le rapprochement a échoué.",
+    "noReference": "Sans référence",
+    "aria": "Liste des paiements"
   }
 }

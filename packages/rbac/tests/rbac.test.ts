@@ -34,6 +34,11 @@ describe("RBAC", () => {
     expect(can("destination", "missions.assign")).toBe(false);
   });
 
+  it("autorise l'exploitation à rapprocher un paiement", () => {
+    expect(can("operations", "payments.reconcile")).toBe(true);
+    expect(can("client", "payments.reconcile")).toBe(false);
+  });
+
   it("refuse explicitement une permission absente", () => {
     expect(() => requirePermission("support", "users.write")).toThrow(PermissionDeniedError);
   });

@@ -334,11 +334,15 @@
 | ID | Exigence | Source | Statut | Preuve |
 |---|---|---|---|---|
 | PAY-01 | Devis et montant estimé | CDC §3.6 | FAIT (socle) | Devis et montants (`quotes`) + UI back-office |
-| PAY-02 | Déclaration de paiement | CDC §5.12 | EN COURS (client) | `clientApp.payments.declare`, test intégration, E2E Chrome |
-| PAY-03 | Rapprochement manuel | CDC §5.12 | NON COMMENCÉ | |
+| PAY-02 | Déclaration de paiement | CDC §5.12 | EN COURS (client) | `clientApp.payments.declare`, test intégration, E2E Chrome ; liste back-office |
+| PAY-03 | Rapprochement manuel | CDC §5.12 / §10.7 | FAIT (MVP) | `payments.reconcile`, `/gestion/paiements`, audit testé |
 | PAY-04 | Paiement partiel / échoué / contesté | Réf. §10 | NON COMMENCÉ | |
 | PAY-05 | Rémunération des collecteurs | CDC §4.11 | NON COMMENCÉ | |
 | PAY-06 | Reçus et exports | CDC §5.12 | NON COMMENCÉ | |
+
+> **D0/G0** : `docs/modules/payments/00_D0_CADRAGE.md` et
+> `01_G0_PLAN.md` — GO porteur du 03/12/2026. Module `EN COURS` : paiements
+> partiels, rejets motivés, reçus, exports et rémunération restent à livrer.
 
 ## M08 — Réclamations et incidents
 

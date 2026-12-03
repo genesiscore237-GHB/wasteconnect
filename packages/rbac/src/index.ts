@@ -111,6 +111,7 @@ export const ROLE_PERMISSIONS: Record<Role, readonly Permission[]> = {
     "missions.assign",
     "reception.write",
     "payments.read",
+    "payments.reconcile",
     "complaints.read",
     "complaints.write",
     "reports.read",
