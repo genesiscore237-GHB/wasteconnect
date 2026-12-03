@@ -3,12 +3,16 @@ import { and, eq, inArray } from "drizzle-orm";
 import { TRPCError } from "@trpc/server";
 import type { Session } from "next-auth";
 import {
+  auditLogs,
   collectorCategories,
   collectors,
   collectorZones,
   createDatabase,
+  destinationCategories,
+  destinations,
   missionAssignments,
   missions,
+  receptions,
   roles,
   sessions,
   userRoles,
@@ -64,6 +68,8 @@ async function main() {
   let collectorId: string | null = null;
   let incompatibleId: string | null = null;
   let missionId: string | null = null;
+  let receptionId: string | null = null;
+  let destinationId: string | null = null;
   const userIds: string[] = [];
 
   try {
@@ -262,17 +268,143 @@ async function main() {
     }
     assert.equal(forbidden, true, "Un client a pu lister les missions");
 
+    const destination = await admin.referentials.destinations.create({
+      name: `Destination mission ${suffix}`,
+      type: "dropoff",
+      address: "Zone industrielle test",
+      capacityKg: 500,
+    });
+    destinationId = destination.id;
+    await withTenant(db, adminAuth.tenant.id, (tx) =>
+      tx
+        .update(missions)
+        .set({ status: "to_verify", updatedAt: new Date() })
+        .where(eq(missions.id, mission.id)),
+    );
+
+    let missingReasonRefused = false;
+    try {
+      await admin.receptions.create({
+        missionId: mission.id,
+        destinationId: destination.id,
+        status: "refused",
+      });
+    } catch (error) {
+      missingReasonRefused =
+        error instanceof TRPCError && error.code === "BAD_REQUEST";
+    }
+    assert.equal(
+      missingReasonRefused,
+      true,
+      "Réception refusée sans motif acceptée",
+    );
+
+    const rejectedCategory = await admin.referentials.categories.create({
+      code: `mis-rejected-${suffix}`,
+      name: "Catégorie non acceptée",
+      hazardous: false,
+    });
+    await withTenant(db, adminAuth.tenant.id, (tx) =>
+      tx.insert(destinationCategories).values({
+        destinationId: destination.id,
+        categoryId: rejectedCategory.id,
+      }),
+    );
+    let destinationCategoryRefused = false;
+    try {
+      await admin.receptions.create({
+        missionId: mission.id,
+        destinationId: destination.id,
+        status: "received",
+        receivedQuantity: { value: 9, unit: "kg" },
+      });
+    } catch (error) {
+      destinationCategoryRefused =
+        error instanceof TRPCError &&
+        error.code === "BAD_REQUEST" &&
+        error.message.includes("destination");
+    }
+    assert.equal(
+      destinationCategoryRefused,
+      true,
+      "Destination incompatible acceptée",
+    );
+    await withTenant(db, adminAuth.tenant.id, (tx) =>
+      tx
+        .delete(destinationCategories)
+        .where(eq(destinationCategories.destinationId, destination.id)),
+    );
+
+    const reception = await admin.receptions.create({
+      missionId: mission.id,
+      destinationId: destination.id,
+      status: "received",
+      receivedQuantity: { value: 9, unit: "kg" },
+    });
+    receptionId = reception.id;
+    assert.equal(reception.status, "received");
+    const validatedMission = await admin.missions.byId(mission.id);
+    assert.equal(validatedMission.status, "validated");
+    const receptionDetail = await admin.receptions.byId(reception.id);
+    assert.equal(receptionDetail.destinationName, destination.name);
+    const auditRows = await withTenant(db, adminAuth.tenant.id, (tx) =>
+      tx
+        .select({ id: auditLogs.id })
+        .from(auditLogs)
+        .where(
+          and(
+            eq(auditLogs.entity, "reception"),
+            eq(auditLogs.entityId, reception.id),
+            eq(auditLogs.action, "RECEPTION_CREATED"),
+          ),
+        ),
+    );
+    assert.equal(auditRows.length, 1, "Audit de réception absent");
+
+    let duplicateReceptionRefused = false;
+    try {
+      await admin.receptions.create({
+        missionId: mission.id,
+        destinationId: destination.id,
+        status: "received",
+        receivedQuantity: { value: 9, unit: "kg" },
+      });
+    } catch (error) {
+      duplicateReceptionRefused =
+        error instanceof TRPCError && error.code === "BAD_REQUEST";
+    }
+    assert.equal(
+      duplicateReceptionRefused,
+      true,
+      "Deuxième réception acceptée",
+    );
+
+    let receptionForbidden = false;
+    try {
+      await clientCaller.receptions.list();
+    } catch (error) {
+      receptionForbidden =
+        error instanceof TRPCError && error.code === "FORBIDDEN";
+    }
+    assert.equal(receptionForbidden, true, "Un client a pu lister les réceptions");
+
     console.log(
-      "Missions OK — éligibilité, affectation, historique, statut demande, refus doublon.",
+      "Missions OK — éligibilité, affectation, historique, réception, refus doublon.",
     );
   } finally {
     if (tenantId) {
       await withTenant(db, tenantId, async (tx) => {
+        if (receptionId) {
+          await tx.delete(receptions).where(eq(receptions.id, receptionId));
+        }
         if (missionId) {
           await tx
             .delete(missionAssignments)
             .where(eq(missionAssignments.missionId, missionId));
           await tx.delete(missions).where(eq(missions.id, missionId));
+        }
+        if (destinationId) {
+          await tx.delete(destinations).where(eq(destinations.id, destinationId));
         }
         if (incompatibleId) {
           await tx

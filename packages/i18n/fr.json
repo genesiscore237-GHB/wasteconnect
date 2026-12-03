@@ -1161,5 +1161,25 @@
       "noZones": "Aucune zone.",
       "noCapacity": "Non renseignée"
     }
+  },
+  "receptions": {
+    "title": "Réceptions à destination",
+    "subtitle": "Enregistrement distinct de la collecte et de la valorisation.",
+    "openForm": "Nouvelle réception",
+    "closeForm": "Fermer",
+    "mission": "Mission",
+    "destination": "Destination",
+    "status": "Statut",
+    "quantity": "Quantité reçue",
+    "unit": "Unité",
+    "reason": "Motif de réserve / refus",
+    "submit": "Enregistrer la réception",
+    "submitting": "Enregistrement…",
+    "success": "Réception enregistrée",
+    "missingSelection": "Mission et destination requises",
+    "invalidQuantity": "Quantité invalide",
+    "loading": "Chargement…",
+    "empty": "Aucune réception enregistrée.",
+    "noCollector": "sans collecteur"
   }
 }

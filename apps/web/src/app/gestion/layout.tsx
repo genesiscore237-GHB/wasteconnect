@@ -24,6 +24,11 @@ const MODULES: Array<{ label: string; status: string; href?: string }> = [
     href: "/gestion/collecteurs",
   },
   { label: "Paiements & rapprochement", status: "Phase 1 — à livrer" },
+  {
+    label: "Réceptions",
+    status: "Actif",
+    href: "/gestion/receptions",
+  },
   { label: "Réclamations", status: "Phase 1 — à livrer" },
   { label: "Rapports", status: "Phase 1 — à livrer" },
   { label: "Paramètres & audit", status: "Phase 1 — à livrer" },

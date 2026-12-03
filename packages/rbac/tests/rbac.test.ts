@@ -28,8 +28,9 @@ describe("RBAC", () => {
     expect(can("client", "payments.reconcile")).toBe(false);
   });
 
-  it("autorise le gestionnaire de dépôt à confirmer une réception", () => {
+  it("autorise le gestionnaire de dépôt et l'exploitation à confirmer une réception", () => {
     expect(can("destination", "reception.write")).toBe(true);
+    expect(can("operations", "reception.write")).toBe(true);
     expect(can("destination", "missions.assign")).toBe(false);
   });
 

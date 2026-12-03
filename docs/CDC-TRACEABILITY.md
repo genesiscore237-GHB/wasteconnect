@@ -164,6 +164,27 @@ réception restent à faire.
 
 ---
 
+## Module Réception à destination
+
+| ID | Exigence | Source | Code / données | Preuve | Statut |
+|---|---|---|---|---|---|
+| REC-01 | Réception liée à mission/destination | CDC §7.5 / §10.6 | `receptions`, `receptions.create`, `/gestion/receptions` | `check-missions` création | Conforme (MVP) |
+| REC-02 | Réserve/refus motivés | Réf. §7 | validation motif | `check-missions` refus sans motif | Conforme (backend) |
+| REC-03 | Quantité reçue séparée | CDC §10.9 | `receptions.quantity`, `quantity_unit` | `check-missions` 9 kg | Conforme (MVP) |
+| REC-04 | Traçabilité | Charte M-AUDIT | `RECEPTION_CREATED`, mission `validated` | audit et statut mission vérifiés | Conforme (MVP) |
+| REC-05 | Catégories destination | CDC §10.6 | `destination_categories`, validation serveur | `check-missions` destination incompatible refusée ; UI référentiel à ajouter | Conforme (backend) |
+| REC-06 | Une réception par mission | D0 REC-06 | contrainte unique | `check-missions` doublon refusé | Conforme |
+| REC-07 | Audit | Charte M-AUDIT | `writeAudit` | `audit_logs` vérifié dans `check-missions` | Conforme |
+| REC-08 | Collecte ≠ réception | CDC §7.5 / §14 | statut réception propre | code ; parcours complet à prouver | **Partiel** |
+| REC-09 | Permissions serveur | CDC §17 | `reception.write` | client refusé ; RBAC operations/destination | Conforme |
+| REC-10 | UI liste/formulaire | D0 REC-10 | `/gestion/receptions` | `pnpm build` ; E2E à ajouter | **Partiel** |
+
+**Verdict Réception** : `EN COURS` — création, unicité, quantité, motif et
+permissions livrés ; édition, fiche détaillée, audit prouvé, preuves et E2E
+restent à faire.
+
+---
+
 ## Modules à venir
 
 | Module | D0 requis | Statut |
@@ -171,7 +192,7 @@ réception restent à faire.
 | Application mobile client | `docs/modules/client-app/00_D0_CADRAGE.md` | **D0/G0 validés — implémentation en cours** |
 | Collecteurs & prestataires | `docs/modules/collectors/00_D0_CADRAGE.md` | Non commencé |
 | Missions & affectations | `docs/modules/missions/00_D0_CADRAGE.md` | Non commencé |
-| Preuves & réception | `docs/modules/reception/00_D0_CADRAGE.md` | Non commencé |
+| Preuves & réception | `docs/modules/reception/00_D0_CADRAGE.md` | **D0/G0 validés — réception en cours ; preuves différées** |
 | Paiements | `docs/modules/payments/00_D0_CADRAGE.md` | Non commencé |
 | Réclamations | `docs/modules/complaints/00_D0_CADRAGE.md` | Non commencé |
 | Notifications | `docs/modules/notifications/00_D0_CADRAGE.md` | Non commencé |

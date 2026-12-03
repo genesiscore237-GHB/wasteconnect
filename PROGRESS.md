@@ -306,10 +306,20 @@
 
 | ID | Exigence | Source | Statut | Preuve |
 |---|---|---|---|---|
-| REC-01 | Réception au point de dépôt | CDC §4.10 | NON COMMENCÉ | |
-| REC-02 | Réception avec réserve / refus | Réf. §7 | NON COMMENCÉ | |
-| REC-03 | Quantités mesurées et unités | Réf. §7 | NON COMMENCÉ | |
-| REC-04 | Traçabilité collecte ↔ réception | Réf. §7 | NON COMMENCÉ | |
+| REC-01 | Réception liée à une mission/destination | CDC §7.5, §10.6 | FAIT (MVP) | `receptions.create`, `/gestion/receptions` |
+| REC-02 | Réception avec réserve / refus motivé | Réf. §7 | FAIT (backend) | motif obligatoire testé ; UI |
+| REC-03 | Quantité reçue séparée | CDC §10.9 | FAIT (MVP) | quantité 9 kg testée |
+| REC-04 | Traçabilité collecte ↔ réception | Réf. §7 | EN COURS | audit + mission `validated` prouvés ; collecte amont à brancher |
+| REC-05 | Catégories acceptées par destination | CDC §10.6 | FAIT (backend) | destination incompatible refusée par `check-missions` ; UI référentiel à ajouter |
+| REC-06 | Une réception par mission | D0 REC-06 | FAIT | doublon refusé par `check-missions` |
+| REC-07 | Audit de la réception | Charte M-AUDIT | FAIT (backend) | `RECEPTION_CREATED` vérifié dans `audit_logs` |
+| REC-08 | Collecte distincte de la réception | CDC §7.5 / §14 | EN COURS | pas de collecte implicite ; parcours complet à prouver |
+| REC-09 | Permissions serveur | CDC §17 | FAIT | client refusé ; operations/admin autorisés |
+| REC-10 | Liste et formulaire de réception | D0 REC-10 | EN COURS | build/typecheck ; E2E à ajouter |
+
+> **D0/G0** : `docs/modules/reception/00_D0_CADRAGE.md` et
+> `01_G0_PLAN.md` — GO porteur du 03/12/2026. Module `EN COURS` : édition,
+> fiche détaillée, preuves et E2E restent à livrer.
 
 ## M07 — Paiements
 

@@ -8,25 +8,25 @@
 
 | Indicateur | Valeur | Lecture |
 |---|---:|---|
-| **Avancement global pondéré par l’effort** | **≈ 58 %** | Meilleure estimation pour le CDC complet |
-| Taux de lignes de la matrice d’avancement | **≈ 70 %** (140,1 / 201) | Comptage des lignes, non pondéré |
+| **Avancement global pondéré par l’effort** | **≈ 60 %** | Meilleure estimation pour le CDC complet |
+| Taux de lignes de la matrice d’avancement | **≈ 72 %** (148,5 / 207) | Comptage des lignes, non pondéré |
 | Périmètre pilote (socle + clients + demandes/devis + espace client + collecteurs + missions back-office + UX) | **≈ 89 %** | Presque utilisable en pilote fermé |
 
-La différence entre 57 % et 69 % s’explique par les modules restants, très
-lourds : Missions (8 exigences), Réception (4), Paiements back-office (6),
+La différence entre 60 % et 72 % s’explique par les modules restants, très
+lourds : Missions (8 exigences), Réception (10), Paiements back-office (6),
 Rapports (5), Administration (6), Sécurité/exploitation (7), Tests de recette
 (7), Genesis (6).
 
 ## 2. Méthode
 
-- Base : 201 lignes suivies dans `PROGRESS.md`.
+- Base : 207 lignes suivies dans `PROGRESS.md`.
 - Score de ligne : `FAIT` = 1 ; `IMPLÉMENTÉ — À AUDITER` = 0,8 ;
   `EN COURS` = 0,45 ; `EN ANALYSE` = 0,1 ; `NON COMMENCÉ`/`BLOQUÉ` = 0.
-- Score global matrice : **140,1 / 201 = 69,7 %**.
+- Score global matrice : **148,5 / 207 = 71,7 %**.
 - Score global pondéré : poids par effort approximatif des modules
   (socle 25 %, clients/demandes 16 %, espace client 12 %, collecteurs 5 %,
   missions/réception 18 %, paiements/réclamations/notifications 12 %, reste 12 %).
-  Résultat : **≈ 57 %**.
+  Résultat : **≈ 60 %**.
 
 ## 3. Par périmètre
 
@@ -36,9 +36,9 @@ Rapports (5), Administration (6), Sécurité/exploitation (7), Tests de recette
 | Back-office clients / demandes / devis | ≈ 82 % | MVP solide ; annulation complète, photos et certains états restent à faire |
 | Application client CDC §8 | ≈ 97 % | 4 onglets, 5 étapes, devis, aide, profil, paiement déclaré, activation admin ; E2E + axe AA en CI |
 | Collecteurs / prestataires | ≈ 70 % | Profil, catégories/zones, capacité, liste et fiche ; vérification documentaire à faire |
-| Missions / preuves / réception | ≈ 28 % | Affectation back-office + PWA collecteur (acceptation, transitions de base) ; preuves/réception à faire |
+| Missions / preuves / réception | ≈ 35 % | Affectation back-office + PWA collecteur + réception ; preuves et parcours complets à faire |
 | PWA collecteur | ≈ 55 % | Liste, détail, acceptation/refus, profil et transitions ; preuves, incidents et réception à faire |
-| Réception / traçabilité matière | ≈ 5 % | Tables, pas de flux livré |
+| Réception / traçabilité matière | ≈ 45 % | Création, quantité, motif, unicité, permissions et UI ; fiche, édition, preuves et catégories destination à finir |
 | Paiements / rapprochement | ≈ 25 % | Déclaration client ; rapprochement, reçus, rémunération à faire |
 | Réclamations back-office | ≈ 25 % | Création client ; affectation/résolution à faire |
 | Notifications | ≈ 20 % | Alertes in-app en lecture ; envoi externe non branché |
@@ -56,6 +56,6 @@ Rapports (5), Administration (6), Sécurité/exploitation (7), Tests de recette
 5. Validation humaine des règles métier encore ouvertes (Q-001→Q-019, etc.).
 6. Déploiement Vercel validé, smoke tests et journal de déploiement.
 
-**Conclusion** : l’objectif global est à **environ 56 % en effort**, avec un
+**Conclusion** : l’objectif global est à **environ 60 % en effort**, avec un
 socle et un espace client déjà très avancés. Le projet n’est ni terminé ni
 déployable en production à ce stade.
