@@ -73,8 +73,8 @@
 
 **Preuves C1 exécutées le 03/12/2026** :
 
-- Code `5b5212e`, documentation `2cfbab0` ; `main`, `origin/main`, `preview`
-  et `origin/preview` alignés sur `2cfbab0` (qualité + intégration DB + E2E
+- Code `13dcae7` ; `main`, `origin/main`, `preview` et `origin/preview`
+  alignés sur `13dcae7` (qualité + intégration DB + migration 0006 + E2E
   navigateur/axe CI).
 - `pnpm lint` : vert.
 - `pnpm typecheck` : 8 packages verts.
@@ -103,9 +103,9 @@
 - Alertes in-app : lecture filtrée par utilisateur et marquage comme lue testés
   dans `check-requests`.
 - CI GitHub : `quality` + `db-integration` verts sur `main` et `preview`
-  (runs `47215590059` et `47215609683`, commit `5b5212e`). L’E2E navigateur
-  Chrome + axe AA, les tests collecteurs, missions, réception, paiements et PWA
-  collecteur sont exécutés en CI.
+  (runs `47226302395` et `47226312484`, commit `13dcae7`). L’E2E navigateur
+  Chrome + axe AA, les tests collecteurs, missions, réception, paiements,
+  réclamations et PWA collecteur sont exécutés en CI.
 - Réception à destination : `pnpm build` expose `/gestion/receptions` et
   `/gestion/receptions/[id]` ; `check-missions` couvre création, quantité,
   motif obligatoire, catégories destination, unicité, audit
@@ -123,7 +123,7 @@
   `PAYMENT_RECONCILED` et retour du statut au client.
 - Réclamations : `check-requests` couvre liste back-office, affectation,
   priorité, transitions, résolution obligatoire, clôture, réouverture motivée,
-  audit et refus client.
+  audit et refus client. Migration `0006_optimal_reaper.sql` appliquée en CI.
 - Restent : preuves binaires M-FILES, paiements partiels/rejetés, reçus,
   exports, rémunération, catégories/notes/SLA des réclamations.
 
