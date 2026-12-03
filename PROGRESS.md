@@ -73,8 +73,9 @@
 
 **Preuves C1 exécutées le 03/12/2026** :
 
-- Commit `cb2db0d` ; `main`, `origin/main`, `preview` et `origin/preview`
-  alignés sur ce SHA.
+- Code `cb2db0d`, documentation `095a215` ; `main`, `origin/main`, `preview`
+  et `origin/preview` alignés sur `095a215` (code validé par la CI sur
+  `cb2db0d`).
 - `pnpm lint` : vert.
 - `pnpm typecheck` : 8 packages verts.
 - `pnpm test` : 93 tests verts, dont 11 tests contrats `client-app`.
