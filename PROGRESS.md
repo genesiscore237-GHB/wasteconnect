@@ -73,9 +73,8 @@
 
 **Preuves C1 exécutées le 03/12/2026** :
 
-- Code `cb2db0d`, documentation `095a215` ; `main`, `origin/main`, `preview`
-  et `origin/preview` alignés sur `095a215` (code validé par la CI sur
-  `cb2db0d`).
+- Code `ed2bc77` ; `main`, `origin/main`, `preview` et `origin/preview`
+  alignés sur `ed2bc77` (qualité + intégration DB validées par la CI).
 - `pnpm lint` : vert.
 - `pnpm typecheck` : 8 packages verts.
 - `pnpm test` : 93 tests verts, dont 11 tests contrats `client-app`.
@@ -91,11 +90,13 @@
 - Smoke HTTP local : login client → `/espace-client` et 5 pages en 200,
   `clientApp.me` et `clientApp.requests.listMine` répondent.
 - E2E navigateur Chrome 390×844 (Playwright) : accueil, liste, demande en
-  5 étapes avec référence `DEM-…`, détail, aide, profil éditable et paiement
-  déclaré ; **0 débordement horizontal**, **0 cible < 44 px**, aucune erreur
-  console.
+  5 étapes avec référence `DEM-…`, détail, aide, profil éditable, devis accepté
+  et paiement déclaré ; **0 débordement horizontal**, **0 cible < 44 px**,
+  aucune erreur console.
+- Alertes in-app : lecture filtrée par utilisateur et marquage comme lue testés
+  dans `check-requests`.
 - CI GitHub : `quality` + `db-integration` verts sur `main` et `preview`
-  (runs `47095224890` et `47095249021`, commit `cb2db0d`).
+  (runs `47103203987` et `47103219189`, commit `ed2bc77`).
 - Restent : E2E CI industrialisé, audit de contraste/clavier et états confirmés
   Missions/Paiements/Réception.
 
