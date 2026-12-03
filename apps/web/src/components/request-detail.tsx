@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { toast } from "sonner";
 import { api } from "@/trpc/client";
+import { MissionAssignmentPanel } from "@/components/mission-assignment-panel";
 import {
   QUANTITY_UNIT_LABELS,
   REQUEST_STATUS_LABELS,
@@ -121,6 +122,12 @@ export function RequestDetail({ id, canManage }: { id: string; canManage: boolea
           {statusLabel}
         </span>
       </div>
+
+      <MissionAssignmentPanel
+        requestId={request.id}
+        status={request.status}
+        enabled={canManage}
+      />
 
       <section className="grid gap-4 md:grid-cols-2">
         <article className="rounded-xl border border-line bg-surface p-5">

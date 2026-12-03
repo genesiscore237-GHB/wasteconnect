@@ -20,7 +20,7 @@
     "auth:check": "pnpm --filter @wasteconnect/web check:auth",
     "auth:e2e": "pnpm --filter @wasteconnect/web check:e2e-auth",
     "rbac:check": "pnpm --filter @wasteconnect/web check:rbac",
-    "modules:check": "pnpm --filter @wasteconnect/web check:referentials && pnpm --filter @wasteconnect/web check:collectors && pnpm --filter @wasteconnect/web check:requests"
+    "modules:check": "pnpm --filter @wasteconnect/web check:referentials && pnpm --filter @wasteconnect/web check:collectors && pnpm --filter @wasteconnect/web check:missions && pnpm --filter @wasteconnect/web check:requests"
   },
   "devDependencies": {
     "@eslint/js": "^9.15.0",

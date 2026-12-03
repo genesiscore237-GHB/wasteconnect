@@ -125,6 +125,23 @@
 > `01_G0_PLAN.md` — GO porteur du 03/12/2026. Module `EN COURS`, fiche détail
 > et vérification documentaire à finaliser.
 
+## C3 — Missions et affectations
+
+| ID | Exigence | Source | Statut | Preuve / note |
+|---|---|---|---|---|
+| MIS-01 | Planification et création d’une mission | CDC §6.1 | FAIT (backend + UI) | affectation depuis la demande + liste |
+| MIS-02 | Affectation compatible | Réf. §6 | FAIT | `evaluateCollectorEligibility` + test |
+| MIS-03 | Acceptation / refus collecteur | CDC §7.3 | NON COMMENCÉ | PWA collecteur à livrer |
+| MIS-04 | Refus, motif et réaffectation | Réf. §6 | EN COURS | motif d’affectation enregistré ; réaffectation à faire |
+| MIS-05 | Déroulement d’intervention | CDC §7.3 | NON COMMENCÉ | dépend de la PWA collecteur |
+| MIS-06 | Incidents | CDC §4.9 | NON COMMENCÉ | |
+| MIS-07 | Preuves de collecte | CDC §4.8 | NON COMMENCÉ | module preuves à livrer |
+| MIS-08 | Collecte partielle / échouée | Réf. §7 | NON COMMENCÉ | dépend du déroulement |
+
+> **D0/G0** : `docs/modules/missions/00_D0_CADRAGE.md` et `01_G0_PLAN.md` —
+> GO porteur du 03/12/2026. Module `EN COURS`, affectation back-office livrée ;
+> exécution collecteur et preuves restent à faire.
+
 ## P0 — Cadrage et fondations documentaires
 
 | ID | Exigence | Source | Statut | Preuve / note |
@@ -254,10 +271,10 @@
 
 | ID | Exigence | Source | Statut | Preuve |
 |---|---|---|---|---|
-| MIS-01 | Planification et création de mission | CDC §5.7 | NON COMMENCÉ | |
-| MIS-02 | Affectation compatible (zone, catégorie, capacité) | Réf. §6 | NON COMMENCÉ | |
-| MIS-03 | Acceptation / refus par le collecteur | CDC §4.4 | NON COMMENCÉ | |
-| MIS-04 | Refus, motif et réaffectation | Réf. §6 | NON COMMENCÉ | |
+| MIS-01 | Planification et création de mission | CDC §5.7 | EN COURS (C3) | Affectation back-office + liste |
+| MIS-02 | Affectation compatible (zone, catégorie, capacité) | Réf. §6 | FAIT (C3) | `evaluateCollectorEligibility` + `check-missions` |
+| MIS-03 | Acceptation / refus par le collecteur | CDC §4.4 | NON COMMENCÉ | PWA collecteur à livrer |
+| MIS-04 | Refus, motif et réaffectation | Réf. §6 | EN COURS (C3) | Motif d’affectation ; réaffectation à faire |
 | MIS-05 | Déroulement d'intervention | CDC §4.7 | NON COMMENCÉ | |
 | MIS-06 | Incidents | CDC §4.9 | NON COMMENCÉ | |
 | MIS-07 | Preuves de collecte | CDC §4.8 | NON COMMENCÉ | |

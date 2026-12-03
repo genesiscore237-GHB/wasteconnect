@@ -123,6 +123,26 @@ détail, édition UI et vérification documentaire à finaliser.
 
 ---
 
+## Module Missions et affectations
+
+| ID | Exigence | Source | Code / données | Preuve | Statut |
+|---|---|---|---|---|---|
+| MIS-CDC-01 | Création / planification d’une mission | CDC §6.1 / §7.4 | `missions`, `missions.assign` | `check-missions` | Conforme (back-office) |
+| MIS-CDC-02 | Affectation compatible | Réf. §6 | `evaluateCollectorEligibility`, `eligibleCollectors` | `check-missions` éligible/incompatible | Conforme |
+| MIS-CDC-03 | Une mission courante par demande | Réf. §6 | contrôle serveur | `check-missions` doublon refusé | Conforme |
+| MIS-CDC-04 | Historique d’affectation | CDC §12 | `mission_assignments` | `check-missions` + `byId` | Conforme |
+| MIS-CDC-05 | Statut de la demande après affectation | CDC §7.4 | `accepted → to_plan` + historique | `check-missions` | Conforme |
+| MIS-CDC-06 | Acceptation/refus collecteur | CDC §7.3 | PWA non livrée | — | **Non commencé** |
+| MIS-CDC-07 | Exécution, incidents, preuves, collecte partielle | CDC §4.7–4.9 | PWA non livrée | — | **Non commencé** |
+| MIS-CDC-08 | Confidentialité des missions collecteur | CDC §17 | liste staff protégée ; PWA à faire | refus client testé | **Partiel** |
+| MIS-CDC-09 | UI back-office mission | CDC §10.3 | `/gestion/missions`, panneau demande | build/typecheck | Conforme (MVP) |
+| MIS-CDC-10 | Audit | Charte M-AUDIT | `MISSION_ASSIGNED` | `check-missions` | Conforme |
+
+**Verdict Missions** : `EN COURS` — affectation back-office et éligibilité
+prouvées ; PWA collecteur, exécution et preuves restent à livrer.
+
+---
+
 ## Modules à venir
 
 | Module | D0 requis | Statut |

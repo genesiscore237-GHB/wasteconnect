@@ -11,6 +11,7 @@
     "check:rbac": "tsx scripts/check-rbac.ts",
     "check:referentials": "tsx scripts/check-referentials.ts",
     "check:collectors": "tsx scripts/check-collectors.ts",
+    "check:missions": "tsx scripts/check-missions.ts",
     "check:requests": "tsx scripts/check-requests.ts",
     "seed:e2e-client": "tsx scripts/seed-client-e2e.ts",
     "check:e2e-client": "node scripts/e2e-client-browser.mjs",
