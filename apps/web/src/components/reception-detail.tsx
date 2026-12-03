@@ -57,7 +57,7 @@ export function ReceptionDetail({ id }: { id: string }) {
       setEditing(false);
       void utils.receptions.byId.invalidate(id);
       void utils.receptions.list.invalidate();
-      void utils.missions.list.invalidate();
+      void utils.receptions.eligibleMissions.invalidate();
     },
     onError: (error) =>
       toast.error(error.message || c.detail.updateError),

@@ -195,7 +195,7 @@ E2E restent à faire.
 | PAY-BO-04 | Pas de double rapprochement | D0 PAY-BO-04 | contrôle statut | `check-requests` refus | Conforme |
 | PAY-BO-05 | Permissions | CDC §17 | `payments.read/reconcile` | RBAC + refus client | Conforme |
 | PAY-BO-06 | Audit | Charte M-AUDIT | `PAYMENT_RECONCILED` | `check-requests` audit | Conforme |
-| PAY-BO-07 | UI liste/action | D0 PAY-BO-07 | `/gestion/paiements` | build/typecheck ; E2E à ajouter | **Partiel** |
+| PAY-BO-07 | UI liste/action | D0 PAY-BO-07 | `/gestion/paiements` | E2E navigateur rapprochement + statut | Conforme (MVP) |
 
 **Verdict Paiements** : `EN COURS` — déclaration client et rapprochement manuel
 prouvés ; paiements partiels/rejetés, reçus, exports, rémunération et E2E

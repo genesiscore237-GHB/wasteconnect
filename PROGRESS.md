@@ -112,6 +112,9 @@
   réception confirmée, validation de mission et refus client.
 - E2E navigateur réception (Chrome 1440×900, CI) : login admin, création,
   toast, liste et fiche ; fixture `seed-reception-e2e.ts`.
+- E2E navigateur paiement (Chrome 1440×900, CI) : login admin, filtre,
+  confirmation de rapprochement et statut « Rapproché » ; fixture
+  `seed-payment-e2e.ts`.
 - Référentiel destinations : catégories acceptées configurables dans
   `/gestion/referentiels`, testées par `check-referentials`.
 - Paiements : `check-requests` couvre déclaration client, liste back-office,

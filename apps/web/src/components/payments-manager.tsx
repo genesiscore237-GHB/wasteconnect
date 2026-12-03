@@ -76,6 +76,7 @@ export function PaymentsManager() {
           <input
             value={search}
             onChange={(event) => setSearch(event.target.value)}
+            aria-label={c.search}
             className="min-h-11 w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink"
           />
         </label>

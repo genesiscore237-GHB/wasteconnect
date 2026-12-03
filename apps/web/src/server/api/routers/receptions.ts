@@ -1,4 +1,4 @@
-import { and, desc, eq } from "drizzle-orm";
+import { and, desc, eq, inArray, isNull } from "drizzle-orm";
 import { TRPCError } from "@trpc/server";
 import {
   idSchema,
@@ -6,12 +6,14 @@ import {
   receptionUpdateSchema,
 } from "@wasteconnect/contracts";
 import {
+  collectors,
   destinationCategories,
   destinations,
   missions,
   receptions,
   requestCategories,
   requests,
+  users,
 } from "@wasteconnect/db";
 import { permissionProcedure, router } from "../trpc";
 import { writeAudit } from "../../audit";
@@ -61,6 +63,38 @@ async function validateDestination(
 }
 
 export const receptionsRouter = router({
+  eligibleMissions: permissionProcedure("reception.write").query(
+    async ({ ctx }) => {
+      return ctx.db
+        .select({
+          id: missions.id,
+          reference: requests.reference,
+          status: missions.status,
+          scheduledAt: missions.scheduledAt,
+          collectorName: users.name,
+        })
+        .from(missions)
+        .innerJoin(requests, eq(missions.requestId, requests.id))
+        .leftJoin(collectors, eq(missions.collectorId, collectors.id))
+        .leftJoin(users, eq(collectors.userId, users.id))
+        .leftJoin(
+          receptions,
+          and(
+            eq(receptions.missionId, missions.id),
+            eq(receptions.tenantId, ctx.tenant.id),
+          ),
+        )
+        .where(
+          and(
+            eq(missions.tenantId, ctx.tenant.id),
+            inArray(missions.status, ["collected", "to_verify", "validated"]),
+            isNull(receptions.id),
+          ),
+        )
+        .orderBy(desc(missions.scheduledAt), desc(missions.createdAt));
+    },
+  ),
+
   list: permissionProcedure("reception.write").query(async ({ ctx }) => {
     const rows = await ctx.db
       .select({

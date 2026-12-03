@@ -1,4 +1,6 @@
 import "dotenv/config";
+import fs from "node:fs";
+import path from "node:path";
 import { and, eq } from "drizzle-orm";
 import { hashSecret } from "@wasteconnect/auth";
 import {
@@ -166,14 +168,18 @@ async function main() {
         .where(eq(missions.id, mission.id)),
     );
 
-    console.log(
-      JSON.stringify({
-        missionId: mission.id,
-        reference: request.reference,
-        destinationId: destination.id,
-        destinationName: destination.name,
-      }),
+    const fixture = {
+      missionId: mission.id,
+      reference: request.reference,
+      destinationId: destination.id,
+      destinationName: destination.name,
+    };
+    fs.writeFileSync(
+      path.resolve(process.cwd(), ".e2e-reception.json"),
+      `${JSON.stringify(fixture, null, 2)}\n`,
+      "utf8",
     );
+    console.log(JSON.stringify(fixture));
   } finally {
     await client.end();
   }

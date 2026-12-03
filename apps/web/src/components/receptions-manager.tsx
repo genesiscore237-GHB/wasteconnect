@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { toast } from "sonner";
 import { RECEPTION_STATUS_LABELS } from "@wasteconnect/contracts";
 import { fr } from "@wasteconnect/i18n";
@@ -24,7 +24,7 @@ const STATUSES = [
 export function ReceptionsManager() {
   const utils = api.useUtils();
   const list = api.receptions.list.useQuery();
-  const missions = api.missions.list.useQuery();
+  const missions = api.receptions.eligibleMissions.useQuery();
   const destinations = api.referentials.destinations.list.useQuery();
   const [formOpen, setFormOpen] = useState(false);
   const [missionId, setMissionId] = useState("");
@@ -34,13 +34,7 @@ export function ReceptionsManager() {
   const [unit, setUnit] = useState("kg");
   const [reason, setReason] = useState("");
 
-  const eligibleMissions = useMemo(
-    () =>
-      (missions.data ?? []).filter((mission) =>
-        ["collected", "to_verify", "validated"].includes(mission.status),
-      ),
-    [missions.data],
-  );
+  const eligibleMissions = missions.data ?? [];
 
   const create = api.receptions.create.useMutation({
     onSuccess: () => {
@@ -51,7 +45,7 @@ export function ReceptionsManager() {
       setQuantity("");
       setReason("");
       void utils.receptions.list.invalidate();
-      void utils.missions.list.invalidate();
+      void utils.receptions.eligibleMissions.invalidate();
     },
     onError: (error) => toast.error(error.message),
   });

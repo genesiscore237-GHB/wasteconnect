@@ -34,7 +34,7 @@
 - Intégration : déclaration client, liste admin, rapprochement, audit,
   double rapprochement refusé, refus client.
 - Build/typecheck/lint.
-- E2E navigateur paiement à ajouter après validation de la tranche.
+- E2E Chrome admin : filtre, confirmation et statut rapproché.
 
 ## 5. Hors périmètre
 

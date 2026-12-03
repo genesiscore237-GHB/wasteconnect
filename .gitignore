@@ -42,6 +42,9 @@ playwright-report/
 test-results/
 **/e2e/.auth/
 
+# fixtures E2E locales
+apps/web/.e2e-reception.json
+
 # sauvegardes locales (dumps - jamais versionnes)
 backups/
 *.dump

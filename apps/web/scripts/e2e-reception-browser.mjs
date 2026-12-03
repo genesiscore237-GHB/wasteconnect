@@ -1,4 +1,6 @@
 /* global URL */
+import fs from "node:fs";
+import path from "node:path";
 import { chromium } from "playwright-core";
 
 /**
@@ -13,6 +15,11 @@ const tenantCode = process.env.TENANT_CODE ?? "ENT-WASTECONNECT";
 if (!email || !password) {
   throw new Error("E2E_EMAIL et E2E_PASSWORD requis");
 }
+const fixturePath = path.resolve(process.cwd(), ".e2e-reception.json");
+if (!fs.existsSync(fixturePath)) {
+  throw new Error("Fixture réception absente : exécuter seed:e2e-reception");
+}
+const fixture = JSON.parse(fs.readFileSync(fixturePath, "utf8"));
 
 const browser = await chromium.launch({
   headless: true,
@@ -53,15 +60,15 @@ try {
   await page.waitForSelector("form select", { timeout: 30_000 });
   const missionSelect = page.locator("form select").nth(0);
   const destinationSelect = page.locator("form select").nth(1);
-  await missionSelect.selectOption({ index: 1 });
-  await destinationSelect.selectOption({ index: 1 });
+  await missionSelect.selectOption(fixture.missionId);
+  await destinationSelect.selectOption(fixture.destinationId);
   await page.fill('form input[inputmode="decimal"]', "9");
   await page.click("text=Enregistrer la réception");
 
   await page.waitForSelector("text=Réception enregistrée", {
     timeout: 30_000,
   });
-  await page.waitForSelector("text=Ouvrir la réception", {
+  await page.waitForSelector(`text=${fixture.reference}`, {
     timeout: 30_000,
   });
   await page.click("text=Ouvrir la réception");
