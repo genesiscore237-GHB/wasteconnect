@@ -179,8 +179,106 @@ try {
       );
     }
 
+    const rollback = new Error("RLS_HISTORY_ROLLBACK");
+    let historyA = 0;
+    let historyB = 0;
+    try {
+      await db.transaction(async (tx) => {
+        await tx.execute(
+          sql`select set_config('app.tenant_id', ${tenantA.id}, true)`,
+        );
+        const clientARows = await tx.execute(
+          sql`insert into clients (tenant_id, name, phone)
+              values (${tenantA.id}, ${`RLS Hist A ${suffix}`}, '+237600000010')
+              returning id`,
+        );
+        const clientAHistoryId = clientARows[0]?.id as string | undefined;
+        if (!clientAHistoryId) throw new Error("Client historique A absent");
+        const requestARows = await tx.execute(
+          sql`insert into requests
+                (tenant_id, client_id, reference, status, estimated_quantity,
+                 quantity_unit, client_name_snapshot, client_phone_snapshot,
+                 address_snapshot)
+              values (${tenantA.id}, ${clientAHistoryId}, ${`HIST-A-${suffix}`},
+                'submitted', 1, 'bag', 'RLS Hist A', '+237600000010', '{}'::jsonb)
+              returning id`,
+        );
+        const requestAHistoryId = requestARows[0]?.id as string | undefined;
+        if (!requestAHistoryId) throw new Error("Demande historique A absente");
+        await tx.execute(
+          sql`insert into request_status_history
+                (tenant_id, request_id, from_status, to_status, visible_to_client)
+              values (${tenantA.id}, ${requestAHistoryId}, null, 'submitted', true)`,
+        );
+
+        await tx.execute(
+          sql`select set_config('app.tenant_id', ${tenantB.id}, true)`,
+        );
+        const clientBRows = await tx.execute(
+          sql`insert into clients (tenant_id, name, phone)
+              values (${tenantB.id}, ${`RLS Hist B ${suffix}`}, '+237600000011')
+              returning id`,
+        );
+        const clientBHistoryId = clientBRows[0]?.id as string | undefined;
+        if (!clientBHistoryId) throw new Error("Client historique B absent");
+        const requestBRows = await tx.execute(
+          sql`insert into requests
+                (tenant_id, client_id, reference, status, estimated_quantity,
+                 quantity_unit, client_name_snapshot, client_phone_snapshot,
+                 address_snapshot)
+              values (${tenantB.id}, ${clientBHistoryId}, ${`HIST-B-${suffix}`},
+                'submitted', 1, 'bag', 'RLS Hist B', '+237600000011', '{}'::jsonb)
+              returning id`,
+        );
+        const requestBHistoryId = requestBRows[0]?.id as string | undefined;
+        if (!requestBHistoryId) throw new Error("Demande historique B absente");
+        await tx.execute(
+          sql`insert into request_status_history
+                (tenant_id, request_id, from_status, to_status, visible_to_client)
+              values (${tenantB.id}, ${requestBHistoryId}, null, 'submitted', true)`,
+        );
+
+        await tx.execute(
+          sql`select set_config('app.tenant_id', ${tenantA.id}, true)`,
+        );
+        const visibleA = await tx.execute(
+          sql`select request_id from request_status_history`,
+        );
+        historyA = visibleA.length;
+        const aSeesAHistory = visibleA.some(
+          (row) => row.request_id === requestAHistoryId,
+        );
+        const aSeesBHistory = visibleA.some(
+          (row) => row.request_id === requestBHistoryId,
+        );
+
+        await tx.execute(
+          sql`select set_config('app.tenant_id', ${tenantB.id}, true)`,
+        );
+        const visibleB = await tx.execute(
+          sql`select request_id from request_status_history`,
+        );
+        historyB = visibleB.length;
+        const bSeesBHistory = visibleB.some(
+          (row) => row.request_id === requestBHistoryId,
+        );
+        const bSeesAHistory = visibleB.some(
+          (row) => row.request_id === requestAHistoryId,
+        );
+
+        if (!aSeesAHistory || aSeesBHistory || !bSeesBHistory || bSeesAHistory) {
+          throw new Error(
+            `RLS HISTORY ÉCHEC — A:${historyA}, B:${historyB}, A voit A:${aSeesAHistory}, A voit B:${aSeesBHistory}, B voit A:${bSeesAHistory}, B voit B:${bSeesBHistory}`,
+          );
+        }
+        throw rollback;
+      });
+    } catch (error) {
+      if (error !== rollback) throw error;
+    }
+
     console.log(
-      "RLS OK — isolation tenant vérifiée (clients, user_roles, role_permissions).",
+      "RLS OK — isolation tenant vérifiée (clients, user_roles, role_permissions, request_status_history).",
     );
   }
 } finally {

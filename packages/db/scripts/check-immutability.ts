@@ -17,6 +17,60 @@ if (!url) {
 
 const { db, client } = createDatabase(url);
 
+async function expectHistoryRefusal(
+  label: string,
+  operation: "update" | "delete",
+  tenantId: string,
+): Promise<void> {
+  try {
+    await withTenant(db, tenantId, async (tx) => {
+      const clientRows = await tx.execute(
+        sql`insert into clients (tenant_id, name, phone)
+            values (${tenantId}, ${`Hist Test ${Date.now()}`}, '+237600000000')
+            returning id`,
+      );
+      const clientId = clientRows[0]?.id as string | undefined;
+      if (!clientId) throw new Error("Client de test non créé");
+
+      const requestRows = await tx.execute(
+        sql`insert into requests
+              (tenant_id, client_id, reference, status, estimated_quantity,
+               quantity_unit, client_name_snapshot, client_phone_snapshot,
+               address_snapshot)
+            values (${tenantId}, ${clientId}, ${`HIST-${Date.now()}-${Math.random()}`},
+              'submitted', 1, 'bag', 'Hist Test', '+237600000000', '{}'::jsonb)
+            returning id`,
+      );
+      const requestId = requestRows[0]?.id as string | undefined;
+      if (!requestId) throw new Error("Demande de test non créée");
+
+      const historyRows = await tx.execute(
+        sql`insert into request_status_history
+              (tenant_id, request_id, from_status, to_status, visible_to_client)
+            values (${tenantId}, ${requestId}, null, 'submitted', true)
+            returning id`,
+      );
+      const historyId = historyRows[0]?.id as string | undefined;
+      if (!historyId) throw new Error("Historique de test non créé");
+
+      if (operation === "update") {
+        await tx.execute(
+          sql`update request_status_history set to_status = 'cancelled' where id = ${historyId}`,
+        );
+      } else {
+        await tx.execute(
+          sql`delete from request_status_history where id = ${historyId}`,
+        );
+      }
+    });
+    throw new Error(`ÉCHEC : ${label} n'a pas été refusé`);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    if (message.startsWith("ÉCHEC")) throw error;
+    console.log(`OK — ${label} refusé : ${message.split("\n")[0]}`);
+  }
+}
+
 async function expectRefusal(
   label: string,
   operation: "update" | "delete",
@@ -57,8 +111,20 @@ try {
 
   await expectRefusal("UPDATE audit_logs", "update", tenantId);
   await expectRefusal("DELETE audit_logs", "delete", tenantId);
+  await expectHistoryRefusal(
+    "UPDATE request_status_history",
+    "update",
+    tenantId,
+  );
+  await expectHistoryRefusal(
+    "DELETE request_status_history",
+    "delete",
+    tenantId,
+  );
 
-  console.log("Immutabilité OK — audit_logs refuse UPDATE et DELETE.");
+  console.log(
+    "Immutabilité OK — audit_logs et request_status_history refusent UPDATE et DELETE.",
+  );
 } finally {
   await client.end();
 }

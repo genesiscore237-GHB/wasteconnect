@@ -40,7 +40,14 @@ pnpm db:migrate
 La migration `0001_rls.sql` active RLS deny-by-default et les triggers
 append-only. Elle doit être appliquée après la migration `0000`.
 La migration `0004_rbac_multirole.sql` backfill `user_roles` puis active la RLS
-sur `user_roles` et `role_permissions`.
+sur `user_roles` et `role_permissions`. La migration `0005` crée
+`request_status_history` (RLS + append-only).
+
+> **Privilèges du rôle runtime** : si les migrations sont exécutées par un
+> rôle propriétaire/superutilisateur, accorder ensuite `SELECT, INSERT, UPDATE,
+> DELETE` sur chaque nouvelle table au rôle applicatif non-superuser (la CI le
+> fait après les migrations). Sans ce `GRANT`, l’espace client reçoit un refus
+> de privilège sur `request_status_history`.
 
 ## 3. Seed
 

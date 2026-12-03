@@ -4,7 +4,8 @@
 
 **Date** : 03/12/2026
 
-**Statut** : **PROPOSÉ — après validation du D0**
+**Statut** : **VALIDÉ — GO porteur du 03/12/2026**
+(implémentation en cours ; D0 validé)
 
 **D0** : `docs/modules/client-app/00_D0_CADRAGE.md`
 
@@ -210,6 +211,11 @@ statut optimiste.
 - [x] Migration envisagée.
 - [x] Tests prévus.
 - [x] Risques identifiés.
-- [ ] **D0 validé par le porteur.**
-- [ ] **G0 validé par le porteur.**
-- [ ] Aucun code avant ces deux validations.
+- [x] **D0 validé par le porteur (03/12/2026).**
+- [x] **G0 validé par le porteur (03/12/2026).**
+- [x] Code démarré après ces deux validations.
+
+> **Écart de nommage tRPC** : le router est exposé sous `clientApp`
+> (`api.clientApp.*`) et non `client`, car `client` entre en collision avec une
+> propriété interne de tRPC. Les procédures et règles d’accès restent celles du
+> G0. Décision consignée dans `DECISIONS.md` (ADR-021).

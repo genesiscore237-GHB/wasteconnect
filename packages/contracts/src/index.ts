@@ -257,6 +257,28 @@ export const requestCreateSchema = z.object({
   comment: z.string().trim().max(1000).optional(),
 });
 
+/** Création côté client : le clientId est dérivé côté serveur, jamais fourni. */
+export const clientRequestCreateSchema = requestCreateSchema
+  .omit({ clientId: true })
+  .extend({
+    addressId: z.string().uuid().optional(),
+  });
+
+export const clientAddressUpsertSchema = addressSchema.extend({
+  id: z.string().uuid().optional(),
+});
+
+export const clientComplaintCreateSchema = z.object({
+  requestId: z.string().uuid().optional(),
+  subject: z.string().trim().min(3, "Objet requis").max(200),
+  description: z.string().trim().min(10, "Description requise").max(4000),
+});
+
+export const clientCancelRequestSchema = z.object({
+  id: z.string().uuid(),
+  reason: z.string().trim().max(500).optional(),
+});
+
 export const requestTransitionSchema = z.object({
   id: z.string().uuid(),
   to: z.enum(REQUEST_STATUSES),
@@ -312,6 +334,14 @@ export type ClientAddressUpdateInput = z.infer<typeof clientAddressUpdateSchema>
 export type ClientContactCreateInput = z.infer<typeof clientContactCreateSchema>;
 export type ClientContactUpdateInput = z.infer<typeof clientContactUpdateSchema>;
 export type RequestCreateInput = z.infer<typeof requestCreateSchema>;
+export type ClientRequestCreateInput = z.infer<typeof clientRequestCreateSchema>;
+export type ClientAddressUpsertInput = z.infer<typeof clientAddressUpsertSchema>;
+export type ClientComplaintCreateInput = z.infer<
+  typeof clientComplaintCreateSchema
+>;
+export type ClientCancelRequestInput = z.infer<
+  typeof clientCancelRequestSchema
+>;
 export type RequestTransitionInput = z.infer<typeof requestTransitionSchema>;
 export type QuoteCreateInput = z.infer<typeof quoteCreateSchema>;
 export type QuoteDecisionInput = z.infer<typeof quoteDecisionSchema>;

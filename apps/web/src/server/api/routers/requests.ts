@@ -1,4 +1,4 @@
-import { and, desc, eq, inArray, sql } from "drizzle-orm";
+import { and, desc, eq } from "drizzle-orm";
 import { TRPCError } from "@trpc/server";
 import {
   idSchema,
@@ -11,17 +11,16 @@ import {
 import {
   addresses,
   clients,
-  documentCounters,
   quotes,
   requestCategories,
   requests,
-  serviceZones,
+  requestStatusHistory,
   wasteCategories,
-  type Transaction,
 } from "@wasteconnect/db";
 import { canTransitionRequest } from "@wasteconnect/domain";
 import { permissionProcedure, router } from "../trpc";
 import { writeAudit } from "../../audit";
+import { createRequest } from "../../services/requests";
 
 function notFound(message: string): never {
   throw new TRPCError({ code: "NOT_FOUND", message });
@@ -29,25 +28,6 @@ function notFound(message: string): never {
 
 function badRequest(message: string): never {
   throw new TRPCError({ code: "BAD_REQUEST", message });
-}
-
-async function nextReference(
-  tx: Transaction,
-  tenantId: string,
-  series: string,
-): Promise<string> {
-  const year = new Date().getFullYear();
-  const [counter] = await tx
-    .insert(documentCounters)
-    .values({ tenantId, series, year, lastNumber: 1 })
-    .onConflictDoUpdate({
-      target: [documentCounters.tenantId, documentCounters.series, documentCounters.year],
-      set: { lastNumber: sql`${documentCounters.lastNumber} + 1` },
-    })
-    .returning({ lastNumber: documentCounters.lastNumber });
-
-  if (!counter) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
-  return `${series}-${year}-${String(counter.lastNumber).padStart(4, "0")}`;
 }
 
 export const requestsRouter = router({
@@ -116,124 +96,14 @@ export const requestsRouter = router({
   create: permissionProcedure("requests.create.assisted")
     .input(requestCreateSchema)
     .mutation(async ({ ctx, input }) => {
-      const [client] = await ctx.db
-        .select({
-          id: clients.id,
-          active: clients.active,
-          name: clients.name,
-          phone: clients.phone,
-          email: clients.email,
-        })
-        .from(clients)
-        .where(and(eq(clients.id, input.clientId), eq(clients.tenantId, ctx.tenant.id)))
-        .limit(1);
-      if (!client) badRequest("Client invalide pour ce tenant");
-      if (!client.active) badRequest("Client inactif");
-
-      const categoryRows = await ctx.db
-        .select({ id: wasteCategories.id })
-        .from(wasteCategories)
-        .where(
-          and(
-            eq(wasteCategories.tenantId, ctx.tenant.id),
-            inArray(wasteCategories.id, input.categories),
-          ),
-        );
-      if (categoryRows.length !== input.categories.length) {
-        badRequest("Une ou plusieurs catégories sont invalides");
-      }
-
-      let zoneName: string | null = null;
-      if (input.address.zoneId) {
-        const [zone] = await ctx.db
-          .select({ id: serviceZones.id, name: serviceZones.name })
-          .from(serviceZones)
-          .where(
-            and(
-              eq(serviceZones.tenantId, ctx.tenant.id),
-              eq(serviceZones.id, input.address.zoneId),
-            ),
-          )
-          .limit(1);
-        if (!zone) badRequest("Zone de service invalide");
-        zoneName = zone.name;
-      }
-
-      const addressSnapshot = {
-        zoneId: input.address.zoneId ?? null,
-        zoneName,
-        city: input.address.city,
-        district: input.address.district,
-        description: input.address.description,
-        landmark: input.address.landmark ?? null,
-        accessInstructions: input.address.accessInstructions ?? null,
-        siteContactName: input.address.siteContactName ?? null,
-        siteContactPhone: input.address.siteContactPhone ?? null,
-      };
-
-      const created = await ctx.db.transaction(async (tx) => {
-        const [address] = await tx
-          .insert(addresses)
-          .values({
-            tenantId: ctx.tenant.id,
-            clientId: client.id,
-            zoneId: input.address.zoneId ?? null,
-            city: input.address.city,
-            district: input.address.district,
-            description: input.address.description,
-            landmark: input.address.landmark ?? null,
-            accessInstructions: input.address.accessInstructions ?? null,
-            siteContactName: input.address.siteContactName ?? null,
-            siteContactPhone: input.address.siteContactPhone ?? null,
-            latitude: input.address.latitude?.toString() ?? null,
-            longitude: input.address.longitude?.toString() ?? null,
-          })
-          .returning();
-        if (!address) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
-
-        const reference = await nextReference(tx, ctx.tenant.id, "DEM");
-
-        const [request] = await tx
-          .insert(requests)
-          .values({
-            tenantId: ctx.tenant.id,
-            clientId: client.id,
-            reference,
-            status: "submitted",
-            estimatedQuantity: input.estimatedQuantity.value.toString(),
-            quantityUnit: input.estimatedQuantity.unit,
-            addressId: address.id,
-            clientNameSnapshot: client.name,
-            clientPhoneSnapshot: client.phone,
-            clientEmailSnapshot: client.email,
-            addressSnapshot,
-            slotDate: input.slotDate,
-            slotWindow: input.slotWindow,
-            comment: input.comment ?? null,
-          })
-          .returning();
-        if (!request) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
-
-        await tx.insert(requestCategories).values(
-          input.categories.map((categoryId) => ({
-            requestId: request.id,
-            categoryId,
-          })),
-        );
-
-        return { request, address };
-      });
-
-      await writeAudit(ctx.db, {
+      const { clientId, ...rest } = input;
+      return createRequest({
+        db: ctx.db,
         tenantId: ctx.tenant.id,
         actorId: ctx.user.id,
-        action: "REQUEST_CREATED",
-        entity: "request",
-        entityId: created.request.id,
-        after: created,
+        clientId,
+        input: rest,
       });
-
-      return { id: created.request.id, reference: created.request.reference };
     }),
 
   transition: permissionProcedure("requests.qualify")
@@ -257,6 +127,15 @@ export const requestsRouter = router({
         .where(and(eq(requests.id, input.id), eq(requests.tenantId, ctx.tenant.id)))
         .returning();
       if (!row) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
+
+      await ctx.db.insert(requestStatusHistory).values({
+        tenantId: ctx.tenant.id,
+        requestId: row.id,
+        fromStatus: before.status,
+        toStatus: input.to,
+        actorId: ctx.user.id,
+        visibleToClient: true,
+      });
 
       await writeAudit(ctx.db, {
         tenantId: ctx.tenant.id,
@@ -304,6 +183,17 @@ export const requestsRouter = router({
           .set({ status: "waiting_quote", updatedAt: new Date() })
           .where(eq(requests.id, request.id))
           .returning();
+        if (!updated) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
+
+        await ctx.db.insert(requestStatusHistory).values({
+          tenantId: ctx.tenant.id,
+          requestId: request.id,
+          fromStatus: request.status,
+          toStatus: "waiting_quote",
+          actorId: ctx.user.id,
+          visibleToClient: true,
+        });
+
         await writeAudit(ctx.db, {
           tenantId: ctx.tenant.id,
           actorId: ctx.user.id,
@@ -364,6 +254,15 @@ export const requestsRouter = router({
         throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
       }
 
+      await ctx.db.insert(requestStatusHistory).values({
+        tenantId: ctx.tenant.id,
+        requestId: request.id,
+        fromStatus: request.status,
+        toStatus: "quote_sent",
+        actorId: ctx.user.id,
+        visibleToClient: true,
+      });
+
       await writeAudit(ctx.db, {
         tenantId: ctx.tenant.id,
         actorId: ctx.user.id,
@@ -423,10 +322,20 @@ export const requestsRouter = router({
         throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
       }
 
+      await ctx.db.insert(requestStatusHistory).values({
+        tenantId: ctx.tenant.id,
+        requestId: request.id,
+        fromStatus: request.status,
+        toStatus: input.decision,
+        actorId: ctx.user.id,
+        visibleToClient: true,
+      });
+
       await writeAudit(ctx.db, {
         tenantId: ctx.tenant.id,
         actorId: ctx.user.id,
-        action: input.decision === "accepted" ? "QUOTE_ACCEPTED" : "QUOTE_REFUSED",
+        action:
+          input.decision === "accepted" ? "QUOTE_ACCEPTED" : "QUOTE_REFUSED",
         entity: "quote",
         entityId: quote.id,
         before: quote,

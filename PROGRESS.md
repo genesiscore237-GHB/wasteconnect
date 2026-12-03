@@ -10,7 +10,8 @@
 > une validation D0. Voir `docs/CHECKLIST-MODULE.md` et
 > `docs/INCIDENTS/2026-11-30-CLIENT-CDC-GAP.md`.
 >
-> Dernière mise à jour : 03/12/2026 (C1 — D0/G0 application client proposés).
+> Dernière mise à jour : 03/12/2026 (C1 - D0/G0 validés, implémentation de
+> l’espace client en cours).
 >
 > **Recadrages SaaS, territorial et conception approfondie (01/12/2026)** : la
 > vision produit est en cours de validation dans `docs/06-RECADRAGE-SAAS.md`,
@@ -53,12 +54,21 @@
 
 | ID | Exigence | Source | Statut | Preuve / note |
 |---|---|---|---|---|
-| C1-01 | D0 application client | CDC §8.1–8.5, UX §4 | EN ANALYSE (D0) | `docs/modules/client-app/00_D0_CADRAGE.md` ; validation porteur requise |
-| C1-02 | G0 application client | Checklist §2 | EN ANALYSE (D0) | `docs/modules/client-app/01_G0_PLAN.md` ; après validation D0 |
-| C1-03 | Validation porteur D0/G0 | Porte D0/G0 | BLOQUÉ | En attente des décisions Q-046→Q-053 |
+| C1-01 | D0 application client | CDC §8.1–8.5, UX §4 | FAIT | `docs/modules/client-app/00_D0_CADRAGE.md` ; validé le 03/12/2026 |
+| C1-02 | G0 application client | Checklist §2 | FAIT | `docs/modules/client-app/01_G0_PLAN.md` ; validé le 03/12/2026 |
+| C1-03 | Validation porteur D0/G0 | Porte D0/G0 | FAIT | GO explicite du 03/12/2026 ; Q-046→Q-053 tranchées |
+| C1-04 | Espace `/espace-client` + 4 onglets | CDC §8, UX §4 | EN COURS | Layout guard, navigation Accueil/Mes demandes/Aide/Profil, i18n `fr.clientApp` |
+| C1-05 | Accueil et suivi | CDC §8.2, §8.4 | EN COURS | Demande en cours, historique récent, alertes, statut et historique ; UI construite, E2E à ajouter |
+| C1-06 | Demande en 5 étapes | CDC §8.3 | EN COURS | Lieu existant/nouveau, catégories, quantité, créneau préféré, vérification, soumission ; référence serveur |
+| C1-07 | Proposition | CDC §8.4 | EN COURS | Montant, conditions, validité, accepter/refuser ; backend testé, E2E UI à ajouter |
+| C1-08 | Aide/réclamation et profil | CDC §8.1, §8.5 | EN COURS | Formulaire de signalement, liste, coordonnées, lieux, préférences/mentions |
+| C1-09 | Sécurité client | CDC §8, Charte §5 | FAIT (socle) | `clientProcedure` dérive `clientId`, mono-client, ownership testé A→B, RLS `request_status_history` |
+| C1-10 | Migration historique | G0 §5 | FAIT | `0005_tiresome_layla_miller.sql`, append-only, audit et RLS vérifiés |
+| C1-11 | Preuves d’intégration | G0 §7 | EN COURS | `check-requests.ts` couvre création portail, devis, réclamation, ownership ; E2E navigateur à ajouter |
 
-> **Règle** : aucun code de l’application client avant validation explicite
-> du D0 puis du G0. Le prototype marketplace `/app` reste distinct.
+> **Règle** : aucun module ne passe `FAIT` avant toutes ses lignes CDC
+> `Conforme` avec preuve exécutée. Le prototype marketplace `/app` reste
+> distinct. Le router tRPC est `clientApp` (ADR-021).
 
 ## P0 — Cadrage et fondations documentaires
 
@@ -168,7 +178,7 @@
 | CLI-02 | Organisations et rattachement des utilisateurs | CDC §5.9 | FAIT (socle) | Type organisation, contacts multiples, lieux multiples ; portail multi-utilisateurs à faire |
 | CLI-03 | Adresses et lieux de collecte | CDC §3.4 | FAIT | Carnet d'adresses avec zone, accès et contact sur place |
 | CLI-04 | Historique des demandes | CDC §3.8 | FAIT | Historique dans la fiche client |
-| CLI-05 | Réclamations client | CDC §3.9 | NON COMMENCÉ | |
+| CLI-05 | Réclamations client | CDC §3.9 | EN COURS (portail) | Formulaire + liste client ; suivi back-office des réclamations à compléter |
 
 ## M04 — Demandes de collecte
 
@@ -182,7 +192,7 @@
 | DEM-06 | Récapitulatif + confirmation serveur | CDC §3.4 | FAIT | Détail + confirmation serveur + snapshot |
 | DEM-07 | Cycle de vie des statuts | Réf. §5 | FAIT | Transitions serveur + audit |
 | DEM-08 | Devis / proposition tarifaire | CDC §3.6 | FAIT | Création + envoi |
-| DEM-09 | Acceptation / refus du devis | CDC §3.6 | FAIT (assisté) | Back-office ; portail client à faire |
+| DEM-09 | Acceptation / refus du devis | CDC §3.6 | FAIT (backend + UI client) | Back-office + `clientApp.quotes.respond` ; test d’intégration portail |
 | DEM-10 | Annulation et conservation de l'historique | Réf. §12 | NON COMMENCÉ | |
 
 ## M05 — Missions et interventions
@@ -262,7 +272,7 @@
 | ID | Exigence | Source | Statut | Preuve |
 |---|---|---|---|---|
 | UX-01 | Tokens Genesis appliqués | Charte §4 | NON COMMENCÉ | |
-| UX-02 | Application client mobile | CDC §3 | NON COMMENCÉ | |
+| UX-02 | Application client mobile | CDC §3 | EN COURS | `/espace-client` : 4 onglets, 5 étapes, détail, devis, aide, profil ; E2E/accessibilité à finaliser |
 | UX-03 | PWA collecteur | CDC §4 | NON COMMENCÉ | |
 | UX-04 | Back-office web | CDC §5 | NON COMMENCÉ | |
 | UX-05 | Accessibilité AA + clavier | Charte §4.3 | NON COMMENCÉ | |

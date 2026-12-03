@@ -1,19 +1,14 @@
 import assert from "node:assert/strict";
-import { and, eq, inArray } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { TRPCError } from "@trpc/server";
 import type { Session } from "next-auth";
 import {
-  addresses,
   auditLogs,
-  clients,
+  clientUsers,
   createDatabase,
-  quotes,
-  requestCategories,
-  requests,
-  serviceZones,
-  sessions,
+  roles,
+  userRoles,
   users,
-  wasteCategories,
   withTenant,
 } from "@wasteconnect/db";
 import { hashSecret } from "@wasteconnect/auth";
@@ -66,15 +61,8 @@ async function main() {
   const clientEmail = `req-client-${suffix}@wasteconnect.local`;
   const portalEmail = `req-portal-${suffix}@wasteconnect.local`;
 
-  let tenantId: string | null = null;
-  let categoryId: string | null = null;
-  let zoneId: string | null = null;
-  let clientId: string | null = null;
-  let addressId: string | null = null;
-  let requestId: string | null = null;
-  let quoteId: string | null = null;
-  let adminUserId: string | null = null;
   let portalUserId: string | null = null;
+  let portalAddressId: string | null = null;
 
   try {
     const adminAuth = await authenticateCredentials({
@@ -84,8 +72,6 @@ async function main() {
       password: adminPassword,
     });
     assert.equal(adminAuth.ok, true, "Connexion admin impossible");
-    adminUserId = adminAuth.user.id;
-    tenantId = adminAuth.tenant.id;
 
     const adminCaller = appRouter.createCaller({ session: toSession(adminAuth) });
 
@@ -94,13 +80,11 @@ async function main() {
       name: "Catégorie demande test",
       hazardous: false,
     });
-    categoryId = category.id;
 
     const zone = await adminCaller.referentials.zones.create({
       code: zoneCode,
       name: "Zone Demande Test",
     });
-    zoneId = zone.id;
 
     const clientRow = await adminCaller.clients.create({
       type: "organization",
@@ -111,7 +95,6 @@ async function main() {
       contactName: "Contact Test",
       contactRole: "Responsable",
     });
-    clientId = clientRow.id;
 
     const created = await adminCaller.requests.create({
       clientId: clientRow.id,
@@ -131,7 +114,6 @@ async function main() {
       slotWindow: "08:00-10:00",
       comment: "Demande créée par le test d'intégration",
     });
-    requestId = created.id;
     assert.match(created.reference, /^DEM-\d{4}-\d{4}$/);
 
     const detail = await adminCaller.requests.byId(created.id);
@@ -143,7 +125,7 @@ async function main() {
     assert.equal(snapshot.zoneName, "Zone Demande Test");
     assert.equal(detail.categories.length, 1);
     assert.ok(detail.address);
-    addressId = detail.address.id;
+
 
     // Réf. §4.2 : une modification de la fiche client ne doit pas réécrire l'historique.
     await adminCaller.clients.update({
@@ -169,7 +151,7 @@ async function main() {
       validUntil: futureDate(15),
       conditions: "Paiement à la collecte",
     });
-    quoteId = quote.id;
+
 
     const sent = await adminCaller.requests.sendQuote(quote.id);
     assert.equal(sent.quote.status, "sent");
@@ -212,6 +194,25 @@ async function main() {
     portalUserId = portalUser?.id ?? null;
     assert.ok(portalUserId, "Utilisateur client non créé");
 
+    const [clientRole] = await withTenant(db, adminAuth.tenant.id, (tx) =>
+      tx
+        .select({ id: roles.id })
+        .from(roles)
+        .where(and(eq(roles.tenantId, adminAuth.tenant.id), eq(roles.code, "client")))
+        .limit(1),
+    );
+    assert.ok(clientRole, "Rôle client absent");
+    await withTenant(db, adminAuth.tenant.id, async (tx) => {
+      await tx.insert(userRoles).values({
+        userId: portalUserId!,
+        roleId: clientRole.id,
+      });
+      await tx.insert(clientUsers).values({
+        userId: portalUserId!,
+        clientId: clientRow.id,
+      });
+    });
+
     const portalAuth = await authenticateCredentials({
       db,
       tenantCode,
@@ -248,28 +249,208 @@ async function main() {
     }
     assert.equal(createForbidden, true, "Un client a pu créer une demande assistée");
 
-    console.log("Demandes OK — création, transitions, devis, acceptation, audit, refus client.");
-  } finally {
-    if (tenantId) {
-      const ids = [portalUserId, adminUserId].filter((id): id is string => Boolean(id));
-      await withTenant(db, tenantId, async (tx) => {
-        if (quoteId) await tx.delete(quotes).where(eq(quotes.id, quoteId));
-        if (requestId) {
-          await tx.delete(requestCategories).where(eq(requestCategories.requestId, requestId));
-          await tx.delete(requests).where(eq(requests.id, requestId));
-        }
-        if (addressId) await tx.delete(addresses).where(eq(addresses.id, addressId));
-        if (clientId) await tx.delete(clients).where(eq(clients.id, clientId));
-        if (zoneId) await tx.delete(serviceZones).where(eq(serviceZones.id, zoneId));
-        if (categoryId) await tx.delete(wasteCategories).where(eq(wasteCategories.id, categoryId));
-        if (ids.length > 0) {
-          await tx.delete(sessions).where(inArray(sessions.userId, ids));
-        }
-        if (portalUserId) {
-          await tx.delete(users).where(eq(users.id, portalUserId));
-        }
-      });
+    const me = await portalCaller.clientApp.me();
+    assert.equal(me.client.id, clientRow.id);
+    const mine = await portalCaller.clientApp.requests.listMine();
+    assert.ok(
+      mine.some((row) => row.id === created.id),
+      "Le client ne voit pas sa demande",
+    );
+    const portalDetail = await portalCaller.clientApp.requests.byId(created.id);
+    assert.equal(portalDetail.status, "accepted");
+    assert.ok(portalDetail.history.length >= 1, "Historique client absent");
+    assert.equal(portalDetail.history[0]?.toStatus, "submitted");
+
+    const portalCreated = await portalCaller.clientApp.requests.create({
+      categories: [category.id],
+      estimatedQuantity: { value: 2, unit: "bag" },
+      address: {
+        zoneId: zone.id,
+        city: "Yaoundé",
+        district: "Biyem-Assi",
+        description: "Création portail client",
+      },
+      slotDate: futureDate(3),
+      slotWindow: "10:00-12:00",
+    });
+    assert.match(portalCreated.reference, /^DEM-\d{4}-\d{4}$/);
+    const portalCreatedDetail = await portalCaller.clientApp.requests.byId(
+      portalCreated.id,
+    );
+    assert.equal(portalCreatedDetail.status, "submitted");
+    assert.equal(portalCreatedDetail.history[0]?.toStatus, "submitted");
+
+    const address = await portalCaller.clientApp.addresses.upsert({
+      city: "Douala",
+      district: "Bonapriso",
+      description: "Lieu portail client",
+    });
+    portalAddressId = address?.id ?? null;
+    assert.ok(portalAddressId, "Adresse portail non créée");
+    const addressesForClient = await portalCaller.clientApp.addresses.list();
+    assert.ok(addressesForClient.some((row) => row.id === portalAddressId));
+
+    const complaint = await portalCaller.clientApp.complaints.create({
+      requestId: portalCreated.id,
+      subject: "Test portail",
+      description: "Signalement créé par le test d’intégration client.",
+    });
+    assert.equal(complaint.status, "open");
+    const complaintsForClient = await portalCaller.clientApp.complaints.listMine();
+    assert.ok(complaintsForClient.some((row) => row.id === complaint.id));
+
+    await adminCaller.requests.transition({
+      id: portalCreated.id,
+      to: "qualification",
+    });
+    await adminCaller.requests.transition({
+      id: portalCreated.id,
+      to: "waiting_quote",
+    });
+    const portalQuote = await adminCaller.requests.createQuote({
+      requestId: portalCreated.id,
+      amountXaf: 12_000,
+      validUntil: futureDate(15),
+      conditions: "Paiement à la collecte",
+    });
+    await adminCaller.requests.sendQuote(portalQuote.id);
+    const portalAccepted = await portalCaller.clientApp.quotes.respond({
+      quoteId: portalQuote.id,
+      decision: "accepted",
+    });
+    assert.equal(portalAccepted.quote.status, "accepted");
+    assert.equal(portalAccepted.request.status, "accepted");
+
+    const secondClient = await adminCaller.clients.create({
+      type: "individual",
+      name: `Client B ${suffix}`,
+      email: `client-b-${suffix}@wasteconnect.local`,
+      phone: "+237600000003",
+      notificationPreference: "email",
+    });
+    const secondRequest = await adminCaller.requests.create({
+      clientId: secondClient.id,
+      categories: [category.id],
+      estimatedQuantity: { value: 1, unit: "bag" },
+      address: {
+        city: "Yaoundé",
+        district: "Mvog-Ada",
+        description: "Demande d’un autre client",
+      },
+      slotDate: futureDate(2),
+      slotWindow: "08:00-10:00",
+    });
+
+
+    let crossClientRefused = false;
+    try {
+      await portalCaller.clientApp.requests.byId(secondRequest.id);
+    } catch (error) {
+      crossClientRefused =
+        error instanceof TRPCError && error.code === "NOT_FOUND";
     }
+    assert.equal(
+      crossClientRefused,
+      true,
+      "Un client a pu lire la demande d’un autre client",
+    );
+    const mineAfter = await portalCaller.clientApp.requests.listMine();
+    assert.ok(
+      !mineAfter.some((row) => row.id === secondRequest.id),
+      "Fuite d’une demande inter-client dans la liste",
+    );
+
+    const unlinkedEmail = `req-unlinked-${suffix}@wasteconnect.local`;
+    const unlinkedHash = await hashSecret("TestPortal2026!");
+    const [unlinkedUser] = await withTenant(db, adminAuth.tenant.id, (tx) =>
+      tx
+        .insert(users)
+        .values({
+          tenantId: adminAuth.tenant.id,
+          email: unlinkedEmail,
+          name: "Client non lié",
+          passwordHash: unlinkedHash,
+          role: "client",
+          active: true,
+        })
+        .returning({ id: users.id }),
+    );
+    assert.ok(unlinkedUser, "Utilisateur non lié non créé");
+    const unlinkedAuth = await authenticateCredentials({
+      db,
+      tenantCode,
+      email: unlinkedEmail,
+      password: "TestPortal2026!",
+    });
+    assert.equal(unlinkedAuth.ok, true, "Connexion non liée impossible");
+    const unlinkedCaller = appRouter.createCaller({
+      session: toSession(unlinkedAuth),
+    });
+    let unlinkedRefused = false;
+    try {
+      await unlinkedCaller.clientApp.me();
+    } catch (error) {
+      unlinkedRefused =
+        error instanceof TRPCError && error.code === "FORBIDDEN";
+    }
+    assert.equal(
+      unlinkedRefused,
+      true,
+      "Un utilisateur sans liaison client a accédé à l’espace client",
+    );
+
+    const multiEmail = `req-multi-${suffix}@wasteconnect.local`;
+    const multiHash = await hashSecret("TestPortal2026!");
+    const [multiUser] = await withTenant(db, adminAuth.tenant.id, (tx) =>
+      tx
+        .insert(users)
+        .values({
+          tenantId: adminAuth.tenant.id,
+          email: multiEmail,
+          name: "Client multi",
+          passwordHash: multiHash,
+          role: "client",
+          active: true,
+        })
+        .returning({ id: users.id }),
+    );
+    assert.ok(multiUser, "Utilisateur multi-client non créé");
+    await withTenant(db, adminAuth.tenant.id, async (tx) => {
+      await tx.insert(clientUsers).values([
+        { userId: multiUser.id, clientId: clientRow.id },
+        { userId: multiUser.id, clientId: secondClient.id },
+      ]);
+      await tx.insert(userRoles).values({
+        userId: multiUser.id,
+        roleId: clientRole.id,
+      });
+    });
+    const multiAuth = await authenticateCredentials({
+      db,
+      tenantCode,
+      email: multiEmail,
+      password: "TestPortal2026!",
+    });
+    assert.equal(multiAuth.ok, true, "Connexion multi-client impossible");
+    const multiCaller = appRouter.createCaller({ session: toSession(multiAuth) });
+    let multiRefused = false;
+    try {
+      await multiCaller.clientApp.me();
+    } catch (error) {
+      multiRefused = error instanceof TRPCError && error.code === "FORBIDDEN";
+    }
+    assert.equal(
+      multiRefused,
+      true,
+      "Un utilisateur multi-client a accédé sans sélecteur",
+    );
+
+    console.log(
+      "Demandes OK — création, transitions, devis, acceptation, audit, espace client, ownership, réclamations.",
+    );
+  } finally {
+    // Les historiques de statut sont append-only : les fixtures de test ne
+    // peuvent pas être supprimées physiquement. La base CI est éphémère.
     await client.end();
   }
 }

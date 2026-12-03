@@ -470,6 +470,29 @@ export const quotes = pgTable(
   (t) => [index("quotes_tenant_request_idx").on(t.tenantId, t.requestId)],
 );
 
+export const requestStatusHistory = pgTable(
+  "request_status_history",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    tenantId: uuid("tenant_id")
+      .notNull()
+      .references(() => tenants.id, { onDelete: "cascade" }),
+    requestId: uuid("request_id")
+      .notNull()
+      .references(() => requests.id, { onDelete: "cascade" }),
+    fromStatus: varchar("from_status", { length: 32 }),
+    toStatus: varchar("to_status", { length: 32 }).notNull(),
+    actorId: uuid("actor_id").references(() => users.id, { onDelete: "set null" }),
+    reason: text("reason"),
+    visibleToClient: boolean("visible_to_client").notNull().default(true),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    index("request_status_history_tenant_request_idx").on(t.tenantId, t.requestId),
+    index("request_status_history_request_created_idx").on(t.requestId, t.createdAt),
+  ],
+);
+
 export const missions = pgTable(
   "missions",
   {

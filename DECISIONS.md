@@ -450,3 +450,29 @@ rester distincts.
 - `/app` peut rester accessible en démonstration, mais reste `noindex` et hors
   production.
 - Toute évolution vers l’application client CDC exige un D0 distinct.
+
+---
+
+## ADR-021 — Router tRPC `clientApp` et service de création partagé
+
+**Date** : 03/12/2026 — **Statut** : DÉCIDÉ (GO porteur du 03/12/2026)
+
+**Contexte** : le D0/G0 de l’application client prévoit un router `client`, mais
+ce nom entre en collision avec une propriété interne de tRPC. La création de
+demande doit rester identique entre le back-office assisté et l’espace client.
+
+**Décision** :
+- Exposer les procédures sous `clientApp` (`api.clientApp.*`) ; les règles
+  d’accès, permissions et ownership restent celles du G0.
+- Extraire la création dans `apps/web/src/server/services/requests.ts`, utilisé
+  par `requests.create` (back-office) et `clientApp.requests.create`.
+- Dériver `clientId` exclusivement de `client_users` dans `clientProcedure` ;
+  aucune valeur `clientId` fournie par le client n’est acceptée.
+- Refuser une session liée à zéro ou plusieurs clients actifs (mono-client).
+- Écrire `request_status_history` dans la même transaction que la transition.
+
+**Conséquences** :
+- Le router `client` ne doit pas être réintroduit.
+- Les tests d’intégration `check-requests.ts` couvrent l’espace client,
+  l’ownership inter-client et les réclamations.
+- `request_status_history` est append-only et protégé par RLS.

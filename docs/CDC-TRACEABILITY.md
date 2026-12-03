@@ -68,11 +68,44 @@ RLS des tables de liaison conformes (P1d.4, preuve `docs/VALIDATION-DB-2026-12-0
 
 ---
 
+## Module Application client (CDC §8)
+
+| ID | Exigence | Source | Code / données | Preuve | Statut |
+|---|---|---|---|---|---|
+| CLI-APP-01 | Espace authentifié `/espace-client` + liaison `client_users` | CDC §8.1 | `espace-client/layout.tsx`, `clientProcedure` | `check-requests` (me + refus sans liaison) ; build | Conforme (backend) |
+| CLI-APP-02 | Accueil : demande en cours, dernier statut, historique, alertes | CDC §8.2 | `ClientHome`, `clientApp.requests.current/listMine`, `clientApp.alerts` | Build/typecheck ; E2E UI à ajouter | **Partiel** |
+| CLI-APP-03 | Accès évident à la demande de collecte | CDC §8.2 | CTA Accueil + Mes demandes | Build/typecheck | **Partiel** |
+| CLI-APP-04 | Lieu existant ou nouveau (zone, quartier, repère, accès) | CDC §8.3 | `ClientRequestCreate.addressId`, `addresses.upsert`, formulaire | `check-requests` (adresse portail) | Conforme (backend) |
+| CLI-APP-05 | Catégories actives, quantité, unité, précisions | CDC §8.3 | `clientApp.referentials`, `clientApp.requests.create` | `check-requests` ; contrats | Conforme (backend) |
+| CLI-APP-06 | Créneau préféré non confirmé | CDC §8.3 / Q-049 | `slotDate`, `slotWindow`, UI | `check-requests` ; UI | **Partiel** |
+| CLI-APP-07 | Récapitulatif avant soumission | CDC §8.3 | étape 4/5 du formulaire | Build/typecheck | **Partiel** |
+| CLI-APP-08 | Référence uniquement après réponse serveur | CDC §8.3 | `createRequest` retourne `reference`, succès après mutation | `check-requests` ; tests contrats | Conforme |
+| CLI-APP-09 | Suivi : statut, dates, étapes, proposition, collecte/réception | CDC §8.4 | détail, `request_status_history`, `mission/collection/reception` en lecture | `check-requests` (historique) ; dépendances modules | **Partiel** |
+| CLI-APP-10 | Paiement : état déclaré, jamais confirmé sans rapprochement | CDC §8.4 / Q-051 | `payments` lecture seule, badge + hint | Build/typecheck ; pas de test paiement | **Partiel** |
+| CLI-APP-11 | Proposition : montant, conditions, validité, accepter/refuser | CDC §8.4 / Q-050 | `clientApp.quotes.respond`, UI détail | `check-requests` (acceptation portail) | Conforme (backend) |
+| CLI-APP-12 | Liste des demandes, filtres, état vide, détail | CDC §8.5 | `ClientRequests`, recherche + statut, `RequestRow` | Build/typecheck | **Partiel** |
+| CLI-APP-13 | Assistance/réclamation | CDC §8.5 / Q-052 | `clientApp.complaints.create/listMine`, `/aide` | `check-requests` (création + liste) | Conforme (backend) |
+| CLI-APP-14 | Profil, coordonnées, lieux, préférences, mentions | CDC §8.1 | `ClientProfile`, `addresses.upsert`, préférence lecture | Build/typecheck | **Partiel** |
+| CLI-APP-15 | Refus serveur sans liaison / hors ownership | CDC §8 / G0 §4 | `clientProcedure`, `byId` ownership | `check-requests` A→B `NOT_FOUND` | Conforme |
+| CLI-APP-16 | RLS tenant + `request_status_history` | CDC §8 / G0 §4 | migration 0005, policy, `withTenant` | `check-rls` (history A↔B) | Conforme |
+| CLI-APP-17 | i18n, aucun texte utilisateur en dur | CDC §8 / Q-044 | `fr.clientApp` pour l’UI | Audit i18n partiel (messages serveur/back-office) | **Partiel** |
+| CLI-APP-18 | Aucun faux succès / statut optimiste | CDC §8 / G0 §6 | mutations serveur, invalidation après succès | Revue de code ; E2E à ajouter | **Partiel** |
+| CLI-APP-19 | Accessibilité 44 px, labels, focus, clavier | CDC §8 / UX | boutons `min-h-11`, labels, focus tokens | Revue de code ; audit clavier à faire | **Partiel** |
+| CLI-APP-20 | Tests unitaires, intégration, refus, E2E | CDC §8 / G0 §7 | contrats + `check-requests` + `check-rls` | Tests unitaires 89 + intégration ; E2E navigateur absent | **Partiel** |
+
+**Verdict Application client** : `EN COURS — À AUDITER CDC`. Le socle backend,
+l’ownership, la RLS et l’historique append-only sont prouvés. Les écrans sont
+implémentés mais les preuves E2E navigateur, l’audit d’accessibilité complet et
+les dépendances Missions/Paiements/Réception restent à finaliser. Le module ne
+peut pas être déclaré `FAIT`.
+
+---
+
 ## Modules à venir
 
 | Module | D0 requis | Statut |
 |---|---|---|
-| Application mobile client | `docs/modules/client-app/00_D0_CADRAGE.md` | **D0/G0 proposés — validation porteur requise** |
+| Application mobile client | `docs/modules/client-app/00_D0_CADRAGE.md` | **D0/G0 validés — implémentation en cours** |
 | Collecteurs & prestataires | `docs/modules/collectors/00_D0_CADRAGE.md` | Non commencé |
 | Missions & affectations | `docs/modules/missions/00_D0_CADRAGE.md` | Non commencé |
 | Preuves & réception | `docs/modules/reception/00_D0_CADRAGE.md` | Non commencé |

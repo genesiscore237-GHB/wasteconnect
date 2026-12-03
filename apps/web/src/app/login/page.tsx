@@ -19,6 +19,11 @@ export default async function LoginPage({
   const params = await searchParams;
   const reason = typeof params.reason === "string" ? params.reason : null;
   const message = reason ? REASON_MESSAGES[reason] : null;
+  const requestedNext =
+    typeof params.next === "string" && params.next.startsWith("/") && !params.next.startsWith("//")
+      ? params.next
+      : null;
+  const callbackUrl = requestedNext ?? "/login/continue";
 
   return (
     <main className="mx-auto flex min-h-screen max-w-md flex-col justify-center gap-6 px-6 py-12">
@@ -39,7 +44,10 @@ export default async function LoginPage({
       ) : null}
 
       <section className="rounded-xl border border-line bg-surface p-6 shadow-sm">
-        <LoginForm defaultTenantCode={env.GENESIS_TENANT_CODE} />
+        <LoginForm
+          defaultTenantCode={env.GENESIS_TENANT_CODE}
+          callbackUrl={callbackUrl}
+        />
       </section>
 
       <p className="text-xs leading-relaxed text-muted">

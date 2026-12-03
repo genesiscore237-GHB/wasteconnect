@@ -1,6 +1,7 @@
-import { sql } from "drizzle-orm";
+import { and, eq, sql } from "drizzle-orm";
 import { initTRPC, TRPCError } from "@trpc/server";
 import superjson from "superjson";
+import { clients, clientUsers } from "@wasteconnect/db";
 import type { Permission } from "@wasteconnect/rbac";
 import { getDb } from "../db";
 import { validateSession } from "../auth/session";
@@ -70,6 +71,56 @@ export const permissionProcedure = (permission: Permission) =>
       throw new TRPCError({
         code: "FORBIDDEN",
         message: `Permission refusée : ${permission}`,
+      });
+    }
+    return next();
+  });
+
+/**
+ * Procédure de l’espace client : session + liaison client_users.
+ * Décision Q-046 : mono-client au pilote. Un utilisateur lié à plusieurs
+ * clients est refusé tant que le sélecteur multi-client n’est pas validé.
+ */
+export const clientProcedure = protectedProcedure.use(async ({ ctx, next }) => {
+  const rows = await ctx.db
+    .select({ clientId: clientUsers.clientId })
+    .from(clientUsers)
+    .innerJoin(clients, eq(clientUsers.clientId, clients.id))
+    .where(
+      and(
+        eq(clientUsers.userId, ctx.user.id),
+        eq(clients.tenantId, ctx.tenant.id),
+        eq(clients.active, true),
+      ),
+    );
+
+  if (rows.length === 0) {
+    throw new TRPCError({
+      code: "FORBIDDEN",
+      message: "Aucun compte client actif n’est rattaché à cet utilisateur",
+    });
+  }
+  if (rows.length > 1) {
+    throw new TRPCError({
+      code: "FORBIDDEN",
+      message: "Plusieurs comptes clients sont rattachés ; multi-client non activé",
+    });
+  }
+
+  return next({
+    ctx: {
+      ...ctx,
+      clientId: rows[0]!.clientId,
+    },
+  });
+});
+
+export const clientPermissionProcedure = (permission: Permission) =>
+  clientProcedure.use(({ ctx, next }) => {
+    if (!ctx.permissions.includes(permission)) {
+      throw new TRPCError({
+        code: "FORBIDDEN",
+        message: `Permission client refusée : ${permission}`,
       });
     }
     return next();

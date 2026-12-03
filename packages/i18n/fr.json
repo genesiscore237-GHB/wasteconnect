@@ -28,10 +28,18 @@
       "secondaryCta": "Voir le fonctionnement",
       "note": "Pilote en préparation. La démonstration mobile est ouverte ; l'inscription reste progressive. Aucun paiement réel.",
       "checklist": [
-        { "label": "Connectez les acteurs" },
-        { "label": "Trouvez des solutions" },
-        { "label": "Valorisez les matières" },
-        { "label": "Agissez pour l'environnement" }
+        {
+          "label": "Connectez les acteurs"
+        },
+        {
+          "label": "Trouvez des solutions"
+        },
+        {
+          "label": "Valorisez les matières"
+        },
+        {
+          "label": "Agissez pour l'environnement"
+        }
       ],
       "illustrationBadge": "Pilote Cameroun",
       "illustrationLabel": "Illustration",
@@ -286,10 +294,18 @@
       "heroText": "Réduisons, trions, valorisons.",
       "heroCta": "Découvrir",
       "actions": [
-        { "label": "Demander une collecte" },
-        { "label": "Vendre une matière" },
-        { "label": "Trouver un acheteur" },
-        { "label": "Trouver un collecteur" }
+        {
+          "label": "Demander une collecte"
+        },
+        {
+          "label": "Vendre une matière"
+        },
+        {
+          "label": "Trouver un acheteur"
+        },
+        {
+          "label": "Trouver un collecteur"
+        }
       ],
       "nearby": "Activités proches",
       "gestureTitle": "Chaque geste compte.",
@@ -318,7 +334,13 @@
           "description": "Trouver un collecteur de confiance."
         }
       ],
-      "categories": ["Ménagers", "Plastique", "Carton", "Métaux", "Verre"],
+      "categories": [
+        "Ménagers",
+        "Plastique",
+        "Carton",
+        "Métaux",
+        "Verre"
+      ],
       "categoryTitle": "Catégorie de déchets",
       "quantity": "Quantité estimée",
       "decrease": "Diminuer la quantité",
@@ -336,12 +358,23 @@
       "searchAction": "Rechercher",
       "filterAction": "Filtres",
       "tabs": [
-        { "value": "besoins", "label": "Besoins" },
-        { "value": "offres", "label": "Offres" }
+        {
+          "value": "besoins",
+          "label": "Besoins"
+        },
+        {
+          "value": "offres",
+          "label": "Offres"
+        }
       ],
       "searchPlaceholder": "Rechercher une annonce…",
       "searchAria": "Rechercher une annonce",
-      "filters": ["Tout", "Collecte", "Vente", "Achat"],
+      "filters": [
+        "Tout",
+        "Collecte",
+        "Vente",
+        "Achat"
+      ],
       "emptyTitle": "Aucune annonce ne correspond.",
       "emptyText": "Modifiez la recherche ou le filtre."
     },
@@ -362,7 +395,11 @@
       "title": "Trouver un collecteur",
       "searchAction": "Rechercher un collecteur",
       "searchPlaceholder": "Rechercher un collecteur…",
-      "filters": ["Toutes", "Particuliers", "Entreprises"],
+      "filters": [
+        "Toutes",
+        "Particuliers",
+        "Entreprises"
+      ],
       "emptyTitle": "Aucun collecteur ne correspond.",
       "emptyText": "Modifiez la recherche ou le filtre.",
       "note": "Carte illustrative et fiches de démonstration. Les collecteurs ne sont pas réels."
@@ -375,7 +412,11 @@
     "proposal": {
       "title": "Votre proposition",
       "offerTitle": "Votre offre",
-      "offerTypes": ["Prix fixe", "Prix négociable", "Sur devis"],
+      "offerTypes": [
+        "Prix fixe",
+        "Prix négociable",
+        "Sur devis"
+      ],
       "price": "Prix proposé (FCFA/kg)",
       "decrease": "Diminuer le prix",
       "increase": "Augmenter le prix",
@@ -404,8 +445,15 @@
       "month": "Ce mois-ci",
       "summary": "3 opérations",
       "summaryDetail": "2 en cours · 1 livrée",
-      "tabs": ["En cours", "Terminées"],
-      "steps": ["Demande", "Collecte", "Livraison"],
+      "tabs": [
+        "En cours",
+        "Terminées"
+      ],
+      "steps": [
+        "Demande",
+        "Collecte",
+        "Livraison"
+      ],
       "note": "Suivi de démonstration. Aucune opération réelle n'est enregistrée."
     },
     "messages": {
@@ -688,6 +736,313 @@
           "tone": "amber"
         }
       ]
+    }
+  },
+  "clientApp": {
+    "meta": {
+      "title": "Espace client ? WasteConnect",
+      "description": "Suivez vos demandes de collecte, vos propositions et vos lieux de service."
+    },
+    "nav": {
+      "home": "Accueil",
+      "requests": "Mes demandes",
+      "help": "Aide",
+      "profile": "Profil",
+      "aria": "Navigation de l?espace client"
+    },
+    "header": {
+      "kicker": "Espace client",
+      "greeting": "Bonjour",
+      "logout": "Se d?connecter"
+    },
+    "common": {
+      "loading": "Chargement?",
+      "retry": "R?essayer",
+      "error": "Une erreur est survenue. R?essayez.",
+      "required": "Champ requis",
+      "optional": "Facultatif",
+      "back": "Retour",
+      "next": "Continuer",
+      "previous": "Pr?c?dent",
+      "submit": "Envoyer",
+      "sending": "Envoi en cours?",
+      "cancel": "Annuler",
+      "close": "Fermer",
+      "confirm": "Confirmer",
+      "seeAll": "Voir tout",
+      "newRequest": "Demander une collecte",
+      "step": "?tape",
+      "of": "sur",
+      "fcfa": "FCFA",
+      "notLinkedTitle": "Compte client non rattach?",
+      "notLinkedText": "Votre session est active, mais aucun compte client actif n?est associ? ? cet utilisateur. Contactez l?administrateur pour finaliser le rattachement.",
+      "multipleClientsTitle": "Plusieurs comptes clients",
+      "multipleClientsText": "Cet utilisateur est rattach? ? plusieurs comptes clients. Le mode mono-client est requis au pilote ; contactez l?administrateur.",
+      "contactAdmin": "Contacter l?administrateur",
+      "logout": "Se d?connecter"
+    },
+    "clientType": {
+      "individual": "Particulier",
+      "household": "M?nage",
+      "business": "Commerce",
+      "company": "Entreprise",
+      "organization": "Organisation",
+      "institution": "Institution",
+      "building": "Immeuble"
+    },
+    "status": {
+      "draft": "Brouillon",
+      "submitted": "Soumise",
+      "qualification": "? qualifier",
+      "waiting_info": "Informations attendues",
+      "not_eligible": "Non ?ligible",
+      "waiting_quote": "Proposition attendue",
+      "quote_sent": "Proposition envoy?e",
+      "accepted": "Proposition accept?e",
+      "refused": "Proposition refus?e",
+      "to_plan": "? planifier",
+      "in_progress": "Collecte en cours",
+      "partially_done": "Partiellement r?alis?e",
+      "done": "R?alis?e",
+      "cancelled": "Annul?e",
+      "closed": "Cl?tur?e"
+    },
+    "missionStatus": {
+      "to_assign": "? affecter",
+      "assigned": "Affect?e",
+      "accepted": "Accept?e",
+      "in_progress": "En cours",
+      "collected": "Collecte r?alis?e",
+      "done": "Termin?e",
+      "cancelled": "Annul?e"
+    },
+    "quoteStatus": {
+      "draft": "Brouillon",
+      "sent": "Envoy?e",
+      "accepted": "Accept?e",
+      "refused": "Refus?e"
+    },
+    "paymentStatus": {
+      "pending": "En attente",
+      "declared": "D?clar?",
+      "reconciled": "Rapproch?",
+      "rejected": "Rejet?"
+    },
+    "collectionResult": {
+      "collected": "Collecte r?alis?e",
+      "partial": "Collecte partielle",
+      "not_collected": "Collecte non r?alis?e"
+    },
+    "receptionStatus": {
+      "pending": "En attente",
+      "received": "R?ceptionn?e",
+      "reserved": "R?ception avec r?serve",
+      "refused": "Refus?e"
+    },
+    "home": {
+      "greeting": "Bonjour",
+      "subtitle": "Votre espace de collecte et de suivi.",
+      "currentTitle": "Demande en cours",
+      "currentKicker": "Suivi",
+      "recentTitle": "Historique r?cent",
+      "alertsTitle": "Alertes",
+      "noAlerts": "Aucune alerte importante.",
+      "noCurrentTitle": "Aucune demande en cours",
+      "noCurrentText": "Cr?ez une demande de collecte pour commencer le suivi.",
+      "create": "Demander une collecte",
+      "track": "Suivre la demande",
+      "emptyHistory": "Vos demandes appara?tront ici apr?s leur cr?ation.",
+      "seeRequests": "Voir mes demandes",
+      "reference": "R?f?rence",
+      "slot": "Cr?neau souhait?",
+      "status": "Statut"
+    },
+    "requests": {
+      "title": "Mes demandes",
+      "subtitle": "Retrouvez toutes vos demandes de collecte.",
+      "search": "Rechercher",
+      "searchPlaceholder": "R?f?rence, ville, quartier?",
+      "all": "Tous les statuts",
+      "emptyTitle": "Aucune demande",
+      "emptyText": "Vous n?avez pas encore cr?? de demande de collecte.",
+      "noResults": "Aucune demande ne correspond ? votre recherche.",
+      "create": "Nouvelle demande",
+      "count": "demande(s)"
+    },
+    "newRequest": {
+      "title": "Nouvelle demande",
+      "subtitle": "Cinq ?tapes, puis une r?f?rence de suivi.",
+      "steps": [
+        "Lieu",
+        "D?chets",
+        "Date",
+        "V?rification",
+        "Soumission"
+      ],
+      "addressTitle": "O? collecter ?",
+      "addressHint": "Le lieu et les instructions d?acc?s seront transmis ? l??quipe.",
+      "existingAddress": "Utiliser un lieu enregistr?",
+      "newAddress": "Nouveau lieu",
+      "zone": "Zone de service",
+      "city": "Ville",
+      "district": "Quartier",
+      "description": "Description du lieu",
+      "descriptionPlaceholder": "Rep?re, rue, portail?",
+      "landmark": "Rep?re",
+      "access": "Instructions d?acc?s",
+      "siteContactName": "Contact sur place",
+      "siteContactPhone": "T?l?phone du contact",
+      "wasteTitle": "Quels d?chets ?",
+      "wasteHint": "Seules les cat?gories actives sont propos?es.",
+      "categories": "Cat?gories",
+      "quantity": "Quantit? estim?e",
+      "unit": "Unit?",
+      "comment": "Pr?cisions",
+      "commentPlaceholder": "Pr?cisions utiles pour la collecte",
+      "dateTitle": "Quand ?",
+      "dateHint": "Ce cr?neau est une pr?f?rence ; il ne sera confirm? qu?apr?s validation.",
+      "slotDate": "Date souhait?e",
+      "slotWindow": "Cr?neau souhait?",
+      "reviewTitle": "V?rification",
+      "reviewHint": "Relisez les informations avant de soumettre.",
+      "change": "Modifier",
+      "submitTitle": "Soumission",
+      "submitHint": "La demande sera envoy?e au serveur. La r?f?rence n?appara?tra qu?apr?s confirmation.",
+      "submit": "Envoyer la demande",
+      "successTitle": "Demande enregistr?e",
+      "successText": "Votre demande a ?t? cr??e. Conservez cette r?f?rence pour le suivi.",
+      "reference": "R?f?rence de suivi",
+      "track": "Suivre la demande",
+      "another": "Cr?er une autre demande",
+      "requiredError": "Compl?tez les champs requis.",
+      "categoriesError": "S?lectionnez au moins une cat?gorie.",
+      "addressError": "Renseignez le lieu de collecte.",
+      "submitError": "La demande n?a pas pu ?tre cr??e. V?rifiez les informations et r?essayez.",
+      "addressRequired": "Ville, quartier et description requis.",
+      "hazardous": "Dangereux"
+    },
+    "detail": {
+      "title": "Demande",
+      "back": "Retour aux demandes",
+      "reference": "R?f?rence",
+      "created": "Cr??e le",
+      "slot": "Cr?neau souhait?",
+      "quantity": "Quantit? estim?e",
+      "address": "Lieu",
+      "categories": "Cat?gories",
+      "quoteTitle": "Proposition",
+      "amount": "Montant",
+      "conditions": "Conditions",
+      "validUntil": "Valable jusqu?au",
+      "accept": "Accepter la proposition",
+      "refuse": "Refuser la proposition",
+      "quoteAccepted": "Proposition accept?e.",
+      "quoteRefused": "Proposition refus?e.",
+      "quoteWaiting": "La proposition est en attente de votre r?ponse.",
+      "noQuote": "Aucune proposition n?a encore ?t? ?mise.",
+      "missionTitle": "Mission",
+      "missionPending": "La mission n?est pas encore planifi?e.",
+      "collectionTitle": "Collecte",
+      "collectionPending": "Aucun r?sultat de collecte n?est encore disponible.",
+      "receptionTitle": "R?ception",
+      "receptionPending": "Aucune r?ception n?est encore disponible.",
+      "paymentTitle": "Paiement",
+      "paymentNone": "Aucun paiement d?clar?.",
+      "paymentDeclared": "Paiement d?clar? le",
+      "paymentConfirmed": "Paiement rapproch? le",
+      "paymentHint": "Un paiement d?clar? n?est pas un paiement confirm?.",
+      "historyTitle": "Historique",
+      "noHistory": "Aucun ?v?nement de suivi.",
+      "cancel": "Annuler la demande",
+      "cancelTitle": "Annuler cette demande ?",
+      "cancelText": "Cette action est d?finitive. Indiquez un motif si possible.",
+      "cancelReason": "Motif (facultatif)",
+      "cancelConfirm": "Confirmer l?annulation",
+      "cancelled": "Demande annul?e.",
+      "assistance": "Signaler un probl?me",
+      "notFound": "Demande introuvable.",
+      "showQuote": "Voir la proposition",
+      "collectionResult": "R?sultat",
+      "receptionStatus": "Statut de r?ception"
+    },
+    "quote": {
+      "title": "Proposition",
+      "back": "Retour ? la demande",
+      "amount": "Montant",
+      "conditions": "Conditions",
+      "validUntil": "Valable jusqu?au",
+      "accept": "Accepter",
+      "refuse": "Refuser",
+      "accepted": "Proposition accept?e.",
+      "refused": "Proposition refus?e.",
+      "unavailable": "Cette proposition n?est plus ouverte.",
+      "error": "La r?ponse n?a pas pu ?tre enregistr?e.",
+      "hint": "Votre r?ponse est enregistr?e c?t? serveur."
+    },
+    "help": {
+      "title": "Aide",
+      "subtitle": "Signalez un probl?me ou suivez vos signalements.",
+      "formTitle": "Signaler un probl?me",
+      "request": "Demande concern?e",
+      "noRequest": "Aucune demande li?e",
+      "subject": "Objet",
+      "subjectPlaceholder": "Ex. Collecte non r?alis?e",
+      "description": "Description",
+      "descriptionPlaceholder": "D?crivez le probl?me et les faits utiles.",
+      "submit": "Envoyer le signalement",
+      "success": "Signalement enregistr?.",
+      "listTitle": "Mes signalements",
+      "empty": "Aucun signalement pour le moment.",
+      "statusOpen": "Ouvert",
+      "statusInProgress": "En cours",
+      "statusResolved": "R?solu",
+      "statusClosed": "Cl?tur?",
+      "statusLabel": "Statut",
+      "created": "Cr?? le",
+      "error": "Le signalement n?a pas pu ?tre envoy?."
+    },
+    "profile": {
+      "title": "Profil",
+      "subtitle": "Coordonn?es, lieux de service et pr?f?rences.",
+      "clientTitle": "Compte client",
+      "name": "Nom",
+      "type": "Type",
+      "phone": "T?l?phone",
+      "email": "E-mail",
+      "preferencesTitle": "Pr?f?rences de communication",
+      "preference": "Canal pr?f?r?",
+      "preferenceEmail": "E-mail",
+      "preferenceSms": "SMS",
+      "preferenceWhatsapp": "WhatsApp",
+      "preferenceNone": "Non d?fini",
+      "preferenceHint": "Les notifications externes seront activ?es lorsque le fournisseur sera valid?. Elles sont pour l?instant internes.",
+      "legalTitle": "Informations et conditions",
+      "legalText": "Le service de collecte est organis? sur le territoire du tenant. Les conditions et tarifs sont communiqu?s dans chaque proposition. Aucun paiement r?el n?est encaiss? dans cette version.",
+      "addressesTitle": "Lieux de service",
+      "addressEmpty": "Aucun lieu enregistr?.",
+      "addAddress": "Ajouter un lieu",
+      "editAddress": "Modifier",
+      "saveAddress": "Enregistrer le lieu",
+      "cancelEdit": "Annuler",
+      "city": "Ville",
+      "district": "Quartier",
+      "description": "Description",
+      "landmark": "Rep?re",
+      "access": "Instructions d?acc?s",
+      "siteContactName": "Contact sur place",
+      "siteContactPhone": "T?l?phone du contact",
+      "zone": "Zone",
+      "addressSaved": "Lieu enregistr?.",
+      "addressError": "Le lieu n?a pas pu ?tre enregistr?.",
+      "save": "Enregistrer",
+      "assistance": "Besoin d?aide ?"
+    },
+    "unit": {
+      "bag": "Sac",
+      "container": "Contenant",
+      "m3": "m³",
+      "kg": "kg",
+      "unit": "Unité"
     }
   }
 }

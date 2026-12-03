@@ -4,8 +4,8 @@
 
 **Date** : 03/12/2026
 
-**Statut** : **PROPOSÉ — validation porteur requise avant tout code**
-(porte D0 non franchie)
+**Statut** : **VALIDÉ — GO porteur du 03/12/2026**
+(porte D0 franchie ; décisions Q-046 à Q-053 validées)
 
 **Source maître** : `01_CAHIER_DES_CHARGES_FONCTIONNEL.md` §8.1–8.5,
 `03_SPECIFICATIONS_UX_UI.md` §4.2–4.10.

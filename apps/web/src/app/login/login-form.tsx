@@ -3,7 +3,13 @@
 import { signIn } from "next-auth/react";
 import { useState } from "react";
 
-export function LoginForm({ defaultTenantCode }: { defaultTenantCode: string }) {
+export function LoginForm({
+  defaultTenantCode,
+  callbackUrl = "/login/continue",
+}: {
+  defaultTenantCode: string;
+  callbackUrl?: string;
+}) {
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
 
@@ -18,7 +24,7 @@ export function LoginForm({ defaultTenantCode }: { defaultTenantCode: string }) 
       password: String(form.get("password") ?? ""),
       tenantCode: String(form.get("tenantCode") ?? ""),
       redirect: false,
-      callbackUrl: "/gestion",
+      callbackUrl,
     });
 
     if (!result || result.error) {
@@ -29,7 +35,7 @@ export function LoginForm({ defaultTenantCode }: { defaultTenantCode: string }) 
       return;
     }
 
-    window.location.href = result.url ?? "/gestion";
+    window.location.href = result.url ?? callbackUrl;
   }
 
   return (
