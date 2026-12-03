@@ -97,6 +97,7 @@ async function main() {
       type: "dropoff",
       address: "Adresse de test",
       capacityKg: 500,
+      categoryIds: [category.id],
     });
     destinationId = destination.id;
 
@@ -134,7 +135,22 @@ async function main() {
     assert.equal(zones.some((row) => row.id === zoneId), true);
 
     const dests = await adminCaller.referentials.destinations.list();
-    assert.equal(dests.some((row) => row.id === destinationId), true);
+    const destinationRow = dests.find((row) => row.id === destinationId);
+    assert.ok(destinationRow, "Destination absente de la liste");
+    assert.equal(destinationRow.categories.length, 1);
+    assert.equal(destinationRow.categories[0]?.id, category.id);
+
+    const updatedDestination =
+      await adminCaller.referentials.destinations.update({
+        id: destination.id,
+        name: destinationName,
+        type: "dropoff",
+        address: "Adresse de test",
+        capacityKg: 500,
+        active: true,
+        categoryIds: [],
+      });
+    assert.equal(updatedDestination.categoryIds.length, 0);
 
     const passwordHash = await hashSecret("TestClient2026!");
     const [clientUser] = await withTenant(db, adminAuth.tenant.id, (tx) =>

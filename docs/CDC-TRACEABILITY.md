@@ -172,15 +172,15 @@ réception restent à faire.
 | REC-02 | Réserve/refus motivés | Réf. §7 | validation motif | `check-missions` refus sans motif | Conforme (backend) |
 | REC-03 | Quantité reçue séparée | CDC §10.9 | `receptions.quantity`, `quantity_unit` | `check-missions` 9 kg | Conforme (MVP) |
 | REC-04 | Traçabilité | Charte M-AUDIT | `RECEPTION_CREATED`, mission `validated` | audit et statut mission vérifiés | Conforme (MVP) |
-| REC-05 | Catégories destination | CDC §10.6 | `destination_categories`, validation serveur | `check-missions` destination incompatible refusée ; UI référentiel à ajouter | Conforme (backend) |
+| REC-05 | Catégories destination | CDC §10.6 | `destination_categories`, validation serveur, `/gestion/referentiels` | `check-referentials` association ; `check-missions` destination incompatible refusée | Conforme (MVP) |
 | REC-06 | Une réception par mission | D0 REC-06 | contrainte unique | `check-missions` doublon refusé | Conforme |
 | REC-07 | Audit | Charte M-AUDIT | `writeAudit` | `audit_logs` vérifié dans `check-missions` | Conforme |
 | REC-08 | Collecte ≠ réception | CDC §7.5 / §14 | statut réception propre | code ; parcours complet à prouver | **Partiel** |
 | REC-09 | Permissions serveur | CDC §17 | `reception.write` | client refusé ; RBAC operations/destination | Conforme |
-| REC-10 | UI liste/formulaire | D0 REC-10 | `/gestion/receptions` | `pnpm build` ; E2E à ajouter | **Partiel** |
+| REC-10 | UI liste/formulaire/fiche | D0 REC-10 | `/gestion/receptions`, `/gestion/receptions/[id]` | `pnpm build` ; E2E à ajouter | **Partiel** |
 
-**Verdict Réception** : `EN COURS` — création, unicité, quantité, motif et
-permissions livrés ; édition, fiche détaillée, audit prouvé, preuves et E2E
+**Verdict Réception** : `EN COURS` — création, unicité, quantité, motif,
+catégories destination, audit et permissions livrés ; édition, preuves et E2E
 restent à faire.
 
 ---

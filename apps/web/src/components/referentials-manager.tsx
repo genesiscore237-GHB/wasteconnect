@@ -39,6 +39,7 @@ interface DestinationRow {
   address: string | null;
   capacityKg: string | null;
   active: boolean;
+  categories: Array<{ id: string; name: string; active: boolean }>;
 }
 
 const EMPTY_CATEGORY = {
@@ -54,6 +55,7 @@ const EMPTY_DESTINATION = {
   type: "dropoff" as DestinationType,
   address: "",
   capacityKg: "",
+  categoryIds: [] as string[],
 };
 
 const INPUT =
@@ -657,6 +659,7 @@ export function ReferentialsManager({ canWrite }: { canWrite: boolean }) {
                     address: destinationDraft.address || undefined,
                     capacityKg,
                     active: editingDestination.active,
+                    categoryIds: destinationDraft.categoryIds,
                   });
                 } else {
                   createDestination.mutate({
@@ -664,6 +667,7 @@ export function ReferentialsManager({ canWrite }: { canWrite: boolean }) {
                     type: destinationDraft.type,
                     address: destinationDraft.address || undefined,
                     capacityKg,
+                    categoryIds: destinationDraft.categoryIds,
                   });
                 }
               }}
@@ -725,6 +729,50 @@ export function ReferentialsManager({ canWrite }: { canWrite: boolean }) {
                   }
                 />
               </label>
+              <fieldset className="md:col-span-2">
+                <legend className="text-xs font-medium text-muted">
+                  Catégories acceptées
+                </legend>
+                {(categories.data ?? []).filter((category) => category.active)
+                  .length === 0 ? (
+                  <p className="mt-1 text-xs text-muted">
+                    Aucune catégorie active. Créez une catégorie avant de
+                    configurer la destination.
+                  </p>
+                ) : (
+                  <div className="mt-1 grid gap-2 sm:grid-cols-2">
+                    {(categories.data ?? [])
+                      .filter((category) => category.active)
+                      .map((category) => (
+                        <label
+                          key={category.id}
+                          className="flex min-h-11 items-center gap-2 rounded-md border border-line px-3 text-sm text-ink"
+                        >
+                          <input
+                            type="checkbox"
+                            checked={destinationDraft.categoryIds.includes(
+                              category.id,
+                            )}
+                            onChange={(event) =>
+                              setDestinationDraft({
+                                ...destinationDraft,
+                                categoryIds: event.target.checked
+                                  ? [
+                                      ...destinationDraft.categoryIds,
+                                      category.id,
+                                    ]
+                                  : destinationDraft.categoryIds.filter(
+                                      (id) => id !== category.id,
+                                    ),
+                              })
+                            }
+                          />
+                          {category.name}
+                        </label>
+                      ))}
+                  </div>
+                )}
+              </fieldset>
               <div className="flex gap-2 md:col-span-2">
                 <button type="submit" className={PRIMARY} disabled={destinationPending}>
                   {destinationPending ? "Enregistrement…" : "Enregistrer"}
@@ -758,6 +806,7 @@ export function ReferentialsManager({ canWrite }: { canWrite: boolean }) {
                   <tr>
                     <th className="px-4 py-3">Nom</th>
                     <th className="px-4 py-3">Type</th>
+                    <th className="px-4 py-3">Catégories</th>
                     <th className="px-4 py-3">Capacité</th>
                     <th className="px-4 py-3">Statut</th>
                     <th className="px-4 py-3">Actions</th>
@@ -769,6 +818,13 @@ export function ReferentialsManager({ canWrite }: { canWrite: boolean }) {
                       <td className="px-4 py-3 font-medium text-ink">{row.name}</td>
                       <td className="px-4 py-3">
                         {DESTINATION_TYPE_LABELS[row.type as DestinationType] ?? row.type}
+                      </td>
+                      <td className="px-4 py-3">
+                        {row.categories.length > 0
+                          ? row.categories
+                              .map((category) => category.name)
+                              .join(", ")
+                          : "—"}
                       </td>
                       <td className="px-4 py-3">
                         {row.capacityKg ? `${row.capacityKg} kg` : "—"}
@@ -788,6 +844,9 @@ export function ReferentialsManager({ canWrite }: { canWrite: boolean }) {
                                     type: row.type as DestinationType,
                                     address: row.address ?? "",
                                     capacityKg: row.capacityKg ?? "",
+                                    categoryIds: row.categories
+                                      .filter((category) => category.active)
+                                      .map((category) => category.id),
                                   });
                                   setDestinationFormOpen(true);
                                 }}
@@ -807,6 +866,9 @@ export function ReferentialsManager({ canWrite }: { canWrite: boolean }) {
                                       ? Number(row.capacityKg)
                                       : undefined,
                                     active: !row.active,
+                                    categoryIds: row.categories.map(
+                                      (category) => category.id,
+                                    ),
                                   })
                                 }
                                 disabled={updateDestination.isPending}

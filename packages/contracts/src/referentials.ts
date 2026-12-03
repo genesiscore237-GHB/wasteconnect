@@ -66,6 +66,7 @@ export const destinationCreateSchema = z.object({
   type: z.enum(DESTINATION_TYPES),
   address: z.string().trim().max(500).optional(),
   capacityKg: z.number().positive("Capacité positive requise").optional(),
+  categoryIds: z.array(idSchema).max(50).optional(),
 });
 
 export const destinationUpdateSchema = z.object({
@@ -75,6 +76,7 @@ export const destinationUpdateSchema = z.object({
   address: z.string().trim().max(500).optional(),
   capacityKg: z.number().positive("Capacité positive requise").optional(),
   active: z.boolean(),
+  categoryIds: z.array(idSchema).max(50).optional(),
 });
 
 export type WasteCategoryCreateInput = z.infer<typeof wasteCategoryCreateSchema>;

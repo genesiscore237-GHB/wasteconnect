@@ -43,7 +43,7 @@ date de réception, acteur.
 | REC-02 | Statut propre | `pending`, `received`, `received_with_reserve`, `refused`, `not_set` |
 | REC-03 | Quantité mesurée | valeur + unité, distincte de la quantité collectée |
 | REC-04 | Réserve/refus | motif obligatoire |
-| REC-05 | Catégories destination | contrôle des catégories acceptées |
+| REC-05 | Catégories destination | contrôle des catégories acceptées, configuration dans le référentiel |
 | REC-06 | Une réception par mission | contrainte unique |
 | REC-07 | Traçabilité | audit + date/acteur |
 | REC-08 | Collecte ≠ réception | aucun statut de collecte modifié implicitement |

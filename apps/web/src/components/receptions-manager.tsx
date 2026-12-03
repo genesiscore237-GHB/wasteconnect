@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 import { RECEPTION_STATUS_LABELS } from "@wasteconnect/contracts";
@@ -227,6 +228,12 @@ export function ReceptionsManager() {
                 {reception.quantity ?? "—"} {reception.quantityUnit ?? ""}
                 {reception.reserveReason ? ` · ${reception.reserveReason}` : ""}
               </p>
+              <Link
+                href={`/gestion/receptions/${reception.id}`}
+                className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-accent"
+              >
+                {c.open}
+              </Link>
             </article>
           ))}
         </div>

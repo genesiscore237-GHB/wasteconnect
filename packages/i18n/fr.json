@@ -1180,6 +1180,21 @@
     "invalidQuantity": "Quantité invalide",
     "loading": "Chargement…",
     "empty": "Aucune réception enregistrée.",
-    "noCollector": "sans collecteur"
+    "noCollector": "sans collecteur",
+    "open": "Ouvrir la réception",
+    "detail": {
+      "title": "Détail de la réception",
+      "back": "Retour aux réceptions",
+      "mission": "Mission",
+      "missionStatus": "Statut de la mission",
+      "destination": "Destination",
+      "status": "Statut de la réception",
+      "quantity": "Quantité reçue",
+      "reason": "Motif de réserve / refus",
+      "receivedAt": "Date de réception",
+      "createdAt": "Créée le",
+      "noReason": "Aucun motif",
+      "empty": "Réception introuvable."
+    }
   }
 }

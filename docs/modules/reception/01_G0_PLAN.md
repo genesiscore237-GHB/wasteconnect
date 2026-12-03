@@ -28,7 +28,8 @@
 ## 3. Règles
 
 - Mission du tenant, statut `collected`, `to_verify` ou `validated`.
-- Destination active du tenant et catégories compatibles.
+- Destination active du tenant avec au moins une catégorie acceptée et
+  catégories compatibles avec la mission.
 - Quantité positive ou vide selon statut.
 - `received_with_reserve` et `refused` exigent un motif.
 - Une réception reçue passe la mission à `validated` si elle était `to_verify`
@@ -38,7 +39,8 @@
 ## 4. Écrans
 
 - `/gestion/receptions` : liste, formulaire de création, état vide.
-- Fiche détaillée et édition : différées après validation de la création.
+- `/gestion/receptions/[id]` : fiche détaillée en lecture.
+- Édition : différée après validation de la création.
 - Accès depuis une mission ou une demande : différé.
 - États loading/erreur/succès, 44 px sur mobile.
 

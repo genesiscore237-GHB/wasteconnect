@@ -10,8 +10,8 @@
 > une validation D0. Voir `docs/CHECKLIST-MODULE.md` et
 > `docs/INCIDENTS/2026-11-30-CLIENT-CDC-GAP.md`.
 >
-> Dernière mise à jour : 03/12/2026 (C1 - D0/G0 validés, implémentation de
-> l’espace client en cours).
+> Dernière mise à jour : 03/12/2026 (C1–C4 et première tranche de la réception
+> à destination ; preuves M-FILES et parcours complets restant à livrer).
 >
 > **Recadrages SaaS, territorial et conception approfondie (01/12/2026)** : la
 > vision produit est en cours de validation dans `docs/06-RECADRAGE-SAAS.md`,
@@ -73,18 +73,18 @@
 
 **Preuves C1 exécutées le 03/12/2026** :
 
-- Code `20e59ec` ; `main`, `origin/main`, `preview` et `origin/preview`
-  alignés sur `20e59ec` (qualité + intégration DB + E2E navigateur/axe CI).
+- Code `e6f5e03` ; `main`, `origin/main`, `preview` et `origin/preview`
+  alignés sur `e6f5e03` (qualité + intégration DB + E2E navigateur/axe CI).
 - `pnpm lint` : vert.
 - `pnpm typecheck` : 8 packages verts.
 - `pnpm test` : 96 tests verts, dont 11 contrats `client-app` et 3 contrats collecteurs.
 - `pnpm build` : vert, routes `/espace-client`, `/login/continue` et enfants.
 - `pnpm modules:check` (rôle applicatif non-superuser) : collecteurs
   (création, fiche, catégories/zones, doublon, refus client), missions
-  (éligibilité, affectation, doublon), PWA collecteur (liste, ownership,
-  acceptation, transition), création portail, devis, réclamation, profil,
-  paiement déclaré, activation/déliaison portail, ownership A→B, refus sans
-  liaison et multi-client.
+  (éligibilité, affectation, doublon, réception, unicité), PWA collecteur
+  (liste, ownership, acceptation, transition), création portail, devis,
+  réclamation, profil, paiement déclaré, activation/déliaison portail,
+  ownership A→B, refus sans liaison et multi-client.
 - E2E navigateur complémentaires : acceptation de devis, déclaration de
   paiement et création de signalement vérifiées dans Chrome, sans erreur
   console.
@@ -101,11 +101,17 @@
 - Alertes in-app : lecture filtrée par utilisateur et marquage comme lue testés
   dans `check-requests`.
 - CI GitHub : `quality` + `db-integration` verts sur `main` et `preview`
-  (runs `47164256754` et `47164274829`, commit `20e59ec`). L’E2E navigateur
-  Chrome + axe AA, les tests collecteurs, missions et PWA collecteur sont
-  exécutés en CI.
-- Restent : E2E CI industrialisé, audit de contraste/clavier et états confirmés
-  Missions/Paiements/Réception.
+  (runs `47192797915` et `47192812689`, commit `e6f5e03`). L’E2E navigateur
+  Chrome + axe AA, les tests collecteurs, missions, réception et PWA collecteur
+  sont exécutés en CI.
+- Réception à destination : `pnpm build` expose `/gestion/receptions` et
+  `/gestion/receptions/[id]` ; `check-missions` couvre création, quantité,
+  motif obligatoire, catégories destination, unicité, audit
+  `RECEPTION_CREATED`, validation de mission et refus client.
+- Référentiel destinations : catégories acceptées configurables dans
+  `/gestion/referentiels`, testées par `check-referentials`.
+- Restent : édition de réception, E2E navigateur de réception, preuves binaires
+  M-FILES et états confirmés Paiements.
 
 ## C2 — Collecteurs et prestataires
 
@@ -310,16 +316,16 @@
 | REC-02 | Réception avec réserve / refus motivé | Réf. §7 | FAIT (backend) | motif obligatoire testé ; UI |
 | REC-03 | Quantité reçue séparée | CDC §10.9 | FAIT (MVP) | quantité 9 kg testée |
 | REC-04 | Traçabilité collecte ↔ réception | Réf. §7 | EN COURS | audit + mission `validated` prouvés ; collecte amont à brancher |
-| REC-05 | Catégories acceptées par destination | CDC §10.6 | FAIT (backend) | destination incompatible refusée par `check-missions` ; UI référentiel à ajouter |
+| REC-05 | Catégories acceptées par destination | CDC §10.6 | FAIT (MVP) | configuration dans `/gestion/referentiels` ; destination incompatible refusée |
 | REC-06 | Une réception par mission | D0 REC-06 | FAIT | doublon refusé par `check-missions` |
 | REC-07 | Audit de la réception | Charte M-AUDIT | FAIT (backend) | `RECEPTION_CREATED` vérifié dans `audit_logs` |
 | REC-08 | Collecte distincte de la réception | CDC §7.5 / §14 | EN COURS | pas de collecte implicite ; parcours complet à prouver |
 | REC-09 | Permissions serveur | CDC §17 | FAIT | client refusé ; operations/admin autorisés |
-| REC-10 | Liste et formulaire de réception | D0 REC-10 | EN COURS | build/typecheck ; E2E à ajouter |
+| REC-10 | Liste, formulaire et fiche de réception | D0 REC-10 | EN COURS | `/gestion/receptions` et fiche lecture ; E2E à ajouter |
 
 > **D0/G0** : `docs/modules/reception/00_D0_CADRAGE.md` et
 > `01_G0_PLAN.md` — GO porteur du 03/12/2026. Module `EN COURS` : édition,
-> fiche détaillée, preuves et E2E restent à livrer.
+> preuves et E2E restent à livrer ; la fiche détaillée est en lecture.
 
 ## M07 — Paiements
 

@@ -43,8 +43,10 @@ async function validateDestination(
     .select({ categoryId: destinationCategories.categoryId })
     .from(destinationCategories)
     .where(eq(destinationCategories.destinationId, destination.id));
+  if (accepted.length === 0) {
+    badRequest("Aucune catégorie n’est configurée pour cette destination");
+  }
   if (
-    accepted.length > 0 &&
     !categoryIds.every((categoryId) =>
       accepted.some((row) => row.categoryId === categoryId),
     )

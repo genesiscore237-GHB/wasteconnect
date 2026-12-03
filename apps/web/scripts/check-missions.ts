@@ -273,6 +273,7 @@ async function main() {
       type: "dropoff",
       address: "Zone industrielle test",
       capacityKg: 500,
+      categoryIds: [category.id],
     });
     destinationId = destination.id;
     await withTenant(db, adminAuth.tenant.id, (tx) =>
@@ -304,12 +305,15 @@ async function main() {
       name: "Catégorie non acceptée",
       hazardous: false,
     });
-    await withTenant(db, adminAuth.tenant.id, (tx) =>
-      tx.insert(destinationCategories).values({
+    await withTenant(db, adminAuth.tenant.id, async (tx) => {
+      await tx
+        .delete(destinationCategories)
+        .where(eq(destinationCategories.destinationId, destination.id));
+      await tx.insert(destinationCategories).values({
         destinationId: destination.id,
         categoryId: rejectedCategory.id,
-      }),
-    );
+      });
+    });
     let destinationCategoryRefused = false;
     try {
       await admin.receptions.create({
@@ -329,11 +333,15 @@ async function main() {
       true,
       "Destination incompatible acceptée",
     );
-    await withTenant(db, adminAuth.tenant.id, (tx) =>
-      tx
+    await withTenant(db, adminAuth.tenant.id, async (tx) => {
+      await tx
         .delete(destinationCategories)
-        .where(eq(destinationCategories.destinationId, destination.id)),
-    );
+        .where(eq(destinationCategories.destinationId, destination.id));
+      await tx.insert(destinationCategories).values({
+        destinationId: destination.id,
+        categoryId: category.id,
+      });
+    });
 
     const reception = await admin.receptions.create({
       missionId: mission.id,
