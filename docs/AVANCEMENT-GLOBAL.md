@@ -9,8 +9,8 @@
 | Indicateur | Valeur | Lecture |
 |---|---:|---|
 | **Avancement global pondéré par l’effort** | **≈ 57 %** | Meilleure estimation pour le CDC complet |
-| Taux de lignes de la matrice d’avancement | **≈ 69 %** (125,5 / 183) | Comptage des lignes, non pondéré |
-| Périmètre pilote (socle + clients + demandes/devis + espace client + collecteurs + UX) | **≈ 88 %** | Presque utilisable en pilote fermé |
+| Taux de lignes de la matrice d’avancement | **≈ 68 %** (129,8 / 191) | Comptage des lignes, non pondéré |
+| Périmètre pilote (socle + clients + demandes/devis + espace client + collecteurs + missions back-office + UX) | **≈ 89 %** | Presque utilisable en pilote fermé |
 
 La différence entre 57 % et 69 % s’explique par les modules restants, très
 lourds : Missions (8 exigences), Réception (4), Paiements back-office (6),
@@ -19,10 +19,10 @@ Rapports (5), Administration (6), Sécurité/exploitation (7), Tests de recette
 
 ## 2. Méthode
 
-- Base : 183 lignes suivies dans `PROGRESS.md`.
+- Base : 191 lignes suivies dans `PROGRESS.md`.
 - Score de ligne : `FAIT` = 1 ; `IMPLÉMENTÉ — À AUDITER` = 0,8 ;
   `EN COURS` = 0,45 ; `EN ANALYSE` = 0,1 ; `NON COMMENCÉ`/`BLOQUÉ` = 0.
-- Score global matrice : **125,5 / 183 = 68,6 %**.
+- Score global matrice : **129,8 / 191 = 68,0 %**.
 - Score global pondéré : poids par effort approximatif des modules
   (socle 25 %, clients/demandes 16 %, espace client 12 %, collecteurs 5 %,
   missions/réception 18 %, paiements/réclamations/notifications 12 %, reste 12 %).
@@ -36,7 +36,7 @@ Rapports (5), Administration (6), Sécurité/exploitation (7), Tests de recette
 | Back-office clients / demandes / devis | ≈ 82 % | MVP solide ; annulation complète, photos et certains états restent à faire |
 | Application client CDC §8 | ≈ 97 % | 4 onglets, 5 étapes, devis, aide, profil, paiement déclaré, activation admin ; E2E + axe AA en CI |
 | Collecteurs / prestataires | ≈ 70 % | Profil, catégories/zones, capacité, liste et fiche ; vérification documentaire à faire |
-| Missions / preuves / réception | ≈ 15 % | Affectation back-office + éligibilité ; PWA, exécution et preuves à faire |
+| Missions / preuves / réception | ≈ 22 % | Création/affectation back-office + éligibilité ; PWA, exécution et preuves à faire |
 | Réception / traçabilité matière | ≈ 5 % | Tables, pas de flux livré |
 | Paiements / rapprochement | ≈ 25 % | Déclaration client ; rapprochement, reçus, rémunération à faire |
 | Réclamations back-office | ≈ 25 % | Création client ; affectation/résolution à faire |
