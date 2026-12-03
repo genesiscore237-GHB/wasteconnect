@@ -91,18 +91,19 @@ a {
 }
 
 /* Sonner utilise un gris trop faible sur fond clair dans certains états. */
-[data-sonner-toast][data-styled="true"] {
+[data-sonner-toaster] {
   --normal-text: var(--wc-ink);
   --normal-bg: var(--wc-surface);
   --normal-border: var(--wc-line);
 }
 
-[data-sonner-toast] [data-title] {
+[data-sonner-toast] {
   color: var(--wc-ink) !important;
 }
 
-[data-sonner-toast] [data-description] {
-  color: var(--wc-muted) !important;
+[data-title],
+[data-description] {
+  color: var(--wc-ink) !important;
 }
 
 /* Mouvement orchestré : un seul moment au chargement, pas de révélation
