@@ -119,12 +119,16 @@ jobs:
           AUTH_SECRET: ci-dummy-auth-secret-0123456789abcdef
           NEXT_PUBLIC_APP_URL: http://localhost:3000
           GENESIS_TENANT_CODE: ENT-WASTECONNECT
+          SEED_TENANT_CODE: ENT-WASTECONNECT
           BASE_URL: http://localhost:3000
           TENANT_CODE: ENT-WASTECONNECT
           E2E_EMAIL: admin@wasteconnect.local
           E2E_PASSWORD: TestWasteConnect2026!
+          E2E_CLIENT_EMAIL: e2e-client@wasteconnect.local
+          E2E_CLIENT_PASSWORD: TestClient2026!
         run: |
           trap 'kill "$(cat /tmp/next-e2e.pid)" 2>/dev/null || true' EXIT
+          pnpm --filter @wasteconnect/web seed:e2e-client
           pnpm --filter @wasteconnect/web dev > /tmp/next-e2e.log 2>&1 &
           echo $! > /tmp/next-e2e.pid
           for i in $(seq 1 90); do
@@ -136,6 +140,7 @@ jobs:
           done
           curl -sf http://localhost:3000/api/health > /dev/null
           pnpm auth:e2e
+          pnpm --filter @wasteconnect/web check:e2e-client
       - name: RLS isolation
         env:
           DATABASE_URL: postgres://wasteconnect_app:app@localhost:5432/wasteconnect_test
