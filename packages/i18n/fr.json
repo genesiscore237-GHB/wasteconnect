@@ -1073,5 +1073,93 @@
       "bank_transfer": "Virement",
       "card": "Carte"
     }
+  },
+  "collectorApp": {
+    "meta": {
+      "title": "Espace collecteur — WasteConnect",
+      "description": "Missions affectées, interventions et profil collecteur."
+    },
+    "nav": {
+      "missions": "Missions",
+      "profile": "Profil",
+      "aria": "Navigation de l’espace collecteur"
+    },
+    "header": {
+      "kicker": "Espace collecteur",
+      "logout": "Se déconnecter"
+    },
+    "common": {
+      "loading": "Chargement…",
+      "retry": "Réessayer",
+      "error": "Une erreur est survenue. Réessayez.",
+      "back": "Retour",
+      "empty": "Aucune mission.",
+      "save": "Enregistrer",
+      "cancel": "Annuler",
+      "notLinkedTitle": "Profil collecteur non rattaché",
+      "notLinkedText": "Votre session est active, mais aucun profil collecteur actif n’est rattaché à cet utilisateur. Contactez l’administrateur.",
+      "logout": "Se déconnecter"
+    },
+    "dashboard": {
+      "title": "Mes missions",
+      "subtitle": "Missions affectées par l’exploitation.",
+      "all": "Toutes",
+      "toDo": "À traiter",
+      "active": "En cours",
+      "done": "Terminées",
+      "emptyTitle": "Aucune mission affectée",
+      "emptyText": "Les missions apparaîtront ici après affectation.",
+      "reference": "Référence",
+      "slot": "Créneau",
+      "address": "Lieu",
+      "open": "Ouvrir la mission"
+    },
+    "mission": {
+      "title": "Mission",
+      "back": "Retour aux missions",
+      "reference": "Référence",
+      "status": "Statut",
+      "slot": "Créneau souhaité",
+      "address": "Lieu",
+      "contact": "Contact sur place",
+      "access": "Instructions d’accès",
+      "categories": "Catégories",
+      "quantity": "Quantité estimée",
+      "comment": "Consignes",
+      "assignment": "Affectation",
+      "accept": "Accepter la mission",
+      "refuse": "Refuser la mission",
+      "refuseReason": "Motif du refus",
+      "confirmRefuse": "Confirmer le refus",
+      "start": "Démarrer l’intervention",
+      "onRoute": "Je suis en route",
+      "onSite": "Je suis sur place",
+      "startCollection": "Démarrer la collecte",
+      "collected": "Marquer la collecte réalisée",
+      "partial": "Collecte partielle",
+      "failed": "Signaler un échec",
+      "toVerify": "Transmettre pour vérification",
+      "accepted": "Mission acceptée.",
+      "refused": "Mission refusée.",
+      "updated": "Statut mis à jour.",
+      "error": "L’action n’a pas pu être enregistrée.",
+      "noAction": "Aucune action disponible pour ce statut."
+    },
+    "profile": {
+      "title": "Profil collecteur",
+      "subtitle": "Zones, catégories et vérifications.",
+      "name": "Nom",
+      "email": "E-mail",
+      "availability": "Disponibilité",
+      "documents": "Documents",
+      "documentsValid": "Vérifiés",
+      "documentsInvalid": "À vérifier",
+      "capacity": "Capacité",
+      "categories": "Catégories autorisées",
+      "zones": "Zones autorisées",
+      "noCategories": "Aucune catégorie.",
+      "noZones": "Aucune zone.",
+      "noCapacity": "Non renseignée"
+    }
   }
 }

@@ -1,7 +1,7 @@
 import { and, eq, sql } from "drizzle-orm";
 import { initTRPC, TRPCError } from "@trpc/server";
 import superjson from "superjson";
-import { clients, clientUsers } from "@wasteconnect/db";
+import { clients, clientUsers, collectors } from "@wasteconnect/db";
 import type { Permission } from "@wasteconnect/rbac";
 import { getDb } from "../db";
 import { validateSession } from "../auth/session";
@@ -121,6 +121,42 @@ export const clientPermissionProcedure = (permission: Permission) =>
       throw new TRPCError({
         code: "FORBIDDEN",
         message: `Permission client refusée : ${permission}`,
+      });
+    }
+    return next();
+  });
+
+/**
+ * Procédure PWA collecteur : session + profil `collectors` actif du tenant.
+ * Aucune confiance à un collecteurId fourni par le client.
+ */
+export const collectorProcedure = protectedProcedure.use(async ({ ctx, next }) => {
+  const [collector] = await ctx.db
+    .select({ id: collectors.id })
+    .from(collectors)
+    .where(
+      and(
+        eq(collectors.userId, ctx.user.id),
+        eq(collectors.tenantId, ctx.tenant.id),
+        eq(collectors.active, true),
+      ),
+    )
+    .limit(1);
+  if (!collector) {
+    throw new TRPCError({
+      code: "FORBIDDEN",
+      message: "Aucun profil collecteur actif n’est rattaché à cet utilisateur",
+    });
+  }
+  return next({ ctx: { ...ctx, collectorId: collector.id } });
+});
+
+export const collectorPermissionProcedure = (permission: Permission) =>
+  collectorProcedure.use(({ ctx, next }) => {
+    if (!ctx.permissions.includes(permission)) {
+      throw new TRPCError({
+        code: "FORBIDDEN",
+        message: `Permission collecteur refusée : ${permission}`,
       });
     }
     return next();

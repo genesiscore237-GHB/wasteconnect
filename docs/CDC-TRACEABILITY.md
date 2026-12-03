@@ -143,6 +143,27 @@ prouvées ; PWA collecteur, exécution et preuves restent à livrer.
 
 ---
 
+## Module PWA collecteur
+
+| ID | Exigence | Source | Code / données | Preuve | Statut |
+|---|---|---|---|---|---|
+| PWA-COL-01 | Espace authentifié collecteur | CDC §9.1 | `/espace-collecteur`, `collectorProcedure` | `check-collector-app` | Conforme (MVP) |
+| PWA-COL-02 | Liste des missions du collecteur | CDC §9.2 | `collectorApp.missions.listMine` | `check-collector-app` | Conforme (MVP) |
+| PWA-COL-03 | Détail mission | CDC §9.3 | `collectorApp.missions.byId` | `check-collector-app` ownership | Conforme (MVP) |
+| PWA-COL-04 | Acceptation/refus motivé | CDC §9.3 | `missions.respond` | `check-collector-app` acceptation ; refus UI | Conforme (MVP) |
+| PWA-COL-05 | Progression | CDC §9.3 | `missions.transition` | `check-collector-app` en_route | **Partiel** |
+| PWA-COL-06 | Preuves et réception | CDC §9.4–9.5 | modules M-FILES/M06 non livrés | — | **Non commencé** |
+| PWA-COL-07 | Profil collecteur | CDC §9.1 | `/espace-collecteur/profil` | build/typecheck | Conforme (MVP) |
+| PWA-COL-08 | Confidentialité | CDC §17 | ownership mission | `check-collector-app` | Conforme |
+| PWA-COL-09 | Aucun faux succès | CDC §14 | mutations serveur | revue + intégration | Conforme (socle) |
+| PWA-COL-10 | Accessibilité/i18n | UX | `fr.collectorApp`, 44 px | audit axe à ajouter | **Partiel** |
+
+**Verdict PWA collecteur** : `EN COURS` — authentification, missions,
+acceptation/refus et transitions de base livrées ; preuves, incidents et
+réception restent à faire.
+
+---
+
 ## Modules à venir
 
 | Module | D0 requis | Statut |

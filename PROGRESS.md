@@ -143,6 +143,25 @@
 > GO porteur du 03/12/2026. Module `EN COURS`, affectation back-office livrée ;
 > exécution collecteur et preuves restent à faire.
 
+## C4 — PWA collecteur
+
+| ID | Exigence | Source | Statut | Preuve / note |
+|---|---|---|---|---|
+| PWA-COL-01 | Espace authentifié `/espace-collecteur` | CDC §9.1 | FAIT (MVP) | layout + `collectorProcedure` |
+| PWA-COL-02 | Missions du collecteur uniquement | CDC §9.2–9.3 | FAIT (backend + UI) | `listMine` + ownership |
+| PWA-COL-03 | Détail mission | CDC §9.3 | FAIT (MVP) | lieu, créneau, catégories, consignes |
+| PWA-COL-04 | Acceptation | CDC §9.3 | FAIT (MVP) | test `check-collector-app` |
+| PWA-COL-05 | Refus avec motif | CDC §9.3 | FAIT (MVP) | formulaire + serveur |
+| PWA-COL-06 | Progression | CDC §9.3 | EN COURS | transitions de base ; preuves/réception à faire |
+| PWA-COL-07 | Profil, zones, catégories, capacité | CDC §9.1 | FAIT (MVP) | `/espace-collecteur/profil` |
+| PWA-COL-08 | Confidentialité | CDC §17 | FAIT (MVP) | ownership mission testé |
+| PWA-COL-09 | Pas de faux succès | CDC §14 | FAIT (socle) | statut après réponse serveur |
+| PWA-COL-10 | Accessibilité/i18n | UX | EN COURS | 44 px et i18n ; audit axe à ajouter |
+
+> **D0/G0** : `docs/modules/collector-pwa/00_D0_CADRAGE.md` et
+> `01_G0_PLAN.md` — GO porteur du 03/12/2026. Module `EN COURS` : preuves,
+> réception, incidents et E2E navigateur restent à livrer.
+
 ## P0 — Cadrage et fondations documentaires
 
 | ID | Exigence | Source | Statut | Preuve / note |
@@ -274,9 +293,9 @@
 |---|---|---|---|---|
 | MIS-01 | Planification et création de mission | CDC §5.7 | EN COURS (C3) | Affectation back-office + liste |
 | MIS-02 | Affectation compatible (zone, catégorie, capacité) | Réf. §6 | FAIT (C3) | `evaluateCollectorEligibility` + `check-missions` |
-| MIS-03 | Acceptation / refus par le collecteur | CDC §4.4 | NON COMMENCÉ | PWA collecteur à livrer |
-| MIS-04 | Refus, motif et réaffectation | Réf. §6 | EN COURS (C3) | Motif d’affectation ; réaffectation à faire |
-| MIS-05 | Déroulement d'intervention | CDC §4.7 | NON COMMENCÉ | |
+| MIS-03 | Acceptation / refus par le collecteur | CDC §4.4 | FAIT (MVP, C4) | PWA collecteur + `check-collector-app` |
+| MIS-04 | Refus, motif et réaffectation | Réf. §6 | EN COURS (C3/C4) | Motif de refus ; réaffectation back-office à faire |
+| MIS-05 | Déroulement d'intervention | CDC §4.7 | EN COURS (C4) | Transitions de base ; preuves et réception à faire |
 | MIS-06 | Incidents | CDC §4.9 | NON COMMENCÉ | |
 | MIS-07 | Preuves de collecte | CDC §4.8 | NON COMMENCÉ | |
 | MIS-08 | Collecte partielle / échouée | Réf. §7 | NON COMMENCÉ | |

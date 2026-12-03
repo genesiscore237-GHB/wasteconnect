@@ -3,6 +3,7 @@ import { permissionProcedure, protectedProcedure, publicProcedure, router } from
 import { clientsRouter } from "./routers/clients";
 import { clientRouter } from "./routers/client";
 import { collectorsRouter } from "./routers/collectors";
+import { collectorAppRouter } from "./routers/collector-app";
 import { missionsRouter } from "./routers/missions";
 import { referentialsRouter } from "./routers/referentials";
 import { requestsRouter } from "./routers/requests";
@@ -12,6 +13,7 @@ export const appRouter = router({
   clients: clientsRouter,
   clientApp: clientRouter,
   collectors: collectorsRouter,
+  collectorApp: collectorAppRouter,
   missions: missionsRouter,
   requests: requestsRouter,
   health: router({

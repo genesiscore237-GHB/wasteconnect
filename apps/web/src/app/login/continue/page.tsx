@@ -6,5 +6,8 @@ export const dynamic = "force-dynamic";
 
 export default async function LoginContinuePage() {
   const { roles } = await requireSession();
+  if (roles.includes("collector")) {
+    redirect("/espace-collecteur");
+  }
   redirect(canAccessAnyBackoffice(roles) ? "/gestion" : "/espace-client");
 }

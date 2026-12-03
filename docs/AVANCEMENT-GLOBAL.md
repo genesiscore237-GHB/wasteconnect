@@ -36,7 +36,8 @@ Rapports (5), Administration (6), Sécurité/exploitation (7), Tests de recette
 | Back-office clients / demandes / devis | ≈ 82 % | MVP solide ; annulation complète, photos et certains états restent à faire |
 | Application client CDC §8 | ≈ 97 % | 4 onglets, 5 étapes, devis, aide, profil, paiement déclaré, activation admin ; E2E + axe AA en CI |
 | Collecteurs / prestataires | ≈ 70 % | Profil, catégories/zones, capacité, liste et fiche ; vérification documentaire à faire |
-| Missions / preuves / réception | ≈ 22 % | Création/affectation back-office + éligibilité ; PWA, exécution et preuves à faire |
+| Missions / preuves / réception | ≈ 28 % | Affectation back-office + PWA collecteur (acceptation, transitions de base) ; preuves/réception à faire |
+| PWA collecteur | ≈ 55 % | Liste, détail, acceptation/refus, profil et transitions ; preuves, incidents et réception à faire |
 | Réception / traçabilité matière | ≈ 5 % | Tables, pas de flux livré |
 | Paiements / rapprochement | ≈ 25 % | Déclaration client ; rapprochement, reçus, rémunération à faire |
 | Réclamations back-office | ≈ 25 % | Création client ; affectation/résolution à faire |

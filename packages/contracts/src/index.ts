@@ -362,6 +362,17 @@ export const missionAssignSchema = z.object({
   notes: z.string().trim().max(1000).optional(),
 });
 
+export const collectorMissionDecisionSchema = z.object({
+  missionId: z.string().uuid(),
+  decision: z.enum(["accepted", "refused"]),
+  reason: z.string().trim().max(1000).optional(),
+});
+
+export const collectorMissionTransitionSchema = z.object({
+  missionId: z.string().uuid(),
+  to: z.enum(MISSION_STATUSES),
+});
+
 export const collectionResultSchema = z.object({
   missionId: z.string().uuid(),
   result: z.enum(COLLECTION_RESULTS),
@@ -414,6 +425,12 @@ export type RequestTransitionInput = z.infer<typeof requestTransitionSchema>;
 export type QuoteCreateInput = z.infer<typeof quoteCreateSchema>;
 export type QuoteDecisionInput = z.infer<typeof quoteDecisionSchema>;
 export type MissionAssignInput = z.infer<typeof missionAssignSchema>;
+export type CollectorMissionDecisionInput = z.infer<
+  typeof collectorMissionDecisionSchema
+>;
+export type CollectorMissionTransitionInput = z.infer<
+  typeof collectorMissionTransitionSchema
+>;
 export type CollectionResultInput = z.infer<typeof collectionResultSchema>;
 export type ReceptionInput = z.infer<typeof receptionSchema>;
 export type PaymentDeclareInput = z.infer<typeof paymentDeclareSchema>;
