@@ -242,6 +242,17 @@ Suite à l'écart CDC du module Clients, mise en place d'un processus obligatoir
 - Preuves : lint/typecheck/test/build verts, `curl /` 200, `/login` 200,
   `/gestion` anonyme 307.
 
+## [C1] — 03/12/2026 — D0/G0 de l’application mobile client
+
+- D0 proposé pour le flux client CDC §8 : accueil, demande en 5 étapes,
+  suivi, proposition, historique, assistance, profil et lieux.
+- G0 proposé : route `/espace-client`, `clientProcedure`, contrôle
+  d’appartenance `client_users`, RLS, service de création partagé, table
+  d’historique des statuts, API et tests.
+- Périmètre distinct du prototype marketplace `/app`.
+- **Aucun code client implémenté** : validation D0/G0 du porteur requise.
+- Questions Q-046→Q-053 ouvertes.
+
 ## [S0.9] — 03/12/2026 — I18n des données de démonstration
 
 - Les données de `lib/demo.ts` sont déplacées dans `fr.app.demo` :

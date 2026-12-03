@@ -464,5 +464,7 @@ Le statut correct reste :
 - **Aucun module CDC `FAIT`**
 - **Aucune revendication « sans faille »**
 
-La prochaine action n’est pas d’ajouter un écran. C’est de traiter l’i18n,
-puis le flux client CDC §8 avec son D0/G0, ses guards et ses preuves.
+La prochaine action n’est plus d’ajouter un écran. L’i18n S0.3/S0.4 est
+externalisée ; le **D0/G0 de l’application client CDC** est proposé dans
+`docs/modules/client-app/` et attend la validation du porteur (Q-046→Q-053)
+avant tout code.

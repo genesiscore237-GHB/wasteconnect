@@ -58,6 +58,14 @@
 | Q-043 | 02/12/2026 | 4 onglets client CDC ou 5 onglets marketplace | 4 onglets CDC / 5 onglets marketplace / hybride | 5 onglets pour le prototype marketplace, avec D0 distinct ; ne pas confondre avec le flux client CDC | **5 onglets prototype + 4 onglets CDC cible ; ADR-020** |
 | Q-044 | 02/12/2026 | Priorité de l'internationalisation `M-I18N` | Créer `packages/i18n` maintenant / reporter | Maintenant : invariant AGENTS, aucun texte en dur | **Package créé ; landing, UI `/app` et données de démo externalisées le 03/12/2026 ; pages back-office/login encore à migrer** |
 | Q-045 | 02/12/2026 | Canal de contact public | Attendre une adresse validée / formulaire dédié / ne pas publier | Attendre une adresse validée ; ne pas inventer | |
+| Q-046 | 03/12/2026 | Un utilisateur client peut-il être lié à plusieurs clients ? | Mono-client / multi-client | Mono-client au pilote, contrainte de données | |
+| Q-047 | 03/12/2026 | Comment un client obtient-il son compte ? | Auto-inscription / invitation / activation admin | Invitation ou activation admin au pilote | |
+| Q-048 | 03/12/2026 | Les photos de demande sont-elles requises au MVP ? | Oui / non | Non, conformément à Q-033 ; preuves de collecte prioritaires | |
+| Q-049 | 03/12/2026 | Le créneau est-il une préférence ou une confirmation ? | Préférence / confirmation | Préférence explicite, confirmation après affectation | |
+| Q-050 | 03/12/2026 | Une demande peut-elle avoir plusieurs devis ? | Un devis courant / plusieurs | Un devis courant au MVP | |
+| Q-051 | 03/12/2026 | Le client peut-il déclarer un paiement ? | Oui, état déclaré / non | Oui, état déclaré sans confirmation automatique | |
+| Q-052 | 03/12/2026 | L’assistance est-elle une réclamation complète ou un contact simple ? | Réclamation / contact | Réclamation simple si le module est livré | |
+| Q-053 | 03/12/2026 | Quelle route pour l’application client ? | `/espace-client` / `/app` | `/espace-client`, distincte du prototype marketplace | |
 
 ## 3. Points bloquants avant production
 

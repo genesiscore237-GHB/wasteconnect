@@ -10,7 +10,7 @@
 > une validation D0. Voir `docs/CHECKLIST-MODULE.md` et
 > `docs/INCIDENTS/2026-11-30-CLIENT-CDC-GAP.md`.
 >
-> Dernière mise à jour : 03/12/2026 (S0.9 — i18n des données de démo).
+> Dernière mise à jour : 03/12/2026 (C1 — D0/G0 application client proposés).
 >
 > **Recadrages SaaS, territorial et conception approfondie (01/12/2026)** : la
 > vision produit est en cours de validation dans `docs/06-RECADRAGE-SAAS.md`,
@@ -48,6 +48,17 @@
 > direction dans `ADR-020`/`03`. Restent ouverts : i18n des pages legacy,
 > audit AA complet, backend/guards/RLS et assets définitifs. Les modules
 > SaaS/territoriaux ne sont pas démarrés.
+
+## C1 — Application mobile client (CDC §8)
+
+| ID | Exigence | Source | Statut | Preuve / note |
+|---|---|---|---|---|
+| C1-01 | D0 application client | CDC §8.1–8.5, UX §4 | EN ANALYSE (D0) | `docs/modules/client-app/00_D0_CADRAGE.md` ; validation porteur requise |
+| C1-02 | G0 application client | Checklist §2 | EN ANALYSE (D0) | `docs/modules/client-app/01_G0_PLAN.md` ; après validation D0 |
+| C1-03 | Validation porteur D0/G0 | Porte D0/G0 | BLOQUÉ | En attente des décisions Q-046→Q-053 |
+
+> **Règle** : aucun code de l’application client avant validation explicite
+> du D0 puis du G0. Le prototype marketplace `/app` reste distinct.
 
 ## P0 — Cadrage et fondations documentaires
 

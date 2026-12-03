@@ -72,6 +72,7 @@ RLS des tables de liaison conformes (P1d.4, preuve `docs/VALIDATION-DB-2026-12-0
 
 | Module | D0 requis | Statut |
 |---|---|---|
+| Application mobile client | `docs/modules/client-app/00_D0_CADRAGE.md` | **D0/G0 proposés — validation porteur requise** |
 | Collecteurs & prestataires | `docs/modules/collectors/00_D0_CADRAGE.md` | Non commencé |
 | Missions & affectations | `docs/modules/missions/00_D0_CADRAGE.md` | Non commencé |
 | Preuves & réception | `docs/modules/reception/00_D0_CADRAGE.md` | Non commencé |
