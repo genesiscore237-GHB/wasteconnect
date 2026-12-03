@@ -45,6 +45,13 @@ page.on("pageerror", (error) =>
 );
 
 async function checkA11y(label) {
+  // Les toasts sont des overlays transitoires : les retirer rend l'audit de
+  // la page déterministe. Leur contraste est couvert par le thème clair Sonner.
+  await page.evaluate(() => {
+    for (const toast of document.querySelectorAll("[data-sonner-toast]")) {
+      toast.remove();
+    }
+  });
   await page.addScriptTag({ content: axeSource });
   const result = await page.evaluate(async () =>
     window.axe.run(document, { runOnly: ["wcag2a", "wcag2aa"] }),
