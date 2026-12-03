@@ -90,6 +90,21 @@ a {
   outline-offset: 2px;
 }
 
+/* Sonner utilise un gris trop faible sur fond clair dans certains états. */
+[data-sonner-toast][data-styled="true"] {
+  --normal-text: var(--wc-ink);
+  --normal-bg: var(--wc-surface);
+  --normal-border: var(--wc-line);
+}
+
+[data-sonner-toast][data-styled="true"] [data-title] {
+  color: var(--wc-ink);
+}
+
+[data-sonner-toast][data-styled="true"] [data-description] {
+  color: var(--wc-muted);
+}
+
 /* Mouvement orchestré : un seul moment au chargement, pas de révélation
  * répétée section par section. Les propriétés animées sont opacity/transform
  * ou stroke-dashoffset (peinture), pas de recalcul de layout. */
