@@ -505,17 +505,21 @@ export const clientsRouter = router({
             and(eq(roles.tenantId, ctx.tenant.id), eq(roles.code, "client")),
           )
           .limit(1);
+        if (!clientRole) {
+          throw new TRPCError({
+            code: "INTERNAL_SERVER_ERROR",
+            message: "Rôle client absent du tenant",
+          });
+        }
 
         await ctx.db.insert(clientUsers).values({
           userId: user.id,
           clientId: client.id,
         });
-        if (clientRole) {
-          await ctx.db
-            .insert(userRoles)
-            .values({ userId: user.id, roleId: clientRole.id })
-            .onConflictDoNothing();
-        }
+        await ctx.db
+          .insert(userRoles)
+          .values({ userId: user.id, roleId: clientRole.id })
+          .onConflictDoNothing();
 
         await writeAudit(ctx.db, {
           tenantId: ctx.tenant.id,
