@@ -73,9 +73,9 @@
 
 **Preuves C1 exécutées le 03/12/2026** :
 
-- Code `13dcae7` ; `main`, `origin/main`, `preview` et `origin/preview`
-  alignés sur `13dcae7` (qualité + intégration DB + migration 0006 + E2E
-  navigateur/axe CI).
+- Code `13dcae7`, documentation `06f83cb` ; `main`, `origin/main`, `preview`
+  et `origin/preview` alignés sur `06f83cb` (qualité + intégration DB +
+  migration 0006 + E2E navigateur/axe CI).
 - `pnpm lint` : vert.
 - `pnpm typecheck` : 8 packages verts.
 - `pnpm test` : 101 tests verts, dont 11 contrats `client-app`, 3 contrats
