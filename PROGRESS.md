@@ -73,18 +73,19 @@
 
 **Preuves C1 exécutées le 03/12/2026** :
 
-- Code `570b1ee` ; `main`, `origin/main`, `preview` et `origin/preview`
-  alignés sur `570b1ee` (qualité + intégration DB + E2E navigateur/axe CI).
+- Code `4c146f5` ; `main`, `origin/main`, `preview` et `origin/preview`
+  alignés sur `4c146f5` (qualité + intégration DB + E2E navigateur/axe CI).
 - `pnpm lint` : vert.
 - `pnpm typecheck` : 8 packages verts.
-- `pnpm test` : 96 tests verts, dont 11 contrats `client-app` et 3 contrats collecteurs.
+- `pnpm test` : 97 tests verts, dont 11 contrats `client-app`, 3 contrats
+  collecteurs et la matrice RBAC paiements.
 - `pnpm build` : vert, routes `/espace-client`, `/login/continue` et enfants.
 - `pnpm modules:check` (rôle applicatif non-superuser) : collecteurs
   (création, fiche, catégories/zones, doublon, refus client), missions
   (éligibilité, affectation, doublon, réception, unicité), PWA collecteur
   (liste, ownership, acceptation, transition), création portail, devis,
-  réclamation, profil, paiement déclaré, activation/déliaison portail,
-  ownership A→B, refus sans liaison et multi-client.
+  réclamation, profil, paiement déclaré/rapproché, activation/déliaison
+  portail, ownership A→B, refus sans liaison et multi-client.
 - E2E navigateur complémentaires : acceptation de devis, déclaration de
   paiement et création de signalement vérifiées dans Chrome, sans erreur
   console.
@@ -101,9 +102,9 @@
 - Alertes in-app : lecture filtrée par utilisateur et marquage comme lue testés
   dans `check-requests`.
 - CI GitHub : `quality` + `db-integration` verts sur `main` et `preview`
-  (runs `47206945781` et `47206883810`, commit `570b1ee`). L’E2E navigateur
-  Chrome + axe AA, les tests collecteurs, missions, réception et PWA collecteur
-  sont exécutés en CI.
+  (runs `47209975965` et `47209986235`, commit `4c146f5`). L’E2E navigateur
+  Chrome + axe AA, les tests collecteurs, missions, réception, paiements et PWA
+  collecteur sont exécutés en CI.
 - Réception à destination : `pnpm build` expose `/gestion/receptions` et
   `/gestion/receptions/[id]` ; `check-missions` couvre création, quantité,
   motif obligatoire, catégories destination, unicité, audit
@@ -113,7 +114,11 @@
   toast, liste et fiche ; fixture `seed-reception-e2e.ts`.
 - Référentiel destinations : catégories acceptées configurables dans
   `/gestion/referentiels`, testées par `check-referentials`.
-- Restent : preuves binaires M-FILES et états confirmés Paiements.
+- Paiements : `check-requests` couvre déclaration client, liste back-office,
+  rapprochement manuel, double rapprochement refusé, audit
+  `PAYMENT_RECONCILED` et retour du statut au client.
+- Restent : preuves binaires M-FILES, paiements partiels/rejetés, reçus,
+  exports et rémunération.
 
 ## C2 — Collecteurs et prestataires
 
