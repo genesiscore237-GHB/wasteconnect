@@ -103,6 +103,27 @@
 - Restent : E2E CI industrialisé, audit de contraste/clavier et états confirmés
   Missions/Paiements/Réception.
 
+## C2 — Collecteurs et prestataires
+
+| ID | Exigence | Source | Statut | Preuve / note |
+|---|---|---|---|---|
+| COL-01 | Fiche liée à un utilisateur existant | CDC §5.2, §10.5 | FAIT (backend + liste) | `collectors.create`, recherche e-mail, rôle collector |
+| COL-02 | Activation / suspension | CDC §10.5 | FAIT (MVP) | `collectors.update` + fiche détail |
+| COL-03 | Catégories acceptées actives | CDC §5.2 | FAIT (backend) | validation `collectorCategories` |
+| COL-04 | Zones actives | CDC §5.2 | FAIT (backend) | validation `collectorZones` |
+| COL-05 | Capacité kg | CDC §10.5 | FAIT (backend) | schéma Zod + colonne |
+| COL-06 | Disponibilité contrôlée | CDC §10.5 | FAIT (backend) | `available/unavailable/busy` |
+| COL-07 | Documents vérifiés | CDC §10.5 | EN COURS | champ + audit ; vérification documentaire à faire |
+| COL-08 | Liste, recherche, filtres | CDC §10.5 | FAIT (MVP) | `/gestion/collecteurs` |
+| COL-09 | Historique des missions | CDC §10.5 | FAIT (MVP) | fiche détail + `collectors.byId` |
+| COL-10 | Permissions back-office | CDC §10.5 | FAIT | `collectors.read/write`, refus client testé |
+| COL-11 | Audit des mutations | Charte M-AUDIT | FAIT | `COLLECTOR_CREATED/UPDATED` |
+| COL-12 | Statut serveur, pas de faux profil | CDC §10.5 | FAIT (socle) | statuts lus en base |
+
+> **D0/G0** : `docs/modules/collectors/00_D0_CADRAGE.md` et
+> `01_G0_PLAN.md` — GO porteur du 03/12/2026. Module `EN COURS`, fiche détail
+> et vérification documentaire à finaliser.
+
 ## P0 — Cadrage et fondations documentaires
 
 | ID | Exigence | Source | Statut | Preuve / note |
@@ -199,7 +220,7 @@
 | REF-01 | Catégories de déchets activables | CDC §5.15 | FAIT | CRUD + UI + audit + test `modules:check` |
 | REF-02 | Zones de service | CDC §5.15 | FAIT | CRUD + UI + audit |
 | REF-03 | Points de dépôt et destinations | CDC §5.11 | FAIT (socle) | CRUD + UI ; liaison catégories↔destinations à compléter |
-| REF-04 | Collecteurs et prestataires | CDC §5.10 | NON COMMENCÉ | |
+| REF-04 | Collecteurs et prestataires | CDC §5.10 | EN COURS (C2) | Profil, catégories/zones, capacité, liste et API ; fiche détail à finaliser |
 | REF-05 | Tarifs et conditions | CDC §5.6 | NON COMMENCÉ | |
 | REF-06 | Paramètres système + historique | Charte M-PARAMS | NON COMMENCÉ | |
 

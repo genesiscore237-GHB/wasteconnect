@@ -102,6 +102,27 @@ Le module ne peut pas être déclaré `FAIT`.
 
 ---
 
+## Module Collecteurs et prestataires
+
+| ID | Exigence | Source | Code / données | Preuve | Statut |
+|---|---|---|---|---|---|
+| COL-CDC-01 | Profil lié à un utilisateur existant | CDC §5.2 / §10.5 | `collectors.user_id`, `users` | `check-collectors` création + doublon | Conforme |
+| COL-CDC-02 | Catégories acceptées | CDC §5.2 | `collector_categories` | `check-collectors` catégorie invalide refusée | Conforme |
+| COL-CDC-03 | Zones | CDC §5.2 | `collector_zones` | `check-collectors` | Conforme |
+| COL-CDC-04 | Capacité | CDC §5.2 / §10.5 | `collectors.capacity_kg` | contrats Zod + intégration | Conforme |
+| COL-CDC-05 | Disponibilité | CDC §10.5 | `collectors.availability` | contrats Zod | Conforme |
+| COL-CDC-06 | Documents vérifiés | CDC §10.5 | `collectors.documents_valid` | champ serveur ; vérification documentaire à faire | **Partiel** |
+| COL-CDC-07 | Activation/suspension | CDC §10.5 | `collectors.active`, `collectors.update` | intégration + fiche détail | Conforme (MVP) |
+| COL-CDC-08 | Fiche + historique missions | CDC §10.5 | `collectors.byId` | intégration + fiche détail | Conforme (MVP) |
+| COL-CDC-09 | Permissions serveur | CDC §10.5 | `collectors.read/write` | `check-collectors` refus client | Conforme |
+| COL-CDC-10 | Audit | Charte M-AUDIT | `COLLECTOR_CREATED/UPDATED` | `check-collectors` / audit | Conforme |
+| COL-CDC-11 | Pas de suppression physique | AGENTS | `active=false` | revue de code | Conforme (socle) |
+
+**Verdict Collecteurs** : `EN COURS` — backend, liste et création livrés ; fiche
+détail, édition UI et vérification documentaire à finaliser.
+
+---
+
 ## Modules à venir
 
 | Module | D0 requis | Statut |

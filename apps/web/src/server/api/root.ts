@@ -2,6 +2,7 @@ import { ROLE_LABELS } from "@wasteconnect/rbac";
 import { permissionProcedure, protectedProcedure, publicProcedure, router } from "./trpc";
 import { clientsRouter } from "./routers/clients";
 import { clientRouter } from "./routers/client";
+import { collectorsRouter } from "./routers/collectors";
 import { referentialsRouter } from "./routers/referentials";
 import { requestsRouter } from "./routers/requests";
 
@@ -9,6 +10,7 @@ export const appRouter = router({
   referentials: referentialsRouter,
   clients: clientsRouter,
   clientApp: clientRouter,
+  collectors: collectorsRouter,
   requests: requestsRouter,
   health: router({
     ping: publicProcedure.query(() => ({

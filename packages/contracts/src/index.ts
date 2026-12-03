@@ -41,6 +41,22 @@ export const REQUEST_STATUS_LABELS: Record<RequestStatus, string> = {
   closed: "Clôturée",
 };
 
+export const COLLECTOR_AVAILABILITY = [
+  "available",
+  "unavailable",
+  "busy",
+] as const;
+export type CollectorAvailability = (typeof COLLECTOR_AVAILABILITY)[number];
+
+export const COLLECTOR_AVAILABILITY_LABELS: Record<
+  CollectorAvailability,
+  string
+> = {
+  available: "Disponible",
+  unavailable: "Indisponible",
+  busy: "En intervention",
+};
+
 export const MISSION_STATUSES = [
   "to_assign",
   "assigned",
@@ -220,6 +236,25 @@ export const clientUpdateSchema = z.object({
 });
 
 /** Champs de profil qu’un client peut modifier lui-même (pas le type ni le nom). */
+export const collectorCreateSchema = z.object({
+  email: z.string().trim().email("E-mail invalide").max(254),
+  capacityKg: z.number().positive("Capacité positive requise").optional(),
+  availability: z.enum(COLLECTOR_AVAILABILITY).default("available"),
+  documentsValid: z.boolean().default(false),
+  categoryIds: z.array(z.string().uuid()).default([]),
+  zoneIds: z.array(z.string().uuid()).default([]),
+});
+
+export const collectorUpdateSchema = z.object({
+  id: z.string().uuid(),
+  capacityKg: z.number().positive("Capacité positive requise").optional(),
+  availability: z.enum(COLLECTOR_AVAILABILITY),
+  documentsValid: z.boolean(),
+  active: z.boolean(),
+  categoryIds: z.array(z.string().uuid()).default([]),
+  zoneIds: z.array(z.string().uuid()).default([]),
+});
+
 export const clientPortalLinkSchema = z.object({
   clientId: z.string().uuid(),
   email: z.string().trim().email("E-mail invalide").max(254),
@@ -356,6 +391,8 @@ export type ClientUpdateInput = z.infer<typeof clientUpdateSchema>;
 export type ClientProfileUpdateInput = z.infer<
   typeof clientProfileUpdateSchema
 >;
+export type CollectorCreateInput = z.infer<typeof collectorCreateSchema>;
+export type CollectorUpdateInput = z.infer<typeof collectorUpdateSchema>;
 export type ClientPortalLinkInput = z.infer<typeof clientPortalLinkSchema>;
 export type ClientPortalUnlinkInput = z.infer<
   typeof clientPortalUnlinkSchema
