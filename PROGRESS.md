@@ -73,7 +73,7 @@
 
 **Preuves C1 exécutées le 03/12/2026** :
 
-- Commit `3a3b26e` ; `main`, `origin/main`, `preview` et `origin/preview`
+- Commit `80ebc81` ; `main`, `origin/main`, `preview` et `origin/preview`
   alignés sur ce SHA.
 - `pnpm lint` : vert.
 - `pnpm typecheck` : 8 packages verts.
@@ -94,7 +94,7 @@
   déclaré ; **0 débordement horizontal**, **0 cible < 44 px**, aucune erreur
   console.
 - CI GitHub : `quality` + `db-integration` verts sur `main` et `preview`
-  (runs `47077362721` et `47077374910`) avant la dernière vague.
+  (runs `47092692289` et `47092761589`, commit `80ebc81`).
 - Restent : E2E CI industrialisé, audit de contraste/clavier et états confirmés
   Missions/Paiements/Réception.
 
