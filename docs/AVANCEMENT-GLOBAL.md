@@ -8,8 +8,8 @@
 
 | Indicateur | Valeur | Lecture |
 |---|---:|---|
-| **Avancement global pondéré par l’effort** | **≈ 57 %** | Meilleure estimation pour le CDC complet |
-| Taux de lignes de la matrice d’avancement | **≈ 68 %** (129,8 / 191) | Comptage des lignes, non pondéré |
+| **Avancement global pondéré par l’effort** | **≈ 58 %** | Meilleure estimation pour le CDC complet |
+| Taux de lignes de la matrice d’avancement | **≈ 70 %** (140,1 / 201) | Comptage des lignes, non pondéré |
 | Périmètre pilote (socle + clients + demandes/devis + espace client + collecteurs + missions back-office + UX) | **≈ 89 %** | Presque utilisable en pilote fermé |
 
 La différence entre 57 % et 69 % s’explique par les modules restants, très
@@ -19,10 +19,10 @@ Rapports (5), Administration (6), Sécurité/exploitation (7), Tests de recette
 
 ## 2. Méthode
 
-- Base : 191 lignes suivies dans `PROGRESS.md`.
+- Base : 201 lignes suivies dans `PROGRESS.md`.
 - Score de ligne : `FAIT` = 1 ; `IMPLÉMENTÉ — À AUDITER` = 0,8 ;
   `EN COURS` = 0,45 ; `EN ANALYSE` = 0,1 ; `NON COMMENCÉ`/`BLOQUÉ` = 0.
-- Score global matrice : **129,8 / 191 = 68,0 %**.
+- Score global matrice : **140,1 / 201 = 69,7 %**.
 - Score global pondéré : poids par effort approximatif des modules
   (socle 25 %, clients/demandes 16 %, espace client 12 %, collecteurs 5 %,
   missions/réception 18 %, paiements/réclamations/notifications 12 %, reste 12 %).

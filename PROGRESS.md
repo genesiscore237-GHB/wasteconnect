@@ -73,17 +73,18 @@
 
 **Preuves C1 exécutées le 03/12/2026** :
 
-- Code `2312cb4` ; `main`, `origin/main`, `preview` et `origin/preview`
-  alignés sur `2312cb4` (qualité + intégration DB + E2E navigateur/axe CI).
+- Code `20e59ec` ; `main`, `origin/main`, `preview` et `origin/preview`
+  alignés sur `20e59ec` (qualité + intégration DB + E2E navigateur/axe CI).
 - `pnpm lint` : vert.
 - `pnpm typecheck` : 8 packages verts.
 - `pnpm test` : 96 tests verts, dont 11 contrats `client-app` et 3 contrats collecteurs.
 - `pnpm build` : vert, routes `/espace-client`, `/login/continue` et enfants.
 - `pnpm modules:check` (rôle applicatif non-superuser) : collecteurs
   (création, fiche, catégories/zones, doublon, refus client), missions
-  (éligibilité, affectation, doublon), création portail, devis, réclamation,
-  profil, paiement déclaré, activation/déliaison portail, ownership A→B,
-  refus sans liaison et multi-client.
+  (éligibilité, affectation, doublon), PWA collecteur (liste, ownership,
+  acceptation, transition), création portail, devis, réclamation, profil,
+  paiement déclaré, activation/déliaison portail, ownership A→B, refus sans
+  liaison et multi-client.
 - E2E navigateur complémentaires : acceptation de devis, déclaration de
   paiement et création de signalement vérifiées dans Chrome, sans erreur
   console.
@@ -100,8 +101,9 @@
 - Alertes in-app : lecture filtrée par utilisateur et marquage comme lue testés
   dans `check-requests`.
 - CI GitHub : `quality` + `db-integration` verts sur `main` et `preview`
-  (runs `47157179357` et `47156196793`, commit `2312cb4`). L’E2E navigateur
-  Chrome + axe AA, les tests collecteurs et missions sont exécutés en CI.
+  (runs `47164256754` et `47164274829`, commit `20e59ec`). L’E2E navigateur
+  Chrome + axe AA, les tests collecteurs, missions et PWA collecteur sont
+  exécutés en CI.
 - Restent : E2E CI industrialisé, audit de contraste/clavier et états confirmés
   Missions/Paiements/Réception.
 
