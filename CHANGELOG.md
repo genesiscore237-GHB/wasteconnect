@@ -242,6 +242,16 @@ Suite à l'écart CDC du module Clients, mise en place d'un processus obligatoir
 - Preuves : lint/typecheck/test/build verts, `curl /` 200, `/login` 200,
   `/gestion` anonyme 307.
 
+## [S0.9] — 03/12/2026 — I18n des données de démonstration
+
+- Les données de `lib/demo.ts` sont déplacées dans `fr.app.demo` :
+  utilisateur, annonces, collecteurs, conversations, opérations.
+- `lib/demo.ts` ne conserve que les types, les IDs, les métadonnées visuelles
+  et les casts de données.
+- La landing, l’UI `/app` et les données de démonstration sont désormais
+  externalisées.
+- Les pages back-office/login restent à migrer ; hors périmètre S0.3/S0.4.
+
 ## [S0.8] — 03/12/2026 — I18n de l’UI du prototype `/app`
 
 - Tous les libellés d’interface du prototype `/app` passent par
@@ -363,12 +373,12 @@ Suite à l'écart CDC du module Clients, mise en place d'un processus obligatoir
   tables de liaison (P1d.4).
 - **Processus CDC-first** : D0 + matrice de traçabilité + checklist obligatoires
   pour chaque module.
-- **S0.1→S0.8** : page publique, design system, prototype d'onboarding,
+- **S0.1→S0.9** : page publique, design system, prototype d'onboarding,
   prototype mobile marketplace et landing alignée planches 1-3. Les corrections
   S0.6 ont retiré les chiffres de la landing, ajouté la section Territoire et
-  créé les D0/G0 du prototype `/app`. S0.7/S0.8 ajoutent `packages/i18n`,
-  externalisent la landing et l’UI `/app`, et branchent `sonner`. L'audit S0-09
-  suit les écarts restants (données de démo i18n, CDC client, AA, backend).
+  créé les D0/G0 du prototype `/app`. S0.7→S0.9 ajoutent `packages/i18n`,
+  externalisent la landing, l’UI et les données `/app`, et branchent `sonner`.
+  L'audit S0-09 suit les écarts restants (CDC client, AA, backend).
 - Prochaine étape : **Sprint 0.2 — D0 comptes/organisations/activités**, avant
   les modules territoriaux et les opérations avancées.
 

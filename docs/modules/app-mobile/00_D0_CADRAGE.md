@@ -121,8 +121,8 @@ Le prototype doit permettre de :
 - La carte est illustrative.
 - Les photos sont remplacées par des visuels locaux.
 - Aucun test sur appareil physique.
-- L’UI du prototype est externalisée dans `packages/i18n` ; les données de
-  démonstration (`lib/demo.ts`) restent à migrer.
+- L’UI et les données de démonstration sont externalisées dans
+  `packages/i18n`.
 
 ---
 

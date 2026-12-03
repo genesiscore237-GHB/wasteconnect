@@ -204,8 +204,8 @@ les grands blocs 24 px.
 - Photographies/illustrations réelles : à fournir ou à produire ; les
   placeholders actuels ne sont pas des assets de production.
 - Canal de contact public : à publier à l'ouverture du pilote.
-- Externalisation des textes : `packages/i18n` créé, landing `/` et UI
-  `/app` externalisées ; les données de démonstration restent à migrer.
+- Externalisation des textes : `packages/i18n` créé, landing, UI `/app` et
+  données de démonstration externalisées ; pages back-office/login à migrer.
 - Mode sombre : non prioritaire.
 - Déclinaison par espace : à étudier sans multiplier les identités.
 - Tests sur appareils Android modestes réels.

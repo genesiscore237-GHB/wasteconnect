@@ -410,7 +410,7 @@ modules CDC :
 | P0-03 G0 `/app` | **Fait** : `docs/modules/app-mobile/01_G0_PLAN.md` |
 | P0-04 spécification / ADR design | **Fait** : ADR-020 + `03` §17 aligné |
 | P0-05 4 vs 5 onglets | **Fait** : prototype marketplace à 5 onglets, CDC client à 4 onglets |
-| P0-06 i18n | **Partiel** : `packages/i18n` créé, landing `/` et UI `/app` externalisées ; données de démonstration encore à migrer |
+| P0-06 i18n | **Conforme pour S0.3/S0.4** : `packages/i18n` créé, landing, UI `/app` et données de démo externalisées ; pages back-office/login hors périmètre encore à migrer |
 | P0-07 traçabilité | **Partiel** : bloc S0 ajouté dans `CDC-TRACEABILITY.md`, pas de conformité CDC |
 | P0-08 G0 public-site | **Fait** : `MobileNav`, `/app`, absence de chiffres documentés |
 | P0-09 territoire/matching | **Fait** : section `#territoire` |
@@ -427,8 +427,9 @@ modules CDC :
 
 ### Ce qui reste bloquant
 
-- **i18n** : `packages/i18n` existe, la landing et l’UI `/app` sont
-  externalisées ; les données de démonstration restent dans `lib/demo.ts`.
+- **i18n** : `packages/i18n` existe, la landing, l’UI `/app` et les données de
+  démonstration sont externalisées ; les pages back-office/login restent hors
+  périmètre S0.3/S0.4 et doivent être migrées séparément.
 - **Application client CDC §8** : non implémentée ; `/app` est un prototype
   marketplace distinct.
 - **Backend, guards et RLS** : absents sur les parcours de démonstration.

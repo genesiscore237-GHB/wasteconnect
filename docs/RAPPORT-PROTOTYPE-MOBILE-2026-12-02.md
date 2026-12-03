@@ -144,8 +144,8 @@ Captures complémentaires :
    sont pas implémentés.
 8. **Tests matériels** : audit via Chrome headless/CDP uniquement ; pas de test
    sur Android réel.
-9. **I18n** : l’UI est externalisée dans `packages/i18n` ; les données de
-   démonstration de `lib/demo.ts` restent à migrer.
+9. **I18n** : l’UI et les données de démonstration sont externalisées dans
+   `packages/i18n` ; les pages back-office/login restent à migrer.
 
 ---
 
