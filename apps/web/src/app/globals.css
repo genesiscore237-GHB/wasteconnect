@@ -97,12 +97,12 @@ a {
   --normal-border: var(--wc-line);
 }
 
-[data-sonner-toast][data-styled="true"] [data-title] {
-  color: var(--wc-ink);
+[data-sonner-toast] [data-title] {
+  color: var(--wc-ink) !important;
 }
 
-[data-sonner-toast][data-styled="true"] [data-description] {
-  color: var(--wc-muted);
+[data-sonner-toast] [data-description] {
+  color: var(--wc-muted) !important;
 }
 
 /* Mouvement orchestré : un seul moment au chargement, pas de révélation

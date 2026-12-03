@@ -11,6 +11,7 @@ export function Toaster({
 }) {
   return (
     <SonnerToaster
+      theme="light"
       richColors={richColors}
       position="top-right"
       closeButton={closeButton}

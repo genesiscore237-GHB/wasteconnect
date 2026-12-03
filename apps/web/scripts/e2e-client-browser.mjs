@@ -34,6 +34,7 @@ const page = await browser.newPage({
   deviceScaleFactor: 1,
   isMobile: true,
   hasTouch: true,
+  colorScheme: "light",
 });
 const consoleErrors = [];
 page.on("console", (message) => {
