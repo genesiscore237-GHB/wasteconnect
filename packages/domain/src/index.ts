@@ -26,3 +26,9 @@ export {
   sumQuantities,
   type QuantityValue,
 } from "./quantities";
+export {
+  COMPLAINT_TRANSITIONS,
+  canTransitionComplaint,
+  complaintRequiresResolution,
+  complaintRequiresReopenReason,
+} from "./complaints";

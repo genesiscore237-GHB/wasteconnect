@@ -203,6 +203,26 @@ restent à faire.
 
 ---
 
+## Module Réclamations & incidents back-office
+
+| ID | Exigence | Source | Code / données | Preuve | Statut |
+|---|---|---|---|---|---|
+| RECL-BO-01 | Liste back-office | CDC §10.8 | `complaints.list`, `/gestion/reclamations` | `check-requests` liste admin | Conforme (MVP) |
+| RECL-BO-02 | Affectation | CDC §10.8 | `complaints.assign` | `check-requests` statut assigned | Conforme (MVP) |
+| RECL-BO-03 | Priorité | CDC §10.8 | `complaints.setPriority` | `check-requests` priorité high | Conforme (MVP) |
+| RECL-BO-04 | Transitions | Réf. §11 | domaine `complaints`, `complaints.transition` | tests domaine + intégration | Conforme (MVP) |
+| RECL-BO-05 | Résolution obligatoire | Réf. §11 | validation serveur | `check-requests` refus sans résolution | Conforme |
+| RECL-BO-06 | Réouverture motivée | Réf. §11 | validation serveur | `check-requests` refus sans motif | Conforme |
+| RECL-BO-07 | Audit | Charte M-AUDIT | `COMPLAINT_*` | `check-requests` audit | Conforme |
+| RECL-BO-08 | Permissions | CDC §17 | `complaints.read/write` | `check-requests` refus client | Conforme |
+| RECL-BO-09 | UI | D0 RECL-BO-09 | `/gestion/reclamations` | build/typecheck ; E2E à ajouter | **Partiel** |
+
+**Verdict Réclamations** : `EN COURS` — traitement back-office, affectation,
+priorité, cycle de vie et résolution prouvés ; catégories, notes multiples,
+SLA et E2E restent à faire.
+
+---
+
 ## Modules à venir
 
 | Module | D0 requis | Statut |
@@ -212,7 +232,7 @@ restent à faire.
 | Missions & affectations | `docs/modules/missions/00_D0_CADRAGE.md` | Non commencé |
 | Preuves & réception | `docs/modules/reception/00_D0_CADRAGE.md` | **D0/G0 validés — réception en cours ; preuves différées** |
 | Paiements | `docs/modules/payments/00_D0_CADRAGE.md` | **D0/G0 validés — rapprochement en cours** |
-| Réclamations | `docs/modules/complaints/00_D0_CADRAGE.md` | Non commencé |
+| Réclamations | `docs/modules/complaints/00_D0_CADRAGE.md` | **D0/G0 validés — traitement back-office en cours** |
 | Notifications | `docs/modules/notifications/00_D0_CADRAGE.md` | Non commencé |
 | Rapports | `docs/modules/reports/00_D0_CADRAGE.md` | Non commencé |
 

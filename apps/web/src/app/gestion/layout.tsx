@@ -33,7 +33,11 @@ const MODULES: Array<{ label: string; status: string; href?: string }> = [
     status: "Actif",
     href: "/gestion/receptions",
   },
-  { label: "Réclamations", status: "Phase 1 — à livrer" },
+  {
+    label: "Réclamations",
+    status: "Actif",
+    href: "/gestion/reclamations",
+  },
   { label: "Rapports", status: "Phase 1 — à livrer" },
   { label: "Paramètres & audit", status: "Phase 1 — à livrer" },
 ];

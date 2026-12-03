@@ -775,6 +775,15 @@ export const clientRouter = router({
           .returning();
         if (!created) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
 
+        await writeAudit(ctx.db, {
+          tenantId: ctx.tenant.id,
+          actorId: ctx.user.id,
+          action: "COMPLAINT_CREATED_CLIENT",
+          entity: "complaint",
+          entityId: created.id,
+          after: created,
+        });
+
         return { id: created.id, status: created.status };
       }),
   }),

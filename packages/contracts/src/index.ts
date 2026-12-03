@@ -327,10 +327,63 @@ export const clientAddressUpsertSchema = addressSchema.extend({
   id: z.string().uuid().optional(),
 });
 
+export const COMPLAINT_STATUSES = [
+  "open",
+  "qualification",
+  "assigned",
+  "in_progress",
+  "waiting_info",
+  "resolved",
+  "closed",
+] as const;
+export type ComplaintStatus = (typeof COMPLAINT_STATUSES)[number];
+
+export const COMPLAINT_STATUS_LABELS: Record<ComplaintStatus, string> = {
+  open: "Signalée",
+  qualification: "À qualifier",
+  assigned: "Assignée",
+  in_progress: "En traitement",
+  waiting_info: "En attente d’informations",
+  resolved: "Résolue",
+  closed: "Clôturée",
+};
+
+export const COMPLAINT_PRIORITIES = [
+  "low",
+  "normal",
+  "high",
+  "urgent",
+] as const;
+export type ComplaintPriority = (typeof COMPLAINT_PRIORITIES)[number];
+
+export const COMPLAINT_PRIORITY_LABELS: Record<ComplaintPriority, string> = {
+  low: "Basse",
+  normal: "Normale",
+  high: "Haute",
+  urgent: "Urgente",
+};
+
 export const clientComplaintCreateSchema = z.object({
   requestId: z.string().uuid().optional(),
   subject: z.string().trim().min(3, "Objet requis").max(200),
   description: z.string().trim().min(10, "Description requise").max(4000),
+});
+
+export const complaintAssignSchema = z.object({
+  id: z.string().uuid(),
+  assignedTo: z.string().uuid(),
+});
+
+export const complaintPrioritySchema = z.object({
+  id: z.string().uuid(),
+  priority: z.enum(COMPLAINT_PRIORITIES),
+});
+
+export const complaintTransitionSchema = z.object({
+  id: z.string().uuid(),
+  to: z.enum(COMPLAINT_STATUSES),
+  resolution: z.string().trim().max(4000).optional(),
+  reason: z.string().trim().max(1000).optional(),
 });
 
 export const clientCancelRequestSchema = z.object({
@@ -425,6 +478,11 @@ export type ClientRequestCreateInput = z.infer<typeof clientRequestCreateSchema>
 export type ClientAddressUpsertInput = z.infer<typeof clientAddressUpsertSchema>;
 export type ClientComplaintCreateInput = z.infer<
   typeof clientComplaintCreateSchema
+>;
+export type ComplaintAssignInput = z.infer<typeof complaintAssignSchema>;
+export type ComplaintPriorityInput = z.infer<typeof complaintPrioritySchema>;
+export type ComplaintTransitionInput = z.infer<
+  typeof complaintTransitionSchema
 >;
 export type ClientCancelRequestInput = z.infer<
   typeof clientCancelRequestSchema

@@ -320,6 +320,109 @@ async function main() {
     const complaintsForClient = await portalCaller.clientApp.complaints.listMine();
     assert.ok(complaintsForClient.some((row) => row.id === complaint.id));
 
+    const adminComplaints = await adminCaller.complaints.list();
+    const adminComplaint = adminComplaints.find(
+      (row) => row.id === complaint.id,
+    );
+    assert.ok(adminComplaint, "Réclamation absente de la liste back-office");
+    const assignedComplaint = await adminCaller.complaints.assign({
+      id: complaint.id,
+      assignedTo: adminAuth.user.id,
+    });
+    assert.equal(assignedComplaint.status, "assigned");
+    const prioritized = await adminCaller.complaints.setPriority({
+      id: complaint.id,
+      priority: "high",
+    });
+    assert.equal(prioritized.priority, "high");
+    await adminCaller.complaints.transition({
+      id: complaint.id,
+      to: "in_progress",
+    });
+
+    let missingResolutionRefused = false;
+    try {
+      await adminCaller.complaints.transition({
+        id: complaint.id,
+        to: "resolved",
+      });
+    } catch (error) {
+      missingResolutionRefused =
+        error instanceof TRPCError && error.code === "BAD_REQUEST";
+    }
+    assert.equal(
+      missingResolutionRefused,
+      true,
+      "Réclamation résolue sans résolution",
+    );
+
+    const resolvedComplaint = await adminCaller.complaints.transition({
+      id: complaint.id,
+      to: "resolved",
+      resolution: "Problème traité et confirmé avec le client.",
+    });
+    assert.equal(resolvedComplaint.status, "resolved");
+    assert.ok(resolvedComplaint.resolution);
+    const closedComplaint = await adminCaller.complaints.transition({
+      id: complaint.id,
+      to: "closed",
+    });
+    assert.equal(closedComplaint.status, "closed");
+
+    let missingReopenReasonRefused = false;
+    try {
+      await adminCaller.complaints.transition({
+        id: complaint.id,
+        to: "open",
+      });
+    } catch (error) {
+      missingReopenReasonRefused =
+        error instanceof TRPCError && error.code === "BAD_REQUEST";
+    }
+    assert.equal(
+      missingReopenReasonRefused,
+      true,
+      "Réclamation réouverte sans motif",
+    );
+    const reopenedComplaint = await adminCaller.complaints.transition({
+      id: complaint.id,
+      to: "open",
+      reason: "Nouvelle information du client",
+    });
+    assert.equal(reopenedComplaint.status, "open");
+
+    let complaintsForbidden = false;
+    try {
+      await portalCaller.complaints.list();
+    } catch (error) {
+      complaintsForbidden =
+        error instanceof TRPCError && error.code === "FORBIDDEN";
+    }
+    assert.equal(
+      complaintsForbidden,
+      true,
+      "Un client a pu lister les réclamations back-office",
+    );
+
+    const complaintAuditRows = await withTenant(
+      db,
+      adminAuth.tenant.id,
+      (tx) =>
+        tx
+          .select({ id: auditLogs.id })
+          .from(auditLogs)
+          .where(
+            and(
+              eq(auditLogs.entity, "complaint"),
+              eq(auditLogs.entityId, complaint.id),
+            ),
+          ),
+    );
+    assert.ok(
+      complaintAuditRows.length >= 5,
+      "Audit de réclamation incomplet",
+    );
+
     await adminCaller.requests.transition({
       id: portalCreated.id,
       to: "qualification",

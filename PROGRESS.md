@@ -78,8 +78,8 @@
   navigateur/axe CI).
 - `pnpm lint` : vert.
 - `pnpm typecheck` : 8 packages verts.
-- `pnpm test` : 97 tests verts, dont 11 contrats `client-app`, 3 contrats
-  collecteurs et la matrice RBAC paiements.
+- `pnpm test` : 101 tests verts, dont 11 contrats `client-app`, 3 contrats
+  collecteurs, la matrice RBAC paiements et 4 tests du cycle de réclamation.
 - `pnpm build` : vert, routes `/espace-client`, `/login/continue` et enfants.
 - `pnpm modules:check` (rôle applicatif non-superuser) : collecteurs
   (création, fiche, catégories/zones, doublon, refus client), missions
@@ -121,8 +121,11 @@
 - Paiements : `check-requests` couvre déclaration client, liste back-office,
   rapprochement manuel, double rapprochement refusé, audit
   `PAYMENT_RECONCILED` et retour du statut au client.
+- Réclamations : `check-requests` couvre liste back-office, affectation,
+  priorité, transitions, résolution obligatoire, clôture, réouverture motivée,
+  audit et refus client.
 - Restent : preuves binaires M-FILES, paiements partiels/rejetés, reçus,
-  exports et rémunération.
+  exports, rémunération, catégories/notes/SLA des réclamations.
 
 ## C2 — Collecteurs et prestataires
 
@@ -357,10 +360,20 @@
 
 | ID | Exigence | Source | Statut | Preuve |
 |---|---|---|---|---|
-| RECL-01 | Création d'une réclamation | CDC §5.13 | EN COURS (client) | `clientApp.complaints.create`, test intégration |
-| RECL-02 | Suivi et affectation | CDC §5.13 | NON COMMENCÉ | |
-| RECL-03 | Résolution et clôture | CDC §5.13 | NON COMMENCÉ | |
-| RECL-04 | Lien avec demande / mission | Réf. §11 | EN COURS (client) | `requestId` lié et vérifié côté serveur |
+| RECL-01 | Création d'une réclamation | CDC §10.8 | FAIT (MVP) | `clientApp.complaints.create`, audit `COMPLAINT_CREATED_CLIENT` |
+| RECL-02 | Suivi et affectation | CDC §10.8 | FAIT (MVP) | `complaints.assign`, `/gestion/reclamations` |
+| RECL-03 | Résolution et clôture | Réf. §11 | EN COURS | résolution/clôture/réouverture ; notes multiples à faire |
+| RECL-04 | Lien avec demande / mission | Réf. §11 | FAIT (MVP) | `requestId` lié et vérifié côté serveur |
+| RECL-05 | Priorité | CDC §10.8 | FAIT (MVP) | `complaints.setPriority` |
+| RECL-06 | Cycle de vie contrôlé | Réf. §11 | FAIT (MVP) | transitions domaine + tests |
+| RECL-07 | Résolution documentée | Réf. §11 | FAIT (MVP) | texte obligatoire testé |
+| RECL-08 | Audit / historique | Charte M-AUDIT | FAIT (MVP) | actions complaint vérifiées |
+| RECL-09 | Permissions serveur | CDC §17 | FAIT | client refusé en back-office |
+| RECL-10 | UI back-office | D0 RECL-BO-09 | IMPLÉMENTÉ — À AUDITER | build/typecheck ; E2E à ajouter |
+
+> **D0/G0** : `docs/modules/complaints/00_D0_CADRAGE.md` et
+> `01_G0_PLAN.md` — GO porteur du 04/12/2026. Module `EN COURS` : catégories
+> normalisées, notes multiples, SLA et E2E restent à livrer.
 
 ## M09 — Notifications
 

@@ -645,12 +645,18 @@ export const complaints = pgTable(
     subject: varchar("subject", { length: 200 }).notNull(),
     description: text("description").notNull(),
     status: varchar("status", { length: 24 }).notNull().default("open"),
+    priority: varchar("priority", { length: 16 }).notNull().default("normal"),
+    resolution: text("resolution"),
     createdBy: uuid("created_by").references(() => users.id, { onDelete: "set null" }),
     assignedTo: uuid("assigned_to").references(() => users.id, { onDelete: "set null" }),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
     resolvedAt: timestamp("resolved_at", { withTimezone: true }),
   },
-  (t) => [index("complaints_tenant_status_idx").on(t.tenantId, t.status)],
+  (t) => [
+    index("complaints_tenant_status_idx").on(t.tenantId, t.status),
+    index("complaints_tenant_priority_idx").on(t.tenantId, t.priority),
+  ],
 );
 
 export const notifications = pgTable(
