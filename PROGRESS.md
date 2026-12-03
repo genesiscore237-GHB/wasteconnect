@@ -85,6 +85,8 @@
 - E2E navigateur complémentaires : acceptation de devis, déclaration de
   paiement et création de signalement vérifiées dans Chrome, sans erreur
   console.
+- Audit axe-core WCAG 2A/AA dans l’E2E CI : **0 violation** sur accueil,
+  liste, vérification de demande, détail, aide et profil.
 - `pnpm db:check` : `audit_logs` et `request_status_history` refusent
   UPDATE/DELETE ; isolation RLS `request_status_history` A↔B vérifiée.
 - Smoke HTTP local : login client → `/espace-client` et 5 pages en 200,
@@ -306,7 +308,7 @@
 | UX-02 | Application client mobile | CDC §3 | FAIT (MVP) | E2E Chrome 390×844, 0 débordement |
 | UX-03 | PWA collecteur | CDC §4 | NON COMMENCÉ | |
 | UX-04 | Back-office web | CDC §5 | NON COMMENCÉ | |
-| UX-05 | Accessibilité AA + clavier | Charte §4.3 | EN COURS | 0 cible < 44 px ; contraste/clavier à auditer |
+| UX-05 | Accessibilité AA + clavier | Charte §4.3 | FAIT (MVP) | axe-core WCAG 2A/AA : 0 violation sur 6 pages ; 0 cible < 44 px ; focus global |
 | UX-06 | États loading / vide / erreur / succès | Charte §4.2 | EN COURS | Loading/empty/error sur l’espace client |
 | UX-07 | Responsive et appareils | CDC §9 | EN COURS | E2E mobile ; autres espaces à tester |
 

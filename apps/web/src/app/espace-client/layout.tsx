@@ -90,7 +90,7 @@ export default async function EspaceClientLayout({
           <div className="flex-1 pb-[calc(5rem+env(safe-area-inset-bottom))]">
             {children}
           </div>
-          <Toaster closeButton={false} />
+          <Toaster closeButton={false} richColors={false} />
           <ClientBottomNav />
         </div>
       </div>

@@ -2,10 +2,16 @@
 
 import { Toaster as SonnerToaster } from "sonner";
 
-export function Toaster({ closeButton = true }: { closeButton?: boolean }) {
+export function Toaster({
+  closeButton = true,
+  richColors = true,
+}: {
+  closeButton?: boolean;
+  richColors?: boolean;
+}) {
   return (
     <SonnerToaster
-      richColors
+      richColors={richColors}
       position="top-right"
       closeButton={closeButton}
     />

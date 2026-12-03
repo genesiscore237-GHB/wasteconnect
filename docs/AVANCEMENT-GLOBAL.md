@@ -43,7 +43,7 @@ Rapports (5), Administration (6), Sécurité/exploitation (7), Tests de recette
 | Rapports / administration | ≈ 30 % | Référentiels/audit partiels ; KPI, exports, utilisateurs à faire |
 | Sécurité / exploitation | ≈ 35 % | RLS, audit, CI ; headers, rate limiting, restauration, PII à faire |
 | Genesis Core | ≈ 45 % | Status/gates/routes ; contexte/SSO/webhooks/facturation à finir |
-| Recette / performance | ≈ 60 % | 93 tests, intégrations, E2E Chrome CI ; charge et restauration à faire |
+| Recette / performance | ≈ 65 % | 93 tests, intégrations, E2E Chrome + axe AA CI ; charge et restauration à faire |
 
 ## 4. Ce qui manque pour dire « objectif atteint »
 

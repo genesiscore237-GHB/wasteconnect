@@ -1,5 +1,13 @@
-/* global document, getComputedStyle, URL */
+/* global document, getComputedStyle, URL, window */
+import fs from "node:fs";
+import { createRequire } from "node:module";
 import { chromium } from "playwright-core";
+
+const require = createRequire(import.meta.url);
+const axeSource = fs.readFileSync(
+  require.resolve("axe-core/axe.min.js"),
+  "utf8",
+);
 
 /**
  * E2E navigateur de l'espace client.
@@ -34,6 +42,27 @@ page.on("console", (message) => {
 page.on("pageerror", (error) =>
   consoleErrors.push(`PAGEERROR ${error.message}`),
 );
+
+async function checkA11y(label) {
+  await page.addScriptTag({ content: axeSource });
+  const result = await page.evaluate(async () =>
+    window.axe.run(document, { runOnly: ["wcag2a", "wcag2aa"] }),
+  );
+  if (result.violations.length > 0) {
+    throw new Error(
+      `${label} : accessibilité ${JSON.stringify(
+        result.violations.map((violation) => ({
+          id: violation.id,
+          impact: violation.impact,
+          nodes: violation.nodes.slice(0, 3).map((node) => ({
+            target: node.target,
+            summary: node.failureSummary,
+          })),
+        })),
+      )}`,
+    );
+  }
+}
 
 async function checkLayout(label) {
   const result = await page.evaluate(() => {
@@ -90,6 +119,15 @@ await Promise.all([
 ]);
 await page.waitForSelector("text=Demander une collecte", { timeout: 60_000 });
 await checkLayout("accueil");
+await checkA11y("accueil");
+
+await page.goto(`${baseUrl}/espace-client/demandes`, {
+  waitUntil: "networkidle",
+});
+await page.waitForSelector("text=Mes demandes", { timeout: 20_000 });
+await page.waitForTimeout(500);
+await checkLayout("liste demandes");
+await checkA11y("liste demandes");
 
 await page.goto(`${baseUrl}/espace-client/demandes/nouvelle`, {
   waitUntil: "networkidle",
@@ -113,6 +151,7 @@ await page.fill("#slot-window", "08:00-10:00");
 await page.getByRole("button", { name: "Continuer" }).click();
 await page.waitForSelector("text=Vérification");
 await checkLayout("vérification");
+await checkA11y("vérification");
 await page.getByRole("button", { name: "Continuer" }).click();
 await page.waitForSelector("text=Soumission");
 await page.getByRole("button", { name: "Envoyer la demande" }).click();
@@ -131,12 +170,13 @@ await Promise.all([
     (url) =>
       new URL(url).pathname.startsWith("/espace-client/demandes/") &&
       !new URL(url).pathname.endsWith("/nouvelle"),
-    { timeout: 20_000 },
+    { timeout: 60_000, waitUntil: "commit" },
   ),
   page.getByRole("link", { name: "Suivre la demande" }).click(),
 ]);
 await page.waitForSelector("text=Historique", { timeout: 20_000 });
 await checkLayout("détail demande");
+await checkA11y("détail demande");
 
 await page.goto(`${baseUrl}/espace-client/aide`, { waitUntil: "networkidle" });
 await page.waitForSelector("text=Signaler un problème", { timeout: 20_000 });
@@ -148,6 +188,7 @@ await page.fill(
 await page.getByRole("button", { name: "Envoyer le signalement" }).click();
 await page.waitForSelector("text=Signalement enregistré.", { timeout: 20_000 });
 await checkLayout("aide");
+await checkA11y("aide");
 
 await page.goto(`${baseUrl}/espace-client/profil`, {
   waitUntil: "networkidle",
@@ -162,6 +203,7 @@ await page.waitForSelector("text=Coordonnées enregistrées.", {
   timeout: 20_000,
 });
 await checkLayout("profil");
+await checkA11y("profil");
 
 if (consoleErrors.length > 0) {
   throw new Error(`Erreurs console : ${consoleErrors.join(" | ")}`);

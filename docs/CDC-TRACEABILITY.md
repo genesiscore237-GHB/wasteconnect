@@ -90,7 +90,7 @@ RLS des tables de liaison conformes (P1d.4, preuve `docs/VALIDATION-DB-2026-12-0
 | CLI-APP-16 | RLS tenant + `request_status_history` | CDC §8 / G0 §4 | migration 0005, policy, `withTenant` | `check-rls` (history A↔B) | Conforme |
 | CLI-APP-17 | i18n, aucun texte utilisateur en dur | CDC §8 / Q-044 | `fr.clientApp` pour l’UI | Audit UI client ; messages serveur/back-office encore en dur | **Partiel** |
 | CLI-APP-18 | Aucun faux succès / statut optimiste | CDC §8 / G0 §6 | mutations serveur, invalidation après succès | E2E : référence et paiement seulement après réponse serveur | Conforme (MVP) |
-| CLI-APP-19 | Accessibilité 44 px, labels, focus, clavier | CDC §8 / UX | boutons `min-h-11`, labels, focus tokens | E2E Chrome : 0 cible < 44 px, 0 débordement ; contraste à auditer | **Partiel** |
+| CLI-APP-19 | Accessibilité 44 px, labels, focus, clavier | CDC §8 / UX | boutons `min-h-11`, labels, focus global | E2E Chrome + axe-core WCAG 2A/AA : 0 violation sur 6 pages, 0 cible < 44 px | Conforme (MVP) |
 | CLI-APP-20 | Tests unitaires, intégration, refus, E2E | CDC §8 / G0 §7 | contrats + `check-requests` + `check-rls` + E2E navigateur CI | 93 tests, intégration, E2E Chrome CI (run `47108421324`) | Conforme |
 
 **Verdict Application client** : `EN COURS — À AUDITER CDC`. Le socle backend,
