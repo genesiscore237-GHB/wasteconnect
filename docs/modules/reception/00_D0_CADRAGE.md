@@ -52,10 +52,11 @@ date de réception, acteur.
 
 ## 4. API
 
-`receptions.list`, `receptions.byId`, `receptions.create`. Permission
-`reception.write` (admin, operations ; destination sans portail autonome).
-Les destinations et missions doivent appartenir au tenant. La modification
-d’une réception est différée après validation du parcours de création.
+`receptions.list`, `receptions.byId`, `receptions.create`, `receptions.update`.
+Permission `reception.write` (admin, operations ; destination sans portail
+autonome). Les destinations et missions doivent appartenir au tenant. Une
+réception confirmée ne peut pas être annulée par une modification ; les
+corrections restent tracées.
 
 ## 5. Hors périmètre
 

@@ -389,6 +389,14 @@ export const receptionSchema = z.object({
   reserveReason: z.string().trim().max(1000).optional(),
 });
 
+export const receptionUpdateSchema = z.object({
+  id: z.string().uuid(),
+  destinationId: z.string().uuid(),
+  status: z.enum(RECEPTION_STATUSES),
+  receivedQuantity: quantitySchema.optional(),
+  reserveReason: z.string().trim().max(1000).optional(),
+});
+
 export const paymentDeclareSchema = z.object({
   requestId: z.string().uuid(),
   amountXaf: z.number().int().positive("Montant positif requis"),
@@ -433,6 +441,7 @@ export type CollectorMissionTransitionInput = z.infer<
 >;
 export type CollectionResultInput = z.infer<typeof collectionResultSchema>;
 export type ReceptionInput = z.infer<typeof receptionSchema>;
+export type ReceptionUpdateInput = z.infer<typeof receptionUpdateSchema>;
 export type PaymentDeclareInput = z.infer<typeof paymentDeclareSchema>;
 
 export * from "./referentials";

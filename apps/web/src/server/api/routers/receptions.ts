@@ -1,6 +1,10 @@
 import { and, desc, eq } from "drizzle-orm";
 import { TRPCError } from "@trpc/server";
-import { idSchema, receptionSchema } from "@wasteconnect/contracts";
+import {
+  idSchema,
+  receptionSchema,
+  receptionUpdateSchema,
+} from "@wasteconnect/contracts";
 import {
   destinationCategories,
   destinations,
@@ -202,6 +206,113 @@ export const receptionsRouter = router({
         after: created,
       });
       return created;
+    }),
+
+  update: permissionProcedure("reception.write")
+    .input(receptionUpdateSchema)
+    .mutation(async ({ ctx, input }) => {
+      const [before] = await ctx.db
+        .select()
+        .from(receptions)
+        .where(
+          and(
+            eq(receptions.id, input.id),
+            eq(receptions.tenantId, ctx.tenant.id),
+          ),
+        )
+        .limit(1);
+      if (!before) notFound("Réception introuvable");
+
+      const [mission] = await ctx.db
+        .select()
+        .from(missions)
+        .where(
+          and(
+            eq(missions.id, before.missionId),
+            eq(missions.tenantId, ctx.tenant.id),
+          ),
+        )
+        .limit(1);
+      if (!mission) notFound("Mission introuvable");
+
+      if (
+        ["received", "received_with_reserve"].includes(before.status) &&
+        !["received", "received_with_reserve"].includes(input.status)
+      ) {
+        badRequest(
+          "Une réception confirmée ne peut pas être annulée par une modification",
+        );
+      }
+      if (
+        ["received_with_reserve", "refused"].includes(input.status) &&
+        !input.reserveReason?.trim()
+      ) {
+        badRequest("Un motif est requis pour une réserve ou un refus");
+      }
+      if (
+        ["received", "received_with_reserve"].includes(input.status) &&
+        !input.receivedQuantity
+      ) {
+        badRequest("La quantité reçue est requise");
+      }
+
+      const categories = await ctx.db
+        .select({ categoryId: requestCategories.categoryId })
+        .from(requestCategories)
+        .where(eq(requestCategories.requestId, mission.requestId));
+      await validateDestination(
+        ctx.db,
+        ctx.tenant.id,
+        input.destinationId,
+        categories.map((row) => row.categoryId),
+      );
+
+      const updated = await ctx.db.transaction(async (tx) => {
+        const [row] = await tx
+          .update(receptions)
+          .set({
+            destinationId: input.destinationId,
+            status: input.status,
+            quantity: input.receivedQuantity?.value.toString() ?? null,
+            quantityUnit: input.receivedQuantity?.unit ?? null,
+            reserveReason: input.reserveReason ?? null,
+            receivedBy: ctx.user.id,
+            receivedAt:
+              input.status === "pending"
+                ? null
+                : (before.receivedAt ?? new Date()),
+          })
+          .where(
+            and(
+              eq(receptions.id, before.id),
+              eq(receptions.tenantId, ctx.tenant.id),
+            ),
+          )
+          .returning();
+        if (!row) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
+
+        if (
+          ["received", "received_with_reserve"].includes(input.status) &&
+          ["collected", "to_verify"].includes(mission.status)
+        ) {
+          await tx
+            .update(missions)
+            .set({ status: "validated", updatedAt: new Date() })
+            .where(eq(missions.id, mission.id));
+        }
+        return row;
+      });
+
+      await writeAudit(ctx.db, {
+        tenantId: ctx.tenant.id,
+        actorId: ctx.user.id,
+        action: "RECEPTION_UPDATED",
+        entity: "reception",
+        entityId: updated.id,
+        before,
+        after: updated,
+      });
+      return updated;
     }),
 
 });

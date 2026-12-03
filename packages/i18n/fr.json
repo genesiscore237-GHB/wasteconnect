@@ -1194,7 +1194,13 @@
       "receivedAt": "Date de réception",
       "createdAt": "Créée le",
       "noReason": "Aucun motif",
-      "empty": "Réception introuvable."
+      "empty": "Réception introuvable.",
+      "edit": "Modifier la réception",
+      "save": "Enregistrer",
+      "cancel": "Annuler",
+      "updated": "Réception mise à jour",
+      "updateError": "La réception n’a pas pu être mise à jour.",
+      "lockedHint": "Une réception confirmée ne peut pas être repassée en attente ou en refus."
     }
   }
 }

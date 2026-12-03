@@ -107,11 +107,12 @@
 - Réception à destination : `pnpm build` expose `/gestion/receptions` et
   `/gestion/receptions/[id]` ; `check-missions` couvre création, quantité,
   motif obligatoire, catégories destination, unicité, audit
-  `RECEPTION_CREATED`, validation de mission et refus client.
+  `RECEPTION_CREATED`/`RECEPTION_UPDATED`, correction, verrouillage d’une
+  réception confirmée, validation de mission et refus client.
 - Référentiel destinations : catégories acceptées configurables dans
   `/gestion/referentiels`, testées par `check-referentials`.
-- Restent : édition de réception, E2E navigateur de réception, preuves binaires
-  M-FILES et états confirmés Paiements.
+- Restent : E2E navigateur de réception, preuves binaires M-FILES et états
+  confirmés Paiements.
 
 ## C2 — Collecteurs et prestataires
 
@@ -321,11 +322,11 @@
 | REC-07 | Audit de la réception | Charte M-AUDIT | FAIT (backend) | `RECEPTION_CREATED` vérifié dans `audit_logs` |
 | REC-08 | Collecte distincte de la réception | CDC §7.5 / §14 | EN COURS | pas de collecte implicite ; parcours complet à prouver |
 | REC-09 | Permissions serveur | CDC §17 | FAIT | client refusé ; operations/admin autorisés |
-| REC-10 | Liste, formulaire et fiche de réception | D0 REC-10 | EN COURS | `/gestion/receptions` et fiche lecture ; E2E à ajouter |
+| REC-10 | Liste, formulaire, fiche et correction | D0 REC-10 | IMPLÉMENTÉ — À AUDITER | `/gestion/receptions` + fiche éditable ; E2E à ajouter |
 
 > **D0/G0** : `docs/modules/reception/00_D0_CADRAGE.md` et
-> `01_G0_PLAN.md` — GO porteur du 03/12/2026. Module `EN COURS` : édition,
-> preuves et E2E restent à livrer ; la fiche détaillée est en lecture.
+> `01_G0_PLAN.md` — GO porteur du 03/12/2026. Module `EN COURS` : preuves et
+> E2E restent à livrer ; la fiche détaillée permet une correction contrôlée.
 
 ## M07 — Paiements
 

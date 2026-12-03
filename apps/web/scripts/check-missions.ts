@@ -369,6 +369,47 @@ async function main() {
     );
     assert.equal(auditRows.length, 1, "Audit de réception absent");
 
+    const updatedReception = await admin.receptions.update({
+      id: reception.id,
+      destinationId: destination.id,
+      status: "received_with_reserve",
+      receivedQuantity: { value: 8, unit: "kg" },
+      reserveReason: "Écart de quantité constaté",
+    });
+    assert.equal(updatedReception.status, "received_with_reserve");
+    assert.equal(updatedReception.reserveReason, "Écart de quantité constaté");
+    const updateAuditRows = await withTenant(db, adminAuth.tenant.id, (tx) =>
+      tx
+        .select({ id: auditLogs.id })
+        .from(auditLogs)
+        .where(
+          and(
+            eq(auditLogs.entity, "reception"),
+            eq(auditLogs.entityId, reception.id),
+            eq(auditLogs.action, "RECEPTION_UPDATED"),
+          ),
+        ),
+    );
+    assert.equal(updateAuditRows.length, 1, "Audit de mise à jour absent");
+
+    let cancellationRefused = false;
+    try {
+      await admin.receptions.update({
+        id: reception.id,
+        destinationId: destination.id,
+        status: "refused",
+        reserveReason: "Tentative d’annulation",
+      });
+    } catch (error) {
+      cancellationRefused =
+        error instanceof TRPCError && error.code === "BAD_REQUEST";
+    }
+    assert.equal(
+      cancellationRefused,
+      true,
+      "Réception confirmée annulée par modification",
+    );
+
     let duplicateReceptionRefused = false;
     try {
       await admin.receptions.create({

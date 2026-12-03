@@ -177,11 +177,11 @@ réception restent à faire.
 | REC-07 | Audit | Charte M-AUDIT | `writeAudit` | `audit_logs` vérifié dans `check-missions` | Conforme |
 | REC-08 | Collecte ≠ réception | CDC §7.5 / §14 | statut réception propre | code ; parcours complet à prouver | **Partiel** |
 | REC-09 | Permissions serveur | CDC §17 | `reception.write` | client refusé ; RBAC operations/destination | Conforme |
-| REC-10 | UI liste/formulaire/fiche | D0 REC-10 | `/gestion/receptions`, `/gestion/receptions/[id]` | `pnpm build` ; E2E à ajouter | **Partiel** |
+| REC-10 | UI liste/formulaire/fiche/correction | D0 REC-10 | `/gestion/receptions`, `/gestion/receptions/[id]` | `check-missions` correction ; `pnpm build` ; E2E à ajouter | Conforme (MVP) |
 
 **Verdict Réception** : `EN COURS` — création, unicité, quantité, motif,
-catégories destination, audit et permissions livrés ; édition, preuves et E2E
-restent à faire.
+catégories destination, audit, correction et permissions livrés ; preuves et
+E2E restent à faire.
 
 ---
 

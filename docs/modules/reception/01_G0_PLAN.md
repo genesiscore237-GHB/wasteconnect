@@ -23,7 +23,7 @@
 | `receptions.list` | `reception.write` | liste, filtre statut/destination |
 | `receptions.byId` | `reception.write` | fiche mission/destination |
 | `receptions.create` | `reception.write` | mission, destination, statut, quantité |
-| `receptions.update` | `reception.write` | **différé** après validation de la création |
+| `receptions.update` | `reception.write` | correction contrôlée, sans annulation d’une réception confirmée |
 
 ## 3. Règles
 
@@ -35,12 +35,13 @@
 - Une réception reçue passe la mission à `validated` si elle était `to_verify`
   ou `collected` ; cette transition est auditée.
 - Une réception refusée ne valide pas la mission.
+- Une réception confirmée ne peut pas être repassée en attente ou en refus ;
+  seules les corrections de quantité, motif ou destination sont permises.
 
 ## 4. Écrans
 
 - `/gestion/receptions` : liste, formulaire de création, état vide.
-- `/gestion/receptions/[id]` : fiche détaillée en lecture.
-- Édition : différée après validation de la création.
+- `/gestion/receptions/[id]` : fiche détaillée et correction.
 - Accès depuis une mission ou une demande : différé.
 - États loading/erreur/succès, 44 px sur mobile.
 
