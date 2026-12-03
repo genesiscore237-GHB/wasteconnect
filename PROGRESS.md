@@ -250,8 +250,8 @@
 
 | ID | Exigence | Source | Statut | Preuve |
 |---|---|---|---|---|
-| PAY-01 | Devis et montant estimé | CDC §3.6 | NON COMMENCÉ | |
-| PAY-02 | Déclaration de paiement | CDC §5.12 | NON COMMENCÉ | |
+| PAY-01 | Devis et montant estimé | CDC §3.6 | FAIT (socle) | Devis et montants (`quotes`) + UI back-office |
+| PAY-02 | Déclaration de paiement | CDC §5.12 | EN COURS (client) | `clientApp.payments.declare`, test intégration, E2E Chrome |
 | PAY-03 | Rapprochement manuel | CDC §5.12 | NON COMMENCÉ | |
 | PAY-04 | Paiement partiel / échoué / contesté | Réf. §10 | NON COMMENCÉ | |
 | PAY-05 | Rémunération des collecteurs | CDC §4.11 | NON COMMENCÉ | |
@@ -261,19 +261,19 @@
 
 | ID | Exigence | Source | Statut | Preuve |
 |---|---|---|---|---|
-| RECL-01 | Création d'une réclamation | CDC §5.13 | NON COMMENCÉ | |
+| RECL-01 | Création d'une réclamation | CDC §5.13 | EN COURS (client) | `clientApp.complaints.create`, test intégration |
 | RECL-02 | Suivi et affectation | CDC §5.13 | NON COMMENCÉ | |
 | RECL-03 | Résolution et clôture | CDC §5.13 | NON COMMENCÉ | |
-| RECL-04 | Lien avec demande / mission | Réf. §11 | NON COMMENCÉ | |
+| RECL-04 | Lien avec demande / mission | Réf. §11 | EN COURS (client) | `requestId` lié et vérifié côté serveur |
 
 ## M09 — Notifications
 
 | ID | Exigence | Source | Statut | Preuve |
 |---|---|---|---|---|
-| NOT-01 | Notifications in-app | CDC §8 | NON COMMENCÉ | |
+| NOT-01 | Notifications in-app | CDC §8 | EN COURS (socle) | Table `notifications` + `clientApp.alerts` |
 | NOT-02 | Push / SMS / e-mail (fournisseur à valider) | Q-015 | NON COMMENCÉ | |
 | NOT-03 | Modèles de messages | CDC §8 | NON COMMENCÉ | |
-| NOT-04 | Préférences et consentement | CDC §8 | NON COMMENCÉ | |
+| NOT-04 | Préférences et consentement | CDC §8 | EN COURS (profil) | `notification_preference` + `client.profile.update` |
 
 ## M10 — Tableaux de bord et rapports
 
@@ -290,23 +290,23 @@
 | ID | Exigence | Source | Statut | Preuve |
 |---|---|---|---|---|
 | ADM-01 | Gestion des utilisateurs | CDC §5.15 | NON COMMENCÉ | |
-| ADM-02 | Rôles et permissions | CDC §6 | NON COMMENCÉ | |
-| ADM-03 | Paramètres et référentiels | CDC §5.15 | NON COMMENCÉ | |
-| ADM-04 | Journal d'audit ajout seul | Charte M-AUDIT | NON COMMENCÉ | |
-| ADM-05 | Catégories, zones, destinations | CDC §5.15 | NON COMMENCÉ | |
+| ADM-02 | Rôles et permissions | CDC §6 | EN COURS (socle) | `check-rbac`, rôles DB et matrice seed |
+| ADM-03 | Paramètres et référentiels | CDC §5.15 | EN COURS | Référentiels UI + permissions ; paramètres système à faire |
+| ADM-04 | Journal d'audit ajout seul | Charte M-AUDIT | FAIT | `check-immutability` |
+| ADM-05 | Catégories, zones, destinations | CDC §5.15 | FAIT | `/gestion/referentiels`, `check-referentials` |
 | ADM-06 | Conservation et archivage | Réf. §15 | NON COMMENCÉ | |
 
 ## M12 — UX/UI et accessibilité
 
 | ID | Exigence | Source | Statut | Preuve |
 |---|---|---|---|---|
-| UX-01 | Tokens Genesis appliqués | Charte §4 | NON COMMENCÉ | |
-| UX-02 | Application client mobile | CDC §3 | EN COURS | `/espace-client` : 4 onglets, 5 étapes, détail, devis, aide, profil ; E2E/accessibilité à finaliser |
+| UX-01 | Tokens Genesis appliqués | Charte §4 | FAIT | `packages/ui/src/tokens.css` |
+| UX-02 | Application client mobile | CDC §3 | FAIT (MVP) | E2E Chrome 390×844, 0 débordement |
 | UX-03 | PWA collecteur | CDC §4 | NON COMMENCÉ | |
 | UX-04 | Back-office web | CDC §5 | NON COMMENCÉ | |
-| UX-05 | Accessibilité AA + clavier | Charte §4.3 | NON COMMENCÉ | |
-| UX-06 | États loading / vide / erreur / succès | Charte §4.2 | NON COMMENCÉ | |
-| UX-07 | Responsive et appareils | CDC §9 | NON COMMENCÉ | |
+| UX-05 | Accessibilité AA + clavier | Charte §4.3 | EN COURS | 0 cible < 44 px ; contraste/clavier à auditer |
+| UX-06 | États loading / vide / erreur / succès | Charte §4.2 | EN COURS | Loading/empty/error sur l’espace client |
+| UX-07 | Responsive et appareils | CDC §9 | EN COURS | E2E mobile ; autres espaces à tester |
 
 ## M13 — Sécurité et exploitation
 
@@ -314,20 +314,20 @@
 |---|---|---|---|---|
 | SEC-01 | Headers HSTS/CSP | Charte §5 | NON COMMENCÉ | |
 | SEC-02 | Rate limiting auth + écritures | Charte §5 | NON COMMENCÉ | |
-| SEC-03 | Secrets hors Git + rotation | Charte §5 | NON COMMENCÉ | |
-| SEC-04 | Audit append-only | Charte §5 | NON COMMENCÉ | |
+| SEC-03 | Secrets hors Git + rotation | Charte §5 | EN COURS (secrets) | .env.example, aucun secret commité ; rotation à formaliser |
+| SEC-04 | Audit append-only | Charte §5 | FAIT | `check-immutability` |
 | SEC-05 | URLs signées pour preuves | ADR-012 | NON COMMENCÉ | |
 | SEC-06 | PII / GPS / conservation | ADR-012 | NON COMMENCÉ | |
-| SEC-07 | Sauvegardes + test de restauration | Charte §7 | NON COMMENCÉ | |
+| SEC-07 | Sauvegardes + test de restauration | Charte §7 | EN COURS | `.github/workflows/backup-db.yml` ; restauration non testée |
 
 ## M14 — Genesis Core
 
 | ID | Exigence | Source | Statut | Preuve |
 |---|---|---|---|---|
-| GEN-01 | `GET /api/genesis/v1/context` | Charte §6.3 | NON COMMENCÉ | |
-| GEN-02 | `GET /api/genesis/status` | Charte §6.3 | NON COMMENCÉ | |
-| GEN-03 | Gates `GENESIS_ENFORCE_*` | Charte §6.3 | NON COMMENCÉ | |
-| GEN-04 | SSO portail (jeton 5 min) | Charte §6.3 | NON COMMENCÉ | |
+| GEN-01 | `GET /api/genesis/v1/context` | Charte §6.3 | EN COURS (contrat) | Route contrat `/api/genesis/v1/context` (503 explicite) |
+| GEN-02 | `GET /api/genesis/status` | Charte §6.3 | FAIT | Route `/api/genesis/status` |
+| GEN-03 | Gates `GENESIS_ENFORCE_*` | Charte §6.3 | FAIT (socle) | `packages/genesis-connector` + tests gates |
+| GEN-04 | SSO portail (jeton 5 min) | Charte §6.3 | EN COURS (route) | Route SSO présente ; intégration complète à finir |
 | GEN-05 | Webhooks HMAC | Charte §6.3 | NON COMMENCÉ | |
 | GEN-06 | Plan / sièges / facturation | Charte §6.3 | NON COMMENCÉ | |
 
@@ -335,11 +335,11 @@
 
 | ID | Exigence | Source | Statut | Preuve |
 |---|---|---|---|---|
-| TST-01 | Tests unitaires des règles métier | Charte §3 | NON COMMENCÉ | |
-| TST-02 | Tests d'intégration API/persistance | `00_INSTRUCTIONS` §9 | NON COMMENCÉ | |
-| TST-03 | Tests E2E des 3 espaces | `00_INSTRUCTIONS` §9 | NON COMMENCÉ | |
-| TST-04 | Tests de permissions par rôle | Charte §5 | NON COMMENCÉ | |
-| TST-05 | Scénarios métier 1→20 | CDC §13 | NON COMMENCÉ | |
+| TST-01 | Tests unitaires des règles métier | Charte §3 | FAIT | 93 tests unitaires/contrats |
+| TST-02 | Tests d'intégration API/persistance | 00_INSTRUCTIONS §9 | FAIT | `check-requests`, `check-referentials`, `check-rls` |
+| TST-03 | Tests E2E des 3 espaces | 00_INSTRUCTIONS §9 | EN COURS (client) | E2E Chrome local ; 3 espaces non couverts en CI |
+| TST-04 | Tests de permissions par rôle | Charte §5 | FAIT | `check-rbac` |
+| TST-05 | Scénarios métier 1→20 | CDC §13 | EN COURS | Scénarios client couverts partiellement |
 | TST-06 | Tests de performance | Q-018 | NON COMMENCÉ | |
 | TST-07 | Test de restauration prouvé | Charte §7 | NON COMMENCÉ | |
 
