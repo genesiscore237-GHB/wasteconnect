@@ -43,14 +43,14 @@ Rapports (5), Administration (6), Sécurité/exploitation (7), Tests de recette
 | Rapports / administration | ≈ 30 % | Référentiels/audit partiels ; KPI, exports, utilisateurs à faire |
 | Sécurité / exploitation | ≈ 35 % | RLS, audit, CI ; headers, rate limiting, restauration, PII à faire |
 | Genesis Core | ≈ 45 % | Status/gates/routes ; contexte/SSO/webhooks/facturation à finir |
-| Recette / performance | ≈ 50 % | 93 tests, intégrations, E2E local ; E2E CI, charge et restauration à faire |
+| Recette / performance | ≈ 60 % | 93 tests, intégrations, E2E Chrome CI ; charge et restauration à faire |
 
 ## 4. Ce qui manque pour dire « objectif atteint »
 
 1. Modules Missions, Preuves, Réception et Paiements back-office.
 2. Réclamations back-office, notifications externes et rapports.
 3. Sécurité d’exploitation : headers, rate limiting, restauration testée.
-4. E2E navigateur branché en CI et audit AA clavier/contraste.
+4. Audit AA clavier/contraste (l’E2E navigateur est branché en CI).
 5. Validation humaine des règles métier encore ouvertes (Q-001→Q-019, etc.).
 6. Déploiement Vercel validé, smoke tests et journal de déploiement.
 

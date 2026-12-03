@@ -64,7 +64,7 @@
 | C1-08 | Aide/réclamation et profil | CDC §8.1, §8.5 | FAIT (MVP) | Signalement, coordonnées éditables, lieux, préférences, mentions ; E2E profil |
 | C1-09 | Sécurité client | CDC §8, Charte §5 | FAIT (socle) | `clientProcedure`, mono-client, ownership A→B, activation admin, RLS |
 | C1-10 | Migration historique | G0 §5 | FAIT | `0005_tiresome_layla_miller.sql`, append-only, audit et RLS vérifiés |
-| C1-11 | Preuves d’intégration | G0 §7 | EN COURS | `check-requests` + `db:check` + E2E Chrome local ; E2E CI à brancher |
+| C1-11 | Preuves d’intégration | G0 §7 | FAIT | `check-requests` + `db:check` + E2E Chrome local + E2E navigateur en CI |
 | C1-12 | Activation portail admin | Q-047 | FAIT (MVP) | `clients.portalUsers.link/unlink`, fiche client, test liaison/déliaison |
 
 > **Règle** : aucun module ne passe `FAIT` avant toutes ses lignes CDC
@@ -73,8 +73,8 @@
 
 **Preuves C1 exécutées le 03/12/2026** :
 
-- Code `ed2bc77` ; `main`, `origin/main`, `preview` et `origin/preview`
-  alignés sur `ed2bc77` (qualité + intégration DB validées par la CI).
+- Code `a1e1d6d` ; `main`, `origin/main`, `preview` et `origin/preview`
+  alignés sur `a1e1d6d` (qualité + intégration DB + E2E navigateur CI).
 - `pnpm lint` : vert.
 - `pnpm typecheck` : 8 packages verts.
 - `pnpm test` : 93 tests verts, dont 11 tests contrats `client-app`.
@@ -96,7 +96,8 @@
 - Alertes in-app : lecture filtrée par utilisateur et marquage comme lue testés
   dans `check-requests`.
 - CI GitHub : `quality` + `db-integration` verts sur `main` et `preview`
-  (runs `47103203987` et `47103219189`, commit `ed2bc77`).
+  (runs `47108421324` et `47108436460`, commit `a1e1d6d`). L’E2E navigateur
+  Chrome est exécuté dans le job `db-integration`.
 - Restent : E2E CI industrialisé, audit de contraste/clavier et états confirmés
   Missions/Paiements/Réception.
 

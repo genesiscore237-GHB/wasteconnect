@@ -91,14 +91,14 @@ RLS des tables de liaison conformes (P1d.4, preuve `docs/VALIDATION-DB-2026-12-0
 | CLI-APP-17 | i18n, aucun texte utilisateur en dur | CDC §8 / Q-044 | `fr.clientApp` pour l’UI | Audit UI client ; messages serveur/back-office encore en dur | **Partiel** |
 | CLI-APP-18 | Aucun faux succès / statut optimiste | CDC §8 / G0 §6 | mutations serveur, invalidation après succès | E2E : référence et paiement seulement après réponse serveur | Conforme (MVP) |
 | CLI-APP-19 | Accessibilité 44 px, labels, focus, clavier | CDC §8 / UX | boutons `min-h-11`, labels, focus tokens | E2E Chrome : 0 cible < 44 px, 0 débordement ; contraste à auditer | **Partiel** |
-| CLI-APP-20 | Tests unitaires, intégration, refus, E2E | CDC §8 / G0 §7 | contrats + `check-requests` + `check-rls` + smoke navigateur | 93 tests, intégration, E2E navigateur local ; E2E CI à brancher | **Partiel** |
+| CLI-APP-20 | Tests unitaires, intégration, refus, E2E | CDC §8 / G0 §7 | contrats + `check-requests` + `check-rls` + E2E navigateur CI | 93 tests, intégration, E2E Chrome CI (run `47108421324`) | Conforme |
 
 **Verdict Application client** : `EN COURS — À AUDITER CDC`. Le socle backend,
 l’ownership, la RLS, l’historique append-only, la déclaration de paiement et le
 parcours mobile sont prouvés (tests d’intégration + E2E Chrome local). Restent
-l’audit de contraste/clavier, l’industrialisation E2E CI et les états confirmés
-des modules Missions/Paiements/Réception. Le module ne peut pas être déclaré
-`FAIT`.
+l’audit de contraste/clavier et les états confirmés des modules
+Missions/Paiements/Réception. L’E2E navigateur est désormais branché en CI.
+Le module ne peut pas être déclaré `FAIT`.
 
 ---
 
