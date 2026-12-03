@@ -206,6 +206,30 @@ export const clientRouter = router({
       .limit(5);
   }),
 
+  markAlertRead: clientProcedure
+    .input(idSchema)
+    .mutation(async ({ ctx, input }) => {
+      const [notification] = await ctx.db
+        .select({ id: notifications.id })
+        .from(notifications)
+        .where(
+          and(
+            eq(notifications.id, input),
+            eq(notifications.tenantId, ctx.tenant.id),
+            eq(notifications.userId, ctx.user.id),
+          ),
+        )
+        .limit(1);
+      if (!notification) notFound("Alerte introuvable");
+
+      await ctx.db
+        .update(notifications)
+        .set({ readAt: new Date() })
+        .where(eq(notifications.id, notification.id));
+
+      return { id: notification.id };
+    }),
+
   requests: router({
     listMine: clientPermissionProcedure("requests.read").query(async ({ ctx }) => {
       const rows = await ctx.db

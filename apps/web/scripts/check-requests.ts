@@ -6,6 +6,7 @@ import {
   auditLogs,
   clientUsers,
   createDatabase,
+  notifications,
   roles,
   userRoles,
   users,
@@ -251,6 +252,26 @@ async function main() {
 
     const me = await portalCaller.clientApp.me();
     assert.equal(me.client.id, clientRow.id);
+
+    const [alert] = await withTenant(db, adminAuth.tenant.id, (tx) =>
+      tx
+        .insert(notifications)
+        .values({
+          tenantId: adminAuth.tenant.id,
+          userId: portalUserId!,
+          type: "test",
+          title: "Alerte portail test",
+          body: "Alerte créée par le test d’intégration.",
+        })
+        .returning({ id: notifications.id }),
+    );
+    assert.ok(alert, "Alerte non créée");
+    const alerts = await portalCaller.clientApp.alerts();
+    assert.ok(alerts.some((row) => row.id === alert.id));
+    await portalCaller.clientApp.markAlertRead(alert.id);
+    const alertsAfter = await portalCaller.clientApp.alerts();
+    assert.ok(!alertsAfter.some((row) => row.id === alert.id));
+
     const mine = await portalCaller.clientApp.requests.listMine();
     assert.ok(
       mine.some((row) => row.id === created.id),

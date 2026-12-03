@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { toast } from "sonner";
 import { fr } from "@wasteconnect/i18n";
 import { api } from "@/trpc/client";
 import { Icon } from "@/components/icons";
@@ -19,6 +20,14 @@ export function ClientHome() {
   const current = api.clientApp.requests.current.useQuery();
   const recent = api.clientApp.requests.listMine.useQuery();
   const alerts = api.clientApp.alerts.useQuery();
+  const utils = api.useUtils();
+  const markRead = api.clientApp.markAlertRead.useMutation({
+    onSuccess: () => {
+      toast.success(c.home.markedRead);
+      void utils.clientApp.alerts.invalidate();
+    },
+    onError: (error) => toast.error(error.message || c.home.markReadError),
+  });
 
   if (me.isLoading) return <LoadingState />;
   if (me.error) {
@@ -137,6 +146,14 @@ export function ClientHome() {
                 <p className="mt-1 text-2xs text-muted">
                   {formatDate(alert.createdAt)}
                 </p>
+                <button
+                  type="button"
+                  className="mt-2 min-h-11 text-sm font-semibold text-accent disabled:opacity-60"
+                  disabled={markRead.isPending}
+                  onClick={() => markRead.mutate(alert.id)}
+                >
+                  {c.home.markRead}
+                </button>
               </li>
             ))}
           </ul>
