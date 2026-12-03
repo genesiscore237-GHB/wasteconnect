@@ -8,25 +8,25 @@
 
 | Indicateur | Valeur | Lecture |
 |---|---:|---|
-| **Avancement global pondéré par l’effort** | **≈ 56 %** | Meilleure estimation pour le CDC complet |
-| Taux de lignes de la matrice d’avancement | **66 %** (112,5 / 171) | Comptage des lignes, non pondéré |
-| Périmètre pilote (socle + clients + demandes/devis + espace client + UX) | **≈ 86 %** | Presque utilisable en pilote fermé |
+| **Avancement global pondéré par l’effort** | **≈ 57 %** | Meilleure estimation pour le CDC complet |
+| Taux de lignes de la matrice d’avancement | **≈ 69 %** (125,5 / 183) | Comptage des lignes, non pondéré |
+| Périmètre pilote (socle + clients + demandes/devis + espace client + collecteurs + UX) | **≈ 88 %** | Presque utilisable en pilote fermé |
 
-La différence entre 56 % et 66 % s’explique par les modules restants, très
+La différence entre 57 % et 69 % s’explique par les modules restants, très
 lourds : Missions (8 exigences), Réception (4), Paiements back-office (6),
 Rapports (5), Administration (6), Sécurité/exploitation (7), Tests de recette
 (7), Genesis (6).
 
 ## 2. Méthode
 
-- Base : 171 lignes suivies dans `PROGRESS.md`.
+- Base : 183 lignes suivies dans `PROGRESS.md`.
 - Score de ligne : `FAIT` = 1 ; `IMPLÉMENTÉ — À AUDITER` = 0,8 ;
   `EN COURS` = 0,45 ; `EN ANALYSE` = 0,1 ; `NON COMMENCÉ`/`BLOQUÉ` = 0.
-- Score global matrice : **112,5 / 171 = 65,8 %**.
+- Score global matrice : **125,5 / 183 = 68,6 %**.
 - Score global pondéré : poids par effort approximatif des modules
-  (socle 25 %, clients/demandes 16 %, espace client 12 %, missions/réception
-  18 %, paiements/réclamations/notifications 17 %, reste 12 %).
-  Résultat : **≈ 56 %**.
+  (socle 25 %, clients/demandes 16 %, espace client 12 %, collecteurs 5 %,
+  missions/réception 18 %, paiements/réclamations/notifications 12 %, reste 12 %).
+  Résultat : **≈ 57 %**.
 
 ## 3. Par périmètre
 
@@ -34,8 +34,9 @@ Rapports (5), Administration (6), Sécurité/exploitation (7), Tests de recette
 |---|---:|---|
 | Socle technique, auth, RBAC, RLS, CI | ≈ 95 % | Preuves CI et rôles non-superuser |
 | Back-office clients / demandes / devis | ≈ 82 % | MVP solide ; annulation complète, photos et certains états restent à faire |
-| Application client CDC §8 | ≈ 95 % | 4 onglets, 5 étapes, devis, aide, profil, paiement déclaré, activation admin ; E2E CI et audit AA à finaliser |
-| Missions / collecteurs / preuves | ≈ 5 % | Tables et D0, pas de flux livré |
+| Application client CDC §8 | ≈ 97 % | 4 onglets, 5 étapes, devis, aide, profil, paiement déclaré, activation admin ; E2E + axe AA en CI |
+| Collecteurs / prestataires | ≈ 70 % | Profil, catégories/zones, capacité, liste et fiche ; vérification documentaire à faire |
+| Missions / preuves / réception | ≈ 5 % | Tables et D0, pas de flux livré |
 | Réception / traçabilité matière | ≈ 5 % | Tables, pas de flux livré |
 | Paiements / rapprochement | ≈ 25 % | Déclaration client ; rapprochement, reçus, rémunération à faire |
 | Réclamations back-office | ≈ 25 % | Création client ; affectation/résolution à faire |
@@ -43,7 +44,7 @@ Rapports (5), Administration (6), Sécurité/exploitation (7), Tests de recette
 | Rapports / administration | ≈ 30 % | Référentiels/audit partiels ; KPI, exports, utilisateurs à faire |
 | Sécurité / exploitation | ≈ 35 % | RLS, audit, CI ; headers, rate limiting, restauration, PII à faire |
 | Genesis Core | ≈ 45 % | Status/gates/routes ; contexte/SSO/webhooks/facturation à finir |
-| Recette / performance | ≈ 65 % | 93 tests, intégrations, E2E Chrome + axe AA CI ; charge et restauration à faire |
+| Recette / performance | ≈ 65 % | 96 tests, intégrations, E2E Chrome + axe AA CI ; charge et restauration à faire |
 
 ## 4. Ce qui manque pour dire « objectif atteint »
 
