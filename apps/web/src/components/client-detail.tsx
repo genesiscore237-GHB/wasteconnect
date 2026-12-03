@@ -49,6 +49,9 @@ export function ClientDetail({ id, canWrite }: { id: string; canWrite: boolean }
 
   const [contactFormOpen, setContactFormOpen] = useState(false);
   const [contactDraft, setContactDraft] = useState(EMPTY_CONTACT);
+  const [portalEmail, setPortalEmail] = useState("");
+  const [portalError, setPortalError] = useState<string | null>(null);
+  const [unlinkingUserId, setUnlinkingUserId] = useState<string | null>(null);
 
   function invalidate() {
     void utils.clients.byId.invalidate(id);
@@ -93,6 +96,32 @@ export function ClientDetail({ id, canWrite }: { id: string; canWrite: boolean }
   const updateContact = api.clients.contacts.update.useMutation({
     onSuccess: () => {
       toast.success("Contact mis à jour");
+      invalidate();
+    },
+    onError: (error) => toast.error(error.message),
+  });
+
+  const linkPortalUser = api.clients.portalUsers.link.useMutation({
+    onSuccess: (result) => {
+      toast.success(
+        result.alreadyLinked
+          ? "Cet utilisateur a déjà accès au portail."
+          : "Accès portail activé.",
+      );
+      setPortalEmail("");
+      setPortalError(null);
+      invalidate();
+    },
+    onError: (error) => {
+      setPortalError(error.message);
+      toast.error(error.message);
+    },
+  });
+
+  const unlinkPortalUser = api.clients.portalUsers.unlink.useMutation({
+    onSuccess: () => {
+      toast.success("Accès portail désactivé.");
+      setUnlinkingUserId(null);
       invalidate();
     },
     onError: (error) => toast.error(error.message),
@@ -507,6 +536,125 @@ export function ClientDetail({ id, canWrite }: { id: string; canWrite: boolean }
             ))
           )}
         </div>
+      </section>
+
+      <section className="rounded-xl border border-line bg-surface p-5">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h3 className="text-lg font-semibold text-ink">Accès portail client</h3>
+            <p className="mt-1 text-sm text-muted">
+              Utilisateurs autorisés à se connecter à `/espace-client`.
+              Mono-client : un utilisateur ne peut être lié qu’à un seul client.
+            </p>
+          </div>
+        </div>
+
+        {client.portalUsers.length === 0 ? (
+          <p className="mt-3 text-sm text-muted">
+            Aucun accès portail activé pour ce client.
+          </p>
+        ) : (
+          <ul className="mt-3 grid gap-2">
+            {client.portalUsers.map((portalUser) => (
+              <li
+                key={portalUser.userId}
+                className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-line p-3"
+              >
+                <div>
+                  <p className="text-sm font-medium text-ink">
+                    {portalUser.name}
+                  </p>
+                  <p className="text-xs text-muted">{portalUser.email}</p>
+                  {!portalUser.active ? (
+                    <p className="mt-1 text-xs font-medium text-[var(--wc-crit-text)]">
+                      Utilisateur inactif
+                    </p>
+                  ) : null}
+                </div>
+                {canWrite ? (
+                  unlinkingUserId === portalUser.userId ? (
+                    <div className="flex flex-wrap gap-2">
+                      <button
+                        type="button"
+                        className={DANGER}
+                        disabled={unlinkPortalUser.isPending}
+                        onClick={() =>
+                          unlinkPortalUser.mutate({
+                            clientId: client.id,
+                            userId: portalUser.userId,
+                          })
+                        }
+                      >
+                        Confirmer la désactivation
+                      </button>
+                      <button
+                        type="button"
+                        className={SECONDARY}
+                        onClick={() => setUnlinkingUserId(null)}
+                      >
+                        Annuler
+                      </button>
+                    </div>
+                  ) : (
+                    <button
+                      type="button"
+                      className={DANGER}
+                      onClick={() => setUnlinkingUserId(portalUser.userId)}
+                    >
+                      Désactiver l’accès
+                    </button>
+                  )
+                ) : null}
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {canWrite ? (
+          <form
+            className="mt-4 flex flex-col gap-3 border-t border-line pt-4 sm:flex-row sm:items-end"
+            onSubmit={(event) => {
+              event.preventDefault();
+              setPortalError(null);
+              if (!portalEmail.trim()) {
+                setPortalError("E-mail requis.");
+                return;
+              }
+              linkPortalUser.mutate({
+                clientId: client.id,
+                email: portalEmail,
+              });
+            }}
+          >
+            <label className="flex flex-1 flex-col gap-1 text-xs font-medium text-muted">
+              E-mail de l’utilisateur existant
+              <input
+                type="email"
+                value={portalEmail}
+                onChange={(event) => setPortalEmail(event.target.value)}
+                className={INPUT}
+                autoComplete="email"
+              />
+            </label>
+            <button
+              type="submit"
+              className={PRIMARY}
+              disabled={linkPortalUser.isPending}
+            >
+              {linkPortalUser.isPending ? "Activation…" : "Activer l’accès"}
+            </button>
+          </form>
+        ) : null}
+
+        {portalError ? (
+          <p role="alert" className="mt-2 text-sm text-[var(--wc-crit-text)]">
+            {portalError}
+          </p>
+        ) : null}
+        <p className="mt-3 text-xs text-muted">
+          L’utilisateur doit déjà exister dans le tenant. L’auto-inscription
+          publique n’est pas activée.
+        </p>
       </section>
 
       <section className="rounded-xl border border-line bg-surface p-5">

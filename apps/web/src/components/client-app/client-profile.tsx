@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
+import type { NotificationChannel } from "@wasteconnect/contracts";
 import { fr } from "@wasteconnect/i18n";
 import { api } from "@/trpc/client";
 import { Button } from "@/components/ui/button";
@@ -36,6 +37,26 @@ export function ClientProfile() {
   const [form, setForm] = useState(EMPTY);
   const [open, setOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [profileOpen, setProfileOpen] = useState(false);
+  const [profileError, setProfileError] = useState<string | null>(null);
+  const [profileForm, setProfileForm] = useState<{
+    phone: string;
+    email: string;
+    notificationPreference: NotificationChannel;
+  }>({ phone: "", email: "", notificationPreference: "email" });
+
+  const updateProfile = api.clientApp.profile.update.useMutation({
+    onSuccess: () => {
+      toast.success(c.profile.profileSaved);
+      setProfileOpen(false);
+      setProfileError(null);
+      void utils.clientApp.me.invalidate();
+    },
+    onError: (mutationError) => {
+      setProfileError(mutationError.message || c.profile.profileError);
+      toast.error(mutationError.message || c.profile.profileError);
+    },
+  });
 
   const save = api.clientApp.addresses.upsert.useMutation({
     onSuccess: () => {
@@ -148,6 +169,124 @@ export function ClientProfile() {
             <dd className="text-right font-medium text-ink">{client.email || "—"}</dd>
           </div>
         </dl>
+
+        {!profileOpen ? (
+          <Button
+            size="md"
+            variant="secondary"
+            className="mt-4 w-full"
+            onClick={() => {
+              setProfileForm({
+                phone: client.phone,
+                email: client.email ?? "",
+                notificationPreference:
+                  (client.notificationPreference as NotificationChannel) ??
+                  "email",
+              });
+              setProfileError(null);
+              setProfileOpen(true);
+            }}
+          >
+            {c.profile.editProfile}
+          </Button>
+        ) : (
+          <form
+            className="mt-4 grid gap-3 rounded-xl border border-line p-3"
+            onSubmit={(event) => {
+              event.preventDefault();
+              setProfileError(null);
+              if (profileForm.phone.trim().length < 6) {
+                setProfileError(c.newRequest.requiredError);
+                return;
+              }
+              updateProfile.mutate({
+                phone: profileForm.phone,
+                email: profileForm.email,
+                notificationPreference: profileForm.notificationPreference,
+              });
+            }}
+          >
+            <p className="text-xs leading-relaxed text-muted">
+              {c.profile.profileHint}
+            </p>
+            <Field label={c.profile.phone} htmlFor="profile-phone">
+              <input
+                id="profile-phone"
+                value={profileForm.phone}
+                onChange={(event) =>
+                  setProfileForm((value) => ({
+                    ...value,
+                    phone: event.target.value,
+                  }))
+                }
+                className={inputClass}
+                inputMode="tel"
+                autoComplete="tel"
+              />
+            </Field>
+            <Field label={c.profile.email} htmlFor="profile-email">
+              <input
+                id="profile-email"
+                type="email"
+                value={profileForm.email}
+                onChange={(event) =>
+                  setProfileForm((value) => ({
+                    ...value,
+                    email: event.target.value,
+                  }))
+                }
+                className={inputClass}
+                autoComplete="email"
+              />
+            </Field>
+            <Field
+              label={c.profile.preference}
+              htmlFor="profile-preference"
+            >
+              <select
+                id="profile-preference"
+                value={profileForm.notificationPreference}
+                onChange={(event) =>
+                  setProfileForm((value) => ({
+                    ...value,
+                    notificationPreference: event.target
+                      .value as NotificationChannel,
+                  }))
+                }
+                className={inputClass}
+              >
+                <option value="email">{c.profile.preferenceEmail}</option>
+                <option value="sms">{c.profile.preferenceSms}</option>
+                <option value="whatsapp">{c.profile.preferenceWhatsapp}</option>
+                <option value="none">{c.profile.preferenceNoChannel}</option>
+              </select>
+            </Field>
+            {profileError ? (
+              <p
+                role="alert"
+                className="text-sm font-medium text-[var(--wc-crit-text)]"
+              >
+                {profileError}
+              </p>
+            ) : null}
+            <div className="flex flex-wrap gap-2">
+              <Button type="submit" size="md" disabled={updateProfile.isPending}>
+                {updateProfile.isPending
+                  ? c.common.saving
+                  : c.profile.saveProfile}
+              </Button>
+              <Button
+                type="button"
+                size="md"
+                variant="secondary"
+                onClick={() => setProfileOpen(false)}
+                disabled={updateProfile.isPending}
+              >
+                {c.profile.cancelEdit}
+              </Button>
+            </div>
+          </form>
+        )}
       </section>
 
       <section className="mt-4 rounded-2xl border border-line bg-surface p-4">
@@ -168,7 +307,7 @@ export function ClientProfile() {
           <h2 className="text-base font-bold text-ink">
             {c.profile.addressesTitle}
           </h2>
-          <Button size="sm" variant="secondary" onClick={() => editAddress(null)}>
+          <Button size="md" variant="secondary" onClick={() => editAddress(null)}>
             {c.profile.addAddress}
           </Button>
         </div>
@@ -202,7 +341,7 @@ export function ClientProfile() {
                     ) : null}
                   </div>
                   <Button
-                    size="sm"
+                    size="md"
                     variant="ghost"
                     onClick={() =>
                       editAddress({

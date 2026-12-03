@@ -57,14 +57,15 @@
 | C1-01 | D0 application client | CDC §8.1–8.5, UX §4 | FAIT | `docs/modules/client-app/00_D0_CADRAGE.md` ; validé le 03/12/2026 |
 | C1-02 | G0 application client | Checklist §2 | FAIT | `docs/modules/client-app/01_G0_PLAN.md` ; validé le 03/12/2026 |
 | C1-03 | Validation porteur D0/G0 | Porte D0/G0 | FAIT | GO explicite du 03/12/2026 ; Q-046→Q-053 tranchées |
-| C1-04 | Espace `/espace-client` + 4 onglets | CDC §8, UX §4 | EN COURS | Layout guard, navigation Accueil/Mes demandes/Aide/Profil, i18n `fr.clientApp` |
-| C1-05 | Accueil et suivi | CDC §8.2, §8.4 | EN COURS | Demande en cours, historique récent, alertes, statut et historique ; UI construite, E2E à ajouter |
-| C1-06 | Demande en 5 étapes | CDC §8.3 | EN COURS | Lieu existant/nouveau, catégories, quantité, créneau préféré, vérification, soumission ; référence serveur |
-| C1-07 | Proposition | CDC §8.4 | EN COURS | Montant, conditions, validité, accepter/refuser ; backend testé, E2E UI à ajouter |
-| C1-08 | Aide/réclamation et profil | CDC §8.1, §8.5 | EN COURS | Formulaire de signalement, liste, coordonnées, lieux, préférences/mentions |
-| C1-09 | Sécurité client | CDC §8, Charte §5 | FAIT (socle) | `clientProcedure` dérive `clientId`, mono-client, ownership testé A→B, RLS `request_status_history` |
+| C1-04 | Espace `/espace-client` + 4 onglets | CDC §8, UX §4 | FAIT (MVP) | Layout guard, navigation 4 onglets, i18n `fr.clientApp` ; E2E Chrome |
+| C1-05 | Accueil et suivi | CDC §8.2, §8.4 | FAIT (MVP) | Demande en cours, historique récent, alertes, statut, historique ; E2E accueil/détail |
+| C1-06 | Demande en 5 étapes | CDC §8.3 | FAIT (MVP) | Lieu, catégories, quantité, créneau préféré, vérification, référence serveur ; E2E 5 étapes |
+| C1-07 | Proposition | CDC §8.4 | FAIT (MVP) | Montant, conditions, validité, accepter/refuser ; test d’intégration + E2E Chrome |
+| C1-08 | Aide/réclamation et profil | CDC §8.1, §8.5 | FAIT (MVP) | Signalement, coordonnées éditables, lieux, préférences, mentions ; E2E profil |
+| C1-09 | Sécurité client | CDC §8, Charte §5 | FAIT (socle) | `clientProcedure`, mono-client, ownership A→B, activation admin, RLS |
 | C1-10 | Migration historique | G0 §5 | FAIT | `0005_tiresome_layla_miller.sql`, append-only, audit et RLS vérifiés |
-| C1-11 | Preuves d’intégration | G0 §7 | EN COURS | `check-requests.ts` couvre création portail, devis, réclamation, ownership ; E2E navigateur à ajouter |
+| C1-11 | Preuves d’intégration | G0 §7 | EN COURS | `check-requests` + `db:check` + E2E Chrome local ; E2E CI à brancher |
+| C1-12 | Activation portail admin | Q-047 | FAIT (MVP) | `clients.portalUsers.link/unlink`, fiche client, test liaison/déliaison |
 
 > **Règle** : aucun module ne passe `FAIT` avant toutes ses lignes CDC
 > `Conforme` avec preuve exécutée. Le prototype marketplace `/app` reste
@@ -76,18 +77,26 @@
   alignés sur ce SHA.
 - `pnpm lint` : vert.
 - `pnpm typecheck` : 8 packages verts.
-- `pnpm test` : 89 tests verts, dont 7 tests contrats `client-app`.
-- `pnpm build` : vert, 13 routes static/dynamic ; `/espace-client` et ses
-  7 routes présentes.
+- `pnpm test` : 93 tests verts, dont 11 tests contrats `client-app`.
+- `pnpm build` : vert, routes `/espace-client`, `/login/continue` et enfants.
 - `pnpm modules:check` (rôle applicatif non-superuser) : création portail,
-  devis, réclamation, ownership A→B, refus sans liaison et multi-client.
+  devis, réclamation, profil, paiement déclaré, activation/déliaison portail,
+  ownership A→B, refus sans liaison et multi-client.
+- E2E navigateur complémentaires : acceptation de devis, déclaration de
+  paiement et création de signalement vérifiées dans Chrome, sans erreur
+  console.
 - `pnpm db:check` : `audit_logs` et `request_status_history` refusent
   UPDATE/DELETE ; isolation RLS `request_status_history` A↔B vérifiée.
 - Smoke HTTP local : login client → `/espace-client` et 5 pages en 200,
   `clientApp.me` et `clientApp.requests.listMine` répondent.
+- E2E navigateur Chrome 390×844 (Playwright) : accueil, liste, demande en
+  5 étapes avec référence `DEM-…`, détail, aide, profil éditable et paiement
+  déclaré ; **0 débordement horizontal**, **0 cible < 44 px**, aucune erreur
+  console.
 - CI GitHub : `quality` + `db-integration` verts sur `main` et `preview`
-  (runs `47077362721` et `47077374910`).
-- E2E navigateur (Playwright) et audit d’accessibilité complet : **à faire**.
+  (runs `47077362721` et `47077374910`) avant la dernière vague.
+- Restent : E2E CI industrialisé, audit de contraste/clavier et états confirmés
+  Missions/Paiements/Réception.
 
 ## P0 — Cadrage et fondations documentaires
 

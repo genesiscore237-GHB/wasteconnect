@@ -58,10 +58,11 @@ Aucune route enfant ne doit être accessible sans ce guard.
 | `client.requests.create` | `requests.create` | `clientId` dérivé serveur, jamais du client |
 | `client.requests.cancel` | `requests.create` (ou permission dédiée) | statut autorisé seulement |
 | `client.quotes.respond` | `quotes.accept` | devis d’une demande du client |
-| `client.profile.get` | `requests.read` | client de la session |
-| `client.profile.update` | permission dédiée à créer | champs autorisés seulement |
+| `client.me` (profil.get) | session + liaison | client de la session |
+| `client.profile.update` | `client.profile.update` | téléphone, e-mail et préférence seulement |
 | `client.addresses.list` | `requests.read` | adresses du client |
 | `client.addresses.upsert` | `requests.create` | adresse du client |
+| `client.payments.declare` | `payments.declare` | paiement déclaré, jamais rapproché |
 | `client.complaints.create` | `complaints.write` | demande du client |
 | `client.complaints.listMine` | `complaints.write` | client de la session |
 

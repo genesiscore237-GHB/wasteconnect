@@ -149,7 +149,7 @@ comme réalisée ou un paiement comme confirmé sans preuve serveur.
 
 | Acteur | Rôle | Permissions existantes | Règle |
 |---|---|---|---|
-| Client | `client` | `requests.read`, `requests.create`, `quotes.accept`, `payments.declare`, `complaints.write` | Ne voit que ses clients/demandes |
+| Client | `client` | `requests.read`, `requests.create`, `client.profile.update`, `quotes.accept`, `payments.declare`, `complaints.write` | Ne voit que ses clients/demandes |
 | Back-office | `admin`, `manager`, etc. | `requests.read.all`, `requests.qualify`, `quotes.write` | Hors périmètre de cet espace |
 | Système | serveur | transitions, audit | Aucune décision côté client |
 

@@ -57,8 +57,16 @@ export function QuoteStatusBadge({ status }: { status: string }) {
 }
 
 export function PaymentStatusBadge({ status }: { status: string }) {
+  const tone =
+    status === "reconciled"
+      ? "success"
+      : ["failed", "disputed", "rejected"].includes(status)
+        ? "danger"
+        : status === "refunded"
+          ? "neutral"
+          : "warning";
   return (
-    <Badge tone={status === "reconciled" ? "success" : status === "rejected" ? "danger" : "warning"}>
+    <Badge tone={tone}>
       {(fr.clientApp.paymentStatus as Record<string, string>)[status] ?? status}
     </Badge>
   );

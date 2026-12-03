@@ -9,7 +9,7 @@ export function ClientLogout({ compact = false }: { compact?: boolean }) {
     <Button
       type="button"
       variant={compact ? "ghost" : "secondary"}
-      size={compact ? "sm" : "md"}
+      size="md"
       onClick={() => {
         void signOut({ callbackUrl: "/login" });
       }}

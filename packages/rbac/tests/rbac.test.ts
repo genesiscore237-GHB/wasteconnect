@@ -24,6 +24,7 @@ describe("RBAC", () => {
 
   it("interdit au client de rapprocher un paiement", () => {
     expect(can("client", "requests.create")).toBe(true);
+    expect(can("client", "client.profile.update")).toBe(true);
     expect(can("client", "payments.reconcile")).toBe(false);
   });
 

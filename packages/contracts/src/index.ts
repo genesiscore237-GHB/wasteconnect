@@ -219,6 +219,30 @@ export const clientUpdateSchema = z.object({
   active: z.boolean(),
 });
 
+/** Champs de profil qu’un client peut modifier lui-même (pas le type ni le nom). */
+export const clientPortalLinkSchema = z.object({
+  clientId: z.string().uuid(),
+  email: z.string().trim().email("E-mail invalide").max(254),
+});
+
+export const clientPortalUnlinkSchema = z.object({
+  clientId: z.string().uuid(),
+  userId: z.string().uuid(),
+});
+
+/** Champs de profil qu’un client peut modifier lui-même (pas le type ni le nom). */
+export const clientProfileUpdateSchema = z.object({
+  phone: z.string().trim().min(6, "Téléphone requis").max(40),
+  email: z
+    .string()
+    .trim()
+    .email("E-mail invalide")
+    .max(254)
+    .optional()
+    .or(z.literal("")),
+  notificationPreference: z.enum(NOTIFICATION_CHANNELS),
+});
+
 export const clientAddressCreateSchema = addressSchema.extend({
   clientId: z.string().uuid(),
 });
@@ -329,6 +353,13 @@ export const paymentDeclareSchema = z.object({
 
 export type ClientCreateInput = z.infer<typeof clientCreateSchema>;
 export type ClientUpdateInput = z.infer<typeof clientUpdateSchema>;
+export type ClientProfileUpdateInput = z.infer<
+  typeof clientProfileUpdateSchema
+>;
+export type ClientPortalLinkInput = z.infer<typeof clientPortalLinkSchema>;
+export type ClientPortalUnlinkInput = z.infer<
+  typeof clientPortalUnlinkSchema
+>;
 export type ClientAddressCreateInput = z.infer<typeof clientAddressCreateSchema>;
 export type ClientAddressUpdateInput = z.infer<typeof clientAddressUpdateSchema>;
 export type ClientContactCreateInput = z.infer<typeof clientContactCreateSchema>;

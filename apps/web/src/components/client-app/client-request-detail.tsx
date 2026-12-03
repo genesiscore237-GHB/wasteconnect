@@ -3,11 +3,12 @@
 import Link from "next/link";
 import { useState } from "react";
 import { toast } from "sonner";
+import type { PaymentMethod } from "@wasteconnect/contracts";
 import { fr } from "@wasteconnect/i18n";
 import { api } from "@/trpc/client";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { inputClass } from "@/components/ui/field";
+import { Field, inputClass } from "@/components/ui/field";
 import { Icon } from "@/components/icons";
 import {
   ErrorState,
@@ -40,6 +41,12 @@ export function ClientRequestDetail({ id }: { id: string }) {
   const utils = api.useUtils();
   const [showCancel, setShowCancel] = useState(false);
   const [cancelReason, setCancelReason] = useState("");
+  const [paymentOpen, setPaymentOpen] = useState(false);
+  const [paymentAmount, setPaymentAmount] = useState("");
+  const [paymentMethod, setPaymentMethod] =
+    useState<PaymentMethod>("mobile_money");
+  const [paymentReference, setPaymentReference] = useState("");
+  const [paymentError, setPaymentError] = useState<string | null>(null);
 
   const respond = api.clientApp.quotes.respond.useMutation({
     onSuccess: (_data, variables) => {
@@ -53,6 +60,21 @@ export function ClientRequestDetail({ id }: { id: string }) {
       void utils.clientApp.requests.current.invalidate();
     },
     onError: (error) => toast.error(error.message || c.quote.error),
+  });
+
+  const declarePayment = api.clientApp.payments.declare.useMutation({
+    onSuccess: () => {
+      toast.success(c.detail.paymentDeclaredSuccess);
+      setPaymentOpen(false);
+      setPaymentError(null);
+      void utils.clientApp.requests.byId.invalidate(id);
+      void utils.clientApp.requests.listMine.invalidate();
+      void utils.clientApp.requests.current.invalidate();
+    },
+    onError: (error) => {
+      setPaymentError(error.message || c.detail.paymentDeclareError);
+      toast.error(error.message || c.detail.paymentDeclareError);
+    },
   });
 
   const cancel = api.clientApp.requests.cancel.useMutation({
@@ -90,6 +112,12 @@ export function ClientRequestDetail({ id }: { id: string }) {
   const quote = row.quote;
   const canQuote = quote?.status === "sent" && row.status === "quote_sent";
   const canCancel = CANCELLABLE.has(row.status);
+  const canDeclarePayment =
+    ["accepted", "to_plan", "in_progress", "partially_done", "done", "closed"].includes(
+      row.status,
+    ) &&
+    (!row.payment ||
+      ["failed", "refunded"].includes(row.payment.status));
   const snapshot = (row.addressSnapshot ?? {}) as {
     city?: string | null;
     district?: string | null;
@@ -343,6 +371,106 @@ export function ClientRequestDetail({ id }: { id: string }) {
             {c.detail.paymentNone}
           </p>
         )}
+
+        {canDeclarePayment && !paymentOpen ? (
+          <Button
+            className="mt-2 w-full"
+            variant="secondary"
+            size="md"
+            onClick={() => {
+              setPaymentAmount(quote?.amountXaf?.toString() ?? "");
+              setPaymentError(null);
+              setPaymentOpen(true);
+            }}
+          >
+            {c.detail.declarePayment}
+          </Button>
+        ) : null}
+
+        {canDeclarePayment && paymentOpen ? (
+          <form
+            className="mt-2 grid gap-3 rounded-xl border border-line bg-surface p-4"
+            onSubmit={(event) => {
+              event.preventDefault();
+              setPaymentError(null);
+              const amount = Number(paymentAmount.replace(",", "."));
+              if (!Number.isFinite(amount) || amount <= 0) {
+                setPaymentError(c.newRequest.requiredError);
+                return;
+              }
+              declarePayment.mutate({
+                requestId: row.id,
+                amountXaf: Math.round(amount),
+                method: paymentMethod,
+                reference: paymentReference.trim() || undefined,
+              });
+            }}
+          >
+            <p className="text-xs leading-relaxed text-muted">
+              {c.detail.paymentDeclareHint}
+            </p>
+            <Field label={c.detail.paymentAmount} htmlFor="payment-amount">
+              <input
+                id="payment-amount"
+                value={paymentAmount}
+                onChange={(event) => setPaymentAmount(event.target.value)}
+                className={inputClass}
+                inputMode="numeric"
+              />
+            </Field>
+            <Field label={c.detail.paymentMethod} htmlFor="payment-method">
+              <select
+                id="payment-method"
+                value={paymentMethod}
+                onChange={(event) =>
+                  setPaymentMethod(event.target.value as PaymentMethod)
+                }
+                className={inputClass}
+              >
+                {Object.entries(c.paymentMethod).map(([value, label]) => (
+                  <option key={value} value={value}>
+                    {label}
+                  </option>
+                ))}
+              </select>
+            </Field>
+            <Field
+              label={c.detail.paymentReference}
+              htmlFor="payment-reference"
+            >
+              <input
+                id="payment-reference"
+                value={paymentReference}
+                onChange={(event) => setPaymentReference(event.target.value)}
+                className={inputClass}
+              />
+            </Field>
+            {paymentError ? (
+              <p
+                role="alert"
+                className="text-sm font-medium text-[var(--wc-crit-text)]"
+              >
+                {paymentError}
+              </p>
+            ) : null}
+            <div className="flex flex-wrap gap-2">
+              <Button type="submit" size="md" disabled={declarePayment.isPending}>
+                {declarePayment.isPending
+                  ? c.common.saving
+                  : c.detail.paymentDeclare}
+              </Button>
+              <Button
+                type="button"
+                size="md"
+                variant="secondary"
+                onClick={() => setPaymentOpen(false)}
+                disabled={declarePayment.isPending}
+              >
+                {c.common.cancel}
+              </Button>
+            </div>
+          </form>
+        ) : null}
       </section>
 
       <section className="mt-6" aria-labelledby="history-title">

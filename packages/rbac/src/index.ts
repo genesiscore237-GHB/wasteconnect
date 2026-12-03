@@ -39,6 +39,7 @@ export const PERMISSIONS = [
   "requests.create",
   "requests.create.assisted",
   "requests.qualify",
+  "client.profile.update",
   "quotes.write",
   "quotes.accept",
   "missions.read",
@@ -72,6 +73,7 @@ export const PERMISSION_LABELS: Record<Permission, string> = {
   "requests.create": "Créer une demande",
   "requests.create.assisted": "Créer une demande pour un client",
   "requests.qualify": "Qualifier une demande",
+  "client.profile.update": "Modifier ses coordonnées client",
   "quotes.write": "Créer / modifier les devis",
   "quotes.accept": "Accepter / refuser un devis",
   "missions.read": "Consulter les missions",
@@ -122,6 +124,7 @@ export const ROLE_PERMISSIONS: Record<Role, readonly Permission[]> = {
   client: [
     "requests.read",
     "requests.create",
+    "client.profile.update",
     "quotes.accept",
     "payments.declare",
     "complaints.write",

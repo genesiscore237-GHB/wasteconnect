@@ -321,6 +321,44 @@ async function main() {
     assert.equal(portalAccepted.quote.status, "accepted");
     assert.equal(portalAccepted.request.status, "accepted");
 
+    const updatedProfile = await portalCaller.clientApp.profile.update({
+      phone: "+237677777777",
+      email: `portail-maj-${suffix}@wasteconnect.local`,
+      notificationPreference: "sms",
+    });
+    assert.equal(updatedProfile.notificationPreference, "sms");
+    assert.equal(updatedProfile.phone, "+237677777777");
+
+    const declaredPayment = await portalCaller.clientApp.payments.declare({
+      requestId: portalCreated.id,
+      amountXaf: 12_000,
+      method: "mobile_money",
+      reference: `PAY-${suffix}`,
+    });
+    assert.equal(declaredPayment.status, "declared");
+    assert.ok(declaredPayment.declaredAt, "Date de déclaration absente");
+    const detailWithPayment = await portalCaller.clientApp.requests.byId(
+      portalCreated.id,
+    );
+    assert.equal(detailWithPayment.payment?.status, "declared");
+
+    let duplicatePaymentRefused = false;
+    try {
+      await portalCaller.clientApp.payments.declare({
+        requestId: portalCreated.id,
+        amountXaf: 12_000,
+        method: "cash",
+      });
+    } catch (error) {
+      duplicatePaymentRefused =
+        error instanceof TRPCError && error.code === "BAD_REQUEST";
+    }
+    assert.equal(
+      duplicatePaymentRefused,
+      true,
+      "Un second paiement déclaré a été accepté",
+    );
+
     const secondClient = await adminCaller.clients.create({
       type: "individual",
       name: `Client B ${suffix}`,
@@ -399,6 +437,25 @@ async function main() {
       "Un utilisateur sans liaison client a accédé à l’espace client",
     );
 
+    const linked = await adminCaller.clients.portalUsers.link({
+      clientId: clientRow.id,
+      email: unlinkedEmail,
+    });
+    assert.equal(linked.alreadyLinked, false);
+    const meAfterLink = await unlinkedCaller.clientApp.me();
+    assert.equal(meAfterLink.client.id, clientRow.id);
+    await adminCaller.clients.portalUsers.unlink({
+      clientId: clientRow.id,
+      userId: unlinkedUser.id,
+    });
+    let relinkMissing = false;
+    try {
+      await unlinkedCaller.clientApp.me();
+    } catch (error) {
+      relinkMissing = error instanceof TRPCError && error.code === "FORBIDDEN";
+    }
+    assert.equal(relinkMissing, true, "La désactivation du portail a échoué");
+
     const multiEmail = `req-multi-${suffix}@wasteconnect.local`;
     const multiHash = await hashSecret("TestPortal2026!");
     const [multiUser] = await withTenant(db, adminAuth.tenant.id, (tx) =>
@@ -446,7 +503,7 @@ async function main() {
     );
 
     console.log(
-      "Demandes OK — création, transitions, devis, acceptation, audit, espace client, ownership, réclamations.",
+      "Demandes OK — création, transitions, devis, espace client, activation portail, profil, paiement déclaré, ownership, réclamations.",
     );
   } finally {
     // Les historiques de statut sont append-only : les fixtures de test ne

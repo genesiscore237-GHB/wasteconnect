@@ -1,11 +1,13 @@
-import { and, desc, eq, isNull } from "drizzle-orm";
+import { and, desc, eq, inArray, isNull } from "drizzle-orm";
 import { TRPCError } from "@trpc/server";
 import {
   clientAddressUpsertSchema,
   clientCancelRequestSchema,
   clientComplaintCreateSchema,
+  clientProfileUpdateSchema,
   clientRequestCreateSchema,
   idSchema,
+  paymentDeclareSchema,
   quoteDecisionSchema,
   type RequestStatus,
 } from "@wasteconnect/contracts";
@@ -53,6 +55,15 @@ const CANCELLABLE: RequestStatus[] = [
   "to_plan",
 ];
 
+const PAYABLE: RequestStatus[] = [
+  "accepted",
+  "to_plan",
+  "in_progress",
+  "partially_done",
+  "done",
+  "closed",
+];
+
 export const clientRouter = router({
   me: clientProcedure.query(async ({ ctx }) => {
     const [client] = await ctx.db
@@ -88,6 +99,58 @@ export const clientRouter = router({
         name: ctx.tenant.name,
       },
     };
+  }),
+
+  profile: router({
+    update: clientPermissionProcedure("client.profile.update")
+      .input(clientProfileUpdateSchema)
+      .mutation(async ({ ctx, input }) => {
+        const [before] = await ctx.db
+          .select()
+          .from(clients)
+          .where(
+            and(
+              eq(clients.id, ctx.clientId),
+              eq(clients.tenantId, ctx.tenant.id),
+              eq(clients.active, true),
+            ),
+          )
+          .limit(1);
+        if (!before) notFound("Compte client introuvable");
+
+        const [updated] = await ctx.db
+          .update(clients)
+          .set({
+            phone: input.phone,
+            email: input.email || null,
+            notificationPreference: input.notificationPreference,
+          })
+          .where(
+            and(
+              eq(clients.id, before.id),
+              eq(clients.tenantId, ctx.tenant.id),
+            ),
+          )
+          .returning();
+        if (!updated) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
+
+        await writeAudit(ctx.db, {
+          tenantId: ctx.tenant.id,
+          actorId: ctx.user.id,
+          action: "CLIENT_PROFILE_UPDATED",
+          entity: "client",
+          entityId: before.id,
+          before,
+          after: updated,
+        });
+
+        return {
+          id: updated.id,
+          phone: updated.phone,
+          email: updated.email,
+          notificationPreference: updated.notificationPreference,
+        };
+      }),
   }),
 
   referentials: clientProcedure.query(async ({ ctx }) => {
@@ -574,6 +637,71 @@ export const clientRouter = router({
           })
           .returning();
         return created;
+      }),
+  }),
+
+  payments: router({
+    declare: clientPermissionProcedure("payments.declare")
+      .input(paymentDeclareSchema)
+      .mutation(async ({ ctx, input }) => {
+        const [request] = await ctx.db
+          .select()
+          .from(requests)
+          .where(
+            and(
+              eq(requests.id, input.requestId),
+              eq(requests.tenantId, ctx.tenant.id),
+              eq(requests.clientId, ctx.clientId),
+            ),
+          )
+          .for("update")
+          .limit(1);
+        if (!request) notFound("Demande introuvable");
+        if (!PAYABLE.includes(request.status as RequestStatus)) {
+          badRequest("Le paiement ne peut pas être déclaré dans ce statut");
+        }
+
+        const [existing] = await ctx.db
+          .select({ id: payments.id, status: payments.status })
+          .from(payments)
+          .where(
+            and(
+              eq(payments.tenantId, ctx.tenant.id),
+              eq(payments.requestId, request.id),
+              inArray(payments.status, ["pending", "declared", "reconciled"]),
+            ),
+          )
+          .limit(1);
+        if (existing) {
+          badRequest("Un paiement est déjà déclaré ou en cours de traitement");
+        }
+
+        const [payment] = await ctx.db
+          .insert(payments)
+          .values({
+            tenantId: ctx.tenant.id,
+            requestId: request.id,
+            amountXaf: input.amountXaf,
+            method: input.method,
+            status: "declared",
+            reference: input.reference ?? null,
+            proofUrl: input.proofUrl ?? null,
+            declaredBy: ctx.user.id,
+            declaredAt: new Date(),
+          })
+          .returning();
+        if (!payment) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
+
+        await writeAudit(ctx.db, {
+          tenantId: ctx.tenant.id,
+          actorId: ctx.user.id,
+          action: "PAYMENT_DECLARED_CLIENT",
+          entity: "payment",
+          entityId: payment.id,
+          after: payment,
+        });
+
+        return payment;
       }),
   }),
 

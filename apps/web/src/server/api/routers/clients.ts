@@ -6,6 +6,8 @@ import {
   clientContactCreateSchema,
   clientContactUpdateSchema,
   clientCreateSchema,
+  clientPortalLinkSchema,
+  clientPortalUnlinkSchema,
   clientUpdateSchema,
   idSchema,
 } from "@wasteconnect/contracts";
@@ -13,8 +15,12 @@ import {
   addresses,
   clientContacts,
   clients,
+  clientUsers,
   requests,
+  roles,
   serviceZones,
+  userRoles,
+  users,
 } from "@wasteconnect/db";
 import { permissionProcedure, router } from "../trpc";
 import { writeAudit } from "../../audit";
@@ -98,11 +104,29 @@ export const clientsRouter = router({
         .where(and(eq(requests.clientId, client.id), eq(requests.tenantId, ctx.tenant.id)))
         .orderBy(desc(requests.createdAt));
 
+      const portalUsers = await ctx.db
+        .select({
+          userId: clientUsers.userId,
+          name: users.name,
+          email: users.email,
+          active: users.active,
+        })
+        .from(clientUsers)
+        .innerJoin(users, eq(clientUsers.userId, users.id))
+        .where(
+          and(
+            eq(clientUsers.clientId, client.id),
+            eq(users.tenantId, ctx.tenant.id),
+          ),
+        )
+        .orderBy(users.email);
+
       return {
         ...client,
         addresses: addressRows.map((row) => ({ ...row.address, zoneName: row.zoneName })),
         contacts,
         requests: requestHistory,
+        portalUsers,
       };
     }),
 
@@ -396,6 +420,163 @@ export const clientsRouter = router({
         });
 
         return row;
+      }),
+  }),
+
+  portalUsers: router({
+    list: permissionProcedure("clients.read")
+      .input(idSchema)
+      .query(async ({ ctx, input }) => {
+        const [client] = await ctx.db
+          .select({ id: clients.id })
+          .from(clients)
+          .where(
+            and(eq(clients.id, input), eq(clients.tenantId, ctx.tenant.id)),
+          )
+          .limit(1);
+        if (!client) notFound("Client introuvable");
+
+        return ctx.db
+          .select({
+            userId: clientUsers.userId,
+            name: users.name,
+            email: users.email,
+            active: users.active,
+          })
+          .from(clientUsers)
+          .innerJoin(users, eq(clientUsers.userId, users.id))
+          .where(
+            and(
+              eq(clientUsers.clientId, client.id),
+              eq(users.tenantId, ctx.tenant.id),
+            ),
+          )
+          .orderBy(users.email);
+      }),
+
+    link: permissionProcedure("clients.write")
+      .input(clientPortalLinkSchema)
+      .mutation(async ({ ctx, input }) => {
+        const [client] = await ctx.db
+          .select({ id: clients.id, name: clients.name })
+          .from(clients)
+          .where(
+            and(
+              eq(clients.id, input.clientId),
+              eq(clients.tenantId, ctx.tenant.id),
+              eq(clients.active, true),
+            ),
+          )
+          .limit(1);
+        if (!client) notFound("Client introuvable ou inactif");
+
+        const email = input.email.toLowerCase();
+        const [user] = await ctx.db
+          .select({ id: users.id, email: users.email, active: users.active })
+          .from(users)
+          .where(and(eq(users.tenantId, ctx.tenant.id), eq(users.email, email)))
+          .limit(1);
+        if (!user) notFound("Utilisateur introuvable pour cet e-mail");
+        if (!user.active) badRequest("Utilisateur inactif");
+
+        const existingLinks = await ctx.db
+          .select({ clientId: clientUsers.clientId })
+          .from(clientUsers)
+          .innerJoin(clients, eq(clientUsers.clientId, clients.id))
+          .where(
+            and(
+              eq(clientUsers.userId, user.id),
+              eq(clients.tenantId, ctx.tenant.id),
+            ),
+          );
+        if (existingLinks.some((link) => link.clientId !== client.id)) {
+          badRequest(
+            "Cet utilisateur est déjà rattaché à un autre client (mono-client)",
+          );
+        }
+        if (existingLinks.some((link) => link.clientId === client.id)) {
+          return { userId: user.id, email: user.email, alreadyLinked: true };
+        }
+
+        const [clientRole] = await ctx.db
+          .select({ id: roles.id })
+          .from(roles)
+          .where(
+            and(eq(roles.tenantId, ctx.tenant.id), eq(roles.code, "client")),
+          )
+          .limit(1);
+
+        await ctx.db.insert(clientUsers).values({
+          userId: user.id,
+          clientId: client.id,
+        });
+        if (clientRole) {
+          await ctx.db
+            .insert(userRoles)
+            .values({ userId: user.id, roleId: clientRole.id })
+            .onConflictDoNothing();
+        }
+
+        await writeAudit(ctx.db, {
+          tenantId: ctx.tenant.id,
+          actorId: ctx.user.id,
+          action: "CLIENT_PORTAL_USER_LINKED",
+          entity: "client_user",
+          entityId: user.id,
+          after: { clientId: client.id, userId: user.id, email: user.email },
+        });
+
+        return { userId: user.id, email: user.email, alreadyLinked: false };
+      }),
+
+    unlink: permissionProcedure("clients.write")
+      .input(clientPortalUnlinkSchema)
+      .mutation(async ({ ctx, input }) => {
+        const [client] = await ctx.db
+          .select({ id: clients.id })
+          .from(clients)
+          .where(
+            and(
+              eq(clients.id, input.clientId),
+              eq(clients.tenantId, ctx.tenant.id),
+            ),
+          )
+          .limit(1);
+        if (!client) notFound("Client introuvable");
+
+        const [link] = await ctx.db
+          .select({ userId: clientUsers.userId })
+          .from(clientUsers)
+          .innerJoin(users, eq(clientUsers.userId, users.id))
+          .where(
+            and(
+              eq(clientUsers.clientId, client.id),
+              eq(clientUsers.userId, input.userId),
+              eq(users.tenantId, ctx.tenant.id),
+            ),
+          )
+          .limit(1);
+        if (!link) notFound("Liaison portail introuvable");
+
+        await ctx.db
+          .delete(clientUsers)
+          .where(
+            and(
+              eq(clientUsers.clientId, client.id),
+              eq(clientUsers.userId, input.userId),
+            ),
+          );
+
+        await writeAudit(ctx.db, {
+          tenantId: ctx.tenant.id,
+          actorId: ctx.user.id,
+          action: "CLIENT_PORTAL_USER_UNLINKED",
+          entity: "client_user",
+          entityId: input.userId,
+          before: { clientId: client.id, userId: input.userId },
+        });
+
+        return { userId: input.userId };
       }),
   }),
 });

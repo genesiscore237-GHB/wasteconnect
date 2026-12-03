@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
   clientComplaintCreateSchema,
+  clientPortalLinkSchema,
+  clientProfileUpdateSchema,
   clientRequestCreateSchema,
 } from "../src/index";
 
@@ -49,6 +51,48 @@ describe("application client — création de demande", () => {
   it("refuse un créneau vide", () => {
     expect(
       clientRequestCreateSchema.safeParse({ ...BASE, slotWindow: "" }).success,
+    ).toBe(false);
+  });
+});
+
+describe("application client — profil", () => {
+  it("accepte une mise à jour de coordonnées", () => {
+    expect(
+      clientProfileUpdateSchema.safeParse({
+        phone: "+237677777777",
+        email: "client@example.com",
+        notificationPreference: "sms",
+      }).success,
+    ).toBe(true);
+  });
+
+  it("refuse un téléphone trop court", () => {
+    expect(
+      clientProfileUpdateSchema.safeParse({
+        phone: "123",
+        email: "",
+        notificationPreference: "email",
+      }).success,
+    ).toBe(false);
+  });
+});
+
+describe("application client — activation portail", () => {
+  it("accepte une liaison par e-mail", () => {
+    expect(
+      clientPortalLinkSchema.safeParse({
+        clientId: CLIENT_ID,
+        email: "client@example.com",
+      }).success,
+    ).toBe(true);
+  });
+
+  it("refuse un e-mail invalide", () => {
+    expect(
+      clientPortalLinkSchema.safeParse({
+        clientId: CLIENT_ID,
+        email: "pas-un-email",
+      }).success,
     ).toBe(false);
   });
 });
