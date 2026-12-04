@@ -223,6 +223,25 @@ SLA et E2E restent à faire.
 
 ---
 
+## Module Notifications in-app
+
+| ID | Exigence | Source | Code / données | Preuve | Statut |
+|---|---|---|---|---|---|
+| NOTIF-01 | Destinataires portail du client | CDC §11 | `client_users`, `notifyClientPortal` | `check-collector-app`, `check-requests` | Conforme (MVP) |
+| NOTIF-02 | Mission acceptée | CDC §11 | `mission_accepted` | `check-collector-app` | Conforme |
+| NOTIF-03 | Réception | CDC §11 | `reception_recorded` | code branché ; test dédié à ajouter | **Partiel** |
+| NOTIF-04 | Paiement rapproché | CDC §11 | `payment_reconciled` | `check-requests` | Conforme |
+| NOTIF-05 | Réclamation | CDC §11 | `complaint_status` | `check-requests` | Conforme |
+| NOTIF-06 | Isolation tenant/utilisateur | CDC §17 | `clientApp.alerts` | `check-requests` multi-client | Conforme |
+| NOTIF-07 | Aucun canal externe simulé | CDC §11 | service in-app | revue de code | Conforme |
+| NOTIF-08 | Pas de doublon par événement | D0 NOTIF-08 | appel unique après audit | revue + tests d’intégration | **Partiel** |
+
+**Verdict Notifications** : `EN COURS` — notifications in-app branchées et
+testées sur mission/paiement/réclamation ; réception à prouver, canaux
+externes et modèles non livrés.
+
+---
+
 ## Modules à venir
 
 | Module | D0 requis | Statut |
@@ -233,7 +252,7 @@ SLA et E2E restent à faire.
 | Preuves & réception | `docs/modules/reception/00_D0_CADRAGE.md` | **D0/G0 validés — réception en cours ; preuves différées** |
 | Paiements | `docs/modules/payments/00_D0_CADRAGE.md` | **D0/G0 validés — rapprochement en cours** |
 | Réclamations | `docs/modules/complaints/00_D0_CADRAGE.md` | **D0/G0 validés — traitement back-office en cours** |
-| Notifications | `docs/modules/notifications/00_D0_CADRAGE.md` | Non commencé |
+| Notifications | `docs/modules/notifications/00_D0_CADRAGE.md` | **D0/G0 validés — in-app en cours ; canaux externes différés** |
 | Rapports | `docs/modules/reports/00_D0_CADRAGE.md` | Non commencé |
 
 Aucun de ces modules ne peut être marqué `FAIT` sans D0, lignes de traçabilité et

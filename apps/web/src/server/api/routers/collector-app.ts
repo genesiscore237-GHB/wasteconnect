@@ -26,6 +26,7 @@ import {
   router,
 } from "../trpc";
 import { writeAudit } from "../../audit";
+import { notifyClientPortal } from "../../services/notifications";
 
 function notFound(message: string): never {
   throw new TRPCError({ code: "NOT_FOUND", message });
@@ -271,6 +272,26 @@ export const collectorAppRouter = router({
           before: mission,
           after: updated,
         });
+
+        if (input.decision === "accepted") {
+          const [request] = await ctx.db
+            .select({
+              clientId: requests.clientId,
+              reference: requests.reference,
+            })
+            .from(requests)
+            .where(eq(requests.id, mission.requestId))
+            .limit(1);
+          if (request) {
+            await notifyClientPortal(ctx.db, {
+              tenantId: ctx.tenant.id,
+              clientId: request.clientId,
+              type: "mission_accepted",
+              title: "Collecte acceptée",
+              body: `La mission de la demande ${request.reference} a été acceptée par le collecteur.`,
+            });
+          }
+        }
 
         return { id: updated.id, status: updated.status };
       }),

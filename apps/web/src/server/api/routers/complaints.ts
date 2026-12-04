@@ -16,6 +16,7 @@ import {
 import { clients, complaints, requests, users } from "@wasteconnect/db";
 import { permissionProcedure, router } from "../trpc";
 import { writeAudit } from "../../audit";
+import { notifyClientPortal } from "../../services/notifications";
 
 const assignedUser = alias(users, "complaint_assigned_user");
 const creatorUser = alias(users, "complaint_creator_user");
@@ -237,6 +238,16 @@ export const complaintsRouter = router({
         before,
         after: updated,
       });
+
+      if (before.clientId) {
+        await notifyClientPortal(ctx.db, {
+          tenantId: ctx.tenant.id,
+          clientId: before.clientId,
+          type: "complaint_status",
+          title: "Réclamation mise à jour",
+          body: `Votre réclamation « ${before.subject} » est maintenant au statut « ${updated.status} ».`,
+        });
+      }
       return updated;
     }),
 });

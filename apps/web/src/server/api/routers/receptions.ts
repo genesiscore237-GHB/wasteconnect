@@ -17,6 +17,7 @@ import {
 } from "@wasteconnect/db";
 import { permissionProcedure, router } from "../trpc";
 import { writeAudit } from "../../audit";
+import { notifyClientPortal } from "../../services/notifications";
 
 function notFound(message: string): never {
   throw new TRPCError({ code: "NOT_FOUND", message });
@@ -239,6 +240,27 @@ export const receptionsRouter = router({
         entityId: created.id,
         after: created,
       });
+
+      const [request] = await ctx.db
+        .select({
+          clientId: requests.clientId,
+          reference: requests.reference,
+        })
+        .from(requests)
+        .where(eq(requests.id, mission.requestId))
+        .limit(1);
+      if (request) {
+        await notifyClientPortal(ctx.db, {
+          tenantId: ctx.tenant.id,
+          clientId: request.clientId,
+          type: "reception_recorded",
+          title:
+            created.status === "refused"
+              ? "Réception refusée"
+              : "Réception enregistrée",
+          body: `La réception de la demande ${request.reference} a été enregistrée avec le statut « ${created.status} ».`,
+        });
+      }
       return created;
     }),
 
@@ -346,6 +368,27 @@ export const receptionsRouter = router({
         before,
         after: updated,
       });
+
+      const [request] = await ctx.db
+        .select({
+          clientId: requests.clientId,
+          reference: requests.reference,
+        })
+        .from(requests)
+        .where(eq(requests.id, mission.requestId))
+        .limit(1);
+      if (request) {
+        await notifyClientPortal(ctx.db, {
+          tenantId: ctx.tenant.id,
+          clientId: request.clientId,
+          type: "reception_recorded",
+          title:
+            updated.status === "refused"
+              ? "Réception refusée"
+              : "Réception mise à jour",
+          body: `La réception de la demande ${request.reference} a été mise à jour avec le statut « ${updated.status} ».`,
+        });
+      }
       return updated;
     }),
 

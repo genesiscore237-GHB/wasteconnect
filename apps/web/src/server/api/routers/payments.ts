@@ -4,6 +4,7 @@ import { idSchema } from "@wasteconnect/contracts";
 import { clients, payments, requests } from "@wasteconnect/db";
 import { permissionProcedure, router } from "../trpc";
 import { writeAudit } from "../../audit";
+import { notifyClientPortal } from "../../services/notifications";
 
 function notFound(message: string): never {
   throw new TRPCError({ code: "NOT_FOUND", message });
@@ -78,6 +79,24 @@ export const paymentsRouter = router({
         before,
         after: row,
       });
+
+      const [request] = await ctx.db
+        .select({
+          clientId: requests.clientId,
+          reference: requests.reference,
+        })
+        .from(requests)
+        .where(eq(requests.id, before.requestId))
+        .limit(1);
+      if (request) {
+        await notifyClientPortal(ctx.db, {
+          tenantId: ctx.tenant.id,
+          clientId: request.clientId,
+          type: "payment_reconciled",
+          title: "Paiement confirmé",
+          body: `Le paiement de la demande ${request.reference} a été rapproché.`,
+        });
+      }
       return row;
     }),
 });

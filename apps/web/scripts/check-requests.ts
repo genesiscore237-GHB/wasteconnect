@@ -390,6 +390,11 @@ async function main() {
       reason: "Nouvelle information du client",
     });
     assert.equal(reopenedComplaint.status, "open");
+    const alertsAfterComplaint = await portalCaller.clientApp.alerts();
+    assert.ok(
+      alertsAfterComplaint.some((alert) => alert.type === "complaint_status"),
+      "Notification de réclamation absente",
+    );
 
     let complaintsForbidden = false;
     try {
@@ -511,6 +516,13 @@ async function main() {
       portalCreated.id,
     );
     assert.equal(detailAfterReconcile.payment?.status, "reconciled");
+    const alertsAfterReconcile = await portalCaller.clientApp.alerts();
+    assert.ok(
+      alertsAfterReconcile.some(
+        (alert) => alert.type === "payment_reconciled",
+      ),
+      "Notification de paiement rapproché absente",
+    );
 
     const paymentAuditRows = await withTenant(
       db,

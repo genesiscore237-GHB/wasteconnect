@@ -127,6 +127,8 @@
 - E2E navigateur réclamation (Chrome 1440×900, CI) : prise en charge,
   priorité haute, démarrage, résolution et clôture ; fixture
   `seed-complaint-e2e.ts`.
+- Notifications in-app : mission acceptée (testée), paiement rapproché et
+  réclamation (testés), réception (branchée). Aucun e-mail/SMS/push simulé.
 - Restent : preuves binaires M-FILES, paiements partiels/rejetés, reçus,
   exports, rémunération, catégories/notes/SLA des réclamations.
 
@@ -382,10 +384,14 @@
 
 | ID | Exigence | Source | Statut | Preuve |
 |---|---|---|---|---|
-| NOT-01 | Notifications in-app | CDC §8 | EN COURS (socle) | Table `notifications` + `clientApp.alerts` |
+| NOT-01 | Notifications in-app | CDC §11 | FAIT (MVP) | `notifyClientPortal` : mission acceptée, réception, paiement, réclamation |
 | NOT-02 | Push / SMS / e-mail (fournisseur à valider) | Q-015 | NON COMMENCÉ | |
-| NOT-03 | Modèles de messages | CDC §8 | NON COMMENCÉ | |
+| NOT-03 | Modèles de messages | CDC §11 | NON COMMENCÉ | |
 | NOT-04 | Préférences et consentement | CDC §8 | EN COURS (profil) | `notification_preference` + `client.profile.update` |
+
+> **D0/G0** : `docs/modules/notifications/00_D0_CADRAGE.md` et
+> `01_G0_PLAN.md` — GO porteur du 04/12/2026. In-app uniquement ; les canaux
+> externes restent non branchés et non annoncés.
 
 ## M10 — Tableaux de bord et rapports
 

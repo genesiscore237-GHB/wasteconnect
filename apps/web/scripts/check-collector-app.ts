@@ -3,6 +3,7 @@ import { eq } from "drizzle-orm";
 import { TRPCError } from "@trpc/server";
 import type { Session } from "next-auth";
 import {
+  clientUsers,
   collectorCategories,
   collectors,
   collectorZones,
@@ -62,6 +63,8 @@ async function main() {
   let collectorId: string | null = null;
   let missionId: string | null = null;
   let collectorUserId: string | null = null;
+  let clientUserId: string | null = null;
+  let clientPortalEmail: string | null = null;
 
   try {
     const adminAuth = await authenticateCredentials({
@@ -89,6 +92,29 @@ async function main() {
       phone: "+237600000200",
       notificationPreference: "email",
     });
+    clientPortalEmail = `pwa-client-${suffix}@wasteconnect.local`;
+    const clientPasswordHash = await hashSecret("TestClient2026!");
+    const [clientUser] = await withTenant(db, adminAuth.tenant.id, (tx) =>
+      tx
+        .insert(users)
+        .values({
+          tenantId: adminAuth.tenant.id,
+          email: clientPortalEmail!,
+          name: "Client PWA notifications",
+          passwordHash: clientPasswordHash,
+          role: "client",
+          active: true,
+        })
+        .returning({ id: users.id }),
+    );
+    assert.ok(clientUser, "Utilisateur client portail non créé");
+    clientUserId = clientUser.id;
+    await withTenant(db, adminAuth.tenant.id, (tx) =>
+      tx.insert(clientUsers).values({
+        userId: clientUser.id,
+        clientId: clientRow.id,
+      }),
+    );
     const request = await admin.requests.create({
       clientId: clientRow.id,
       categories: [category.id],
@@ -200,8 +226,24 @@ async function main() {
     });
     assert.equal(started.status, "en_route");
 
+    const clientAuth = await authenticateCredentials({
+      db,
+      tenantCode,
+      email: clientPortalEmail!,
+      password: "TestClient2026!",
+    });
+    assert.equal(clientAuth.ok, true);
+    const clientCaller = appRouter.createCaller({
+      session: toSession(clientAuth),
+    });
+    const alerts = await clientCaller.clientApp.alerts();
+    assert.ok(
+      alerts.some((alert) => alert.type === "mission_accepted"),
+      "Notification de mission acceptée absente",
+    );
+
     console.log(
-      "PWA collecteur OK — liste, ownership, acceptation et transition.",
+      "PWA collecteur OK — liste, ownership, acceptation, notification et transition.",
     );
   } finally {
     if (tenantId) {
@@ -227,6 +269,13 @@ async function main() {
             .where(eq(userRoles.userId, collectorUserId));
           await tx.delete(sessions).where(eq(sessions.userId, collectorUserId));
           // L'utilisateur reste : audit_logs.actor_id est protégé en append-only.
+        }
+        if (clientUserId) {
+          await tx
+            .delete(clientUsers)
+            .where(eq(clientUsers.userId, clientUserId));
+          await tx.delete(sessions).where(eq(sessions.userId, clientUserId));
+          await tx.delete(users).where(eq(users.id, clientUserId));
         }
       });
     }
