@@ -25,18 +25,21 @@
 | `payments.reconcile` | `payments.reconcile` | `pending`/`declared` → `reconciled` |
 | `payments.partial` | `payments.reconcile` | montant partiel < déclaré → `partial` |
 | `payments.reject` | `payments.reconcile` | motif obligatoire → `failed` |
+| `payments.byId` | `payments.read` | fiche/reçu |
+| `payments.exportCsv` | `payments.read` | CSV tenant + audit |
 
 ## 3. UI
 
-- `/gestion/paiements` : recherche, filtre statut, liste.
-- Bouton **Rapprocher** avec confirmation et feedback toast.
-- Affichage explicite « Déclaré » vs « Rapproché ».
+- `/gestion/paiements` : recherche, filtres statut, liste, export CSV.
+- Boutons **Rapprocher**, **Partiel**, **Rejeter** avec confirmation.
+- `/gestion/paiements/[id]/recu` : reçu interne imprimable.
+- Affichage explicite des statuts et montants confirmés.
 - États loading/vide/erreur, 44 px.
 
 ## 4. Tests
 
 - Intégration : déclaration client, liste admin, rapprochement, partiel,
-  rejet, audit, double rapprochement refusé, refus client.
+  rejet, reçu, export CSV, audit, double rapprochement refusé, refus client.
 - Build/typecheck/lint.
 - E2E Chrome admin : filtre, confirmation et statut rapproché.
 

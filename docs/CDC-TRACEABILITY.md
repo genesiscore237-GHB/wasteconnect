@@ -198,10 +198,12 @@ E2E restent à faire.
 | PAY-BO-07 | UI liste/action | D0 PAY-BO-07 | `/gestion/paiements` | E2E navigateur rapprochement + statut | Conforme (MVP) |
 | PAY-BO-08 | Rejet motivé | Réf. §10 | `payments.reject` | `check-requests` statut failed + motif | Conforme (MVP) |
 | PAY-BO-09 | Paiement partiel | Réf. §10 | `payments.partial`, `confirmed_amount_xaf` | `check-requests` montant confirmé 6000 | Conforme (MVP) |
+| PAY-BO-10 | Reçu interne | D0 PAY-BO-10 | `/gestion/paiements/[id]/recu` | `payments.byId` + build | Conforme (MVP) |
+| PAY-BO-11 | Export CSV | D0 PAY-BO-11 | `payments.exportCsv` | `check-requests` CSV + audit | Conforme (MVP) |
 
 **Verdict Paiements** : `EN COURS` — déclaration client, rapprochement,
-partiel et rejet motivé prouvés ; reçus, exports, rémunération et E2E partiel
-restent à faire.
+partiel, rejet motivé, reçu et export CSV prouvés ; rémunération et E2E
+partiel restent à faire.
 
 ---
 

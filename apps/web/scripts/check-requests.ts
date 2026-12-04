@@ -592,6 +592,31 @@ async function main() {
     );
     assert.equal(paymentAuditRows.length, 1, "Audit de rapprochement absent");
 
+    const paymentDetail = await adminCaller.payments.byId(
+      declaredPayment.id,
+    );
+    assert.equal(paymentDetail.status, "reconciled");
+    assert.ok(paymentDetail.clientName, "Client absent du reçu");
+    const exported = await adminCaller.payments.exportCsv();
+    assert.match(exported.filename, /^paiements-\d{4}-\d{2}-\d{2}\.csv$/);
+    assert.ok(exported.csv.includes("montant_declare_xaf"));
+    assert.ok(exported.csv.includes(portalCreated.reference));
+    const exportAuditRows = await withTenant(
+      db,
+      adminAuth.tenant.id,
+      (tx) =>
+        tx
+          .select({ id: auditLogs.id })
+          .from(auditLogs)
+          .where(
+            and(
+              eq(auditLogs.entity, "payment"),
+              eq(auditLogs.action, "PAYMENTS_EXPORTED"),
+            ),
+          ),
+    );
+    assert.ok(exportAuditRows.length >= 1, "Audit d’export absent");
+
     const partialRequest = await adminCaller.requests.create({
       clientId: clientRow.id,
       categories: [category.id],

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 import {
@@ -70,6 +71,19 @@ export function PaymentsManager() {
     },
     onError: (error) => toast.error(error.message || c.actionError),
   });
+  const exportCsv = api.payments.exportCsv.useMutation({
+    onSuccess: ({ filename, csv }) => {
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement("a");
+      anchor.href = url;
+      anchor.download = filename;
+      anchor.click();
+      URL.revokeObjectURL(url);
+      toast.success(c.exportToast);
+    },
+    onError: (error) => toast.error(error.message || c.actionError),
+  });
 
   const canReconcile =
     me.data?.permissions.includes("payments.reconcile") ?? false;
@@ -91,9 +105,19 @@ export function PaymentsManager() {
 
   return (
     <div className="flex flex-col gap-5">
-      <header>
-        <h1 className="text-2xl font-bold text-ink">{c.title}</h1>
-        <p className="mt-1 text-sm text-muted">{c.subtitle}</p>
+      <header className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-bold text-ink">{c.title}</h1>
+          <p className="mt-1 text-sm text-muted">{c.subtitle}</p>
+        </div>
+        <button
+          type="button"
+          className="min-h-11 rounded-md border border-line px-4 text-sm font-semibold text-ink hover:bg-[var(--wc-surface-2)] disabled:opacity-60"
+          onClick={() => exportCsv.mutate()}
+          disabled={exportCsv.isPending}
+        >
+          {c.exportCsv}
+        </button>
       </header>
 
       <div className="flex flex-wrap items-end gap-3">
@@ -200,6 +224,14 @@ export function PaymentsManager() {
                   <p className="mt-2 text-xs text-muted">
                     {c.reason}: {payment.statusReason}
                   </p>
+                ) : null}
+                {["reconciled", "partial"].includes(payment.status) ? (
+                  <Link
+                    href={`/gestion/paiements/${payment.id}/recu`}
+                    className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-accent"
+                  >
+                    {c.receipt}
+                  </Link>
                 ) : null}
                 {canThis ? (
                   <div className="mt-3 flex flex-wrap items-center gap-2">

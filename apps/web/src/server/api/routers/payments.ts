@@ -40,6 +40,92 @@ export const paymentsRouter = router({
     }));
   }),
 
+  byId: permissionProcedure("payments.read")
+    .input(idSchema)
+    .query(async ({ ctx, input }) => {
+      const [row] = await ctx.db
+        .select({
+          payment: payments,
+          reference: requests.reference,
+          requestStatus: requests.status,
+          clientName: clients.name,
+        })
+        .from(payments)
+        .innerJoin(requests, eq(payments.requestId, requests.id))
+        .innerJoin(clients, eq(requests.clientId, clients.id))
+        .where(
+          and(
+            eq(payments.id, input),
+            eq(payments.tenantId, ctx.tenant.id),
+          ),
+        )
+        .limit(1);
+      if (!row) notFound("Paiement introuvable");
+      return {
+        ...row.payment,
+        reference: row.reference,
+        requestStatus: row.requestStatus,
+        clientName: row.clientName,
+      };
+    }),
+
+  exportCsv: permissionProcedure("payments.read").mutation(async ({ ctx }) => {
+    const rows = await ctx.db
+      .select({
+        payment: payments,
+        reference: requests.reference,
+        clientName: clients.name,
+      })
+      .from(payments)
+      .innerJoin(requests, eq(payments.requestId, requests.id))
+      .innerJoin(clients, eq(requests.clientId, clients.id))
+      .where(eq(payments.tenantId, ctx.tenant.id))
+      .orderBy(desc(payments.declaredAt), desc(payments.createdAt));
+
+    const escape = (value: unknown) => {
+      const text = value == null ? "" : String(value);
+      return `"${text.replaceAll('"', '""')}"`;
+    };
+    const header = [
+      "demande",
+      "client",
+      "montant_declare_xaf",
+      "montant_confirme_xaf",
+      "mode",
+      "statut",
+      "reference_paiement",
+      "declare_le",
+      "decide_le",
+      "motif",
+    ];
+    const lines = rows.map((row) =>
+      [
+        row.reference,
+        row.clientName,
+        row.payment.amountXaf,
+        row.payment.confirmedAmountXaf,
+        row.payment.method,
+        row.payment.status,
+        row.payment.reference,
+        row.payment.declaredAt?.toISOString(),
+        row.payment.reconciledAt?.toISOString(),
+        row.payment.statusReason,
+      ]
+        .map(escape)
+        .join(";"),
+    );
+    const csv = `\uFEFF${header.join(";")}\n${lines.join("\n")}\n`;
+
+    await writeAudit(ctx.db, {
+      tenantId: ctx.tenant.id,
+      actorId: ctx.user.id,
+      action: "PAYMENTS_EXPORTED",
+      entity: "payment",
+      after: { count: rows.length },
+    });
+    return { filename: `paiements-${new Date().toISOString().slice(0, 10)}.csv`, csv };
+  }),
+
   reconcile: permissionProcedure("payments.reconcile")
     .input(idSchema)
     .mutation(async ({ ctx, input }) => {

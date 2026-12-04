@@ -1238,7 +1238,18 @@
     "reason": "Motif",
     "partialToast": "Paiement partiel enregistré",
     "rejectToast": "Paiement rejeté",
-    "confirmedAmount": "Montant confirmé"
+    "confirmedAmount": "Montant confirmé",
+    "exportCsv": "Exporter CSV",
+    "exportToast": "Export CSV généré",
+    "receipt": "Reçu",
+    "receiptTitle": "Reçu de paiement",
+    "receiptBack": "Retour aux paiements",
+    "receiptNotice": "Justificatif interne d’un paiement rapproché. Il ne remplace pas un reçu bancaire ou fiscal.",
+    "print": "Imprimer",
+    "request": "Demande",
+    "declaredAmount": "Montant déclaré",
+    "decidedAt": "Décision le",
+    "noReceipt": "Aucun reçu disponible pour ce statut."
   },
   "complaintsAdmin": {
     "title": "Réclamations & incidents",

@@ -39,13 +39,15 @@ Inclus :
 - rapprochement manuel d'un paiement déclaré ;
 - rejet motivé et paiement partiel avec montant confirmé ;
 - audit du rapprochement, du rejet et du partiel ;
+- reçu interne imprimable pour un paiement rapproché ou partiel ;
+- export CSV filtré par tenant, audité ;
 - permissions serveur `payments.read` / `payments.reconcile` ;
 - UI responsive, états loading/vide/erreur, i18n.
 
 Exclu / différé :
 
 - paiement en ligne, carte et webhook bancaire ;
-- réception de reçus, exports et rémunération ;
+- reçus fiscaux/bancaires et rémunération ;
 - remboursements et contestations avancées ;
 - modification du montant déclaré après décision.
 
@@ -62,10 +64,13 @@ Exclu / différé :
 | PAY-BO-07 | UI | `/gestion/paiements`, états et cibles 44 px |
 | PAY-BO-08 | Rejet motivé | `declared` → `failed`, motif obligatoire, audit |
 | PAY-BO-09 | Paiement partiel | montant confirmé < déclaré, statut `partial`, audit |
+| PAY-BO-10 | Reçu interne | page imprimable, mention non fiscale |
+| PAY-BO-11 | Export CSV | tenant, colonnes explicites, audit |
 
 ## 4. API
 
-`payments.list`, `payments.reconcile`, `payments.partial`, `payments.reject`.
+`payments.list`, `payments.byId`, `payments.exportCsv`, `payments.reconcile`,
+`payments.partial`, `payments.reject`.
 Le client continue d'utiliser `clientApp.payments.declare`, qui ne confirme
 jamais le paiement.
 
@@ -73,5 +78,5 @@ jamais le paiement.
 
 - Encaissement réel ou intégration bancaire.
 - Rapprochement automatique.
-- Reçus, exports, rémunération collecteur.
+- Reçus fiscaux/bancaires, rémunération collecteur.
 - Remboursements et contestations avancées.
