@@ -95,6 +95,7 @@ export const paymentsRouter = router({
           type: "payment_reconciled",
           title: "Paiement confirmé",
           body: `Le paiement de la demande ${request.reference} a été rapproché.`,
+          eventKey: `payment_reconciled:${row.id}`,
         });
       }
       return row;

@@ -234,7 +234,7 @@ SLA et E2E restent à faire.
 | NOTIF-05 | Réclamation | CDC §11 | `complaint_status` | `check-requests` | Conforme |
 | NOTIF-06 | Isolation tenant/utilisateur | CDC §17 | `clientApp.alerts` | `check-requests` multi-client | Conforme |
 | NOTIF-07 | Aucun canal externe simulé | CDC §11 | service in-app | revue de code | Conforme |
-| NOTIF-08 | Pas de doublon par événement | D0 NOTIF-08 | appel unique après audit | revue + tests d’intégration | **Partiel** |
+| NOTIF-08 | Pas de doublon par événement | D0 NOTIF-08 | `event_key` + index unique | `check-requests` doublon `payment_reconciled` supprimé | Conforme |
 
 **Verdict Notifications** : `EN COURS` — notifications in-app branchées et
 testées sur mission/paiement/réclamation ; réception à prouver, canaux

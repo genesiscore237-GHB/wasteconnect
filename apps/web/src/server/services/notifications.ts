@@ -18,6 +18,7 @@ export interface ClientNotificationInput {
   type: ClientNotificationType;
   title: string;
   body?: string;
+  eventKey: string;
 }
 
 /**
@@ -34,15 +35,19 @@ export async function notifyClientPortal(
       .from(clientUsers)
       .where(eq(clientUsers.clientId, input.clientId));
     if (recipients.length === 0) return 0;
-    await db.insert(notifications).values(
-      recipients.map((recipient) => ({
-        tenantId: input.tenantId,
-        userId: recipient.userId,
-        type: input.type,
-        title: input.title.slice(0, 200),
-        body: input.body ?? null,
-      })),
-    );
+    await db
+      .insert(notifications)
+      .values(
+        recipients.map((recipient) => ({
+          tenantId: input.tenantId,
+          userId: recipient.userId,
+          type: input.type,
+          title: input.title.slice(0, 200),
+          body: input.body ?? null,
+          eventKey: input.eventKey,
+        })),
+      )
+      .onConflictDoNothing();
     return recipients.length;
   } catch (error) {
     console.error("Notification client non créée", {

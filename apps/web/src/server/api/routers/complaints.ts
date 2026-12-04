@@ -246,6 +246,7 @@ export const complaintsRouter = router({
           type: "complaint_status",
           title: "Réclamation mise à jour",
           body: `Votre réclamation « ${before.subject} » est maintenant au statut « ${updated.status} ».`,
+          eventKey: `complaint_status:${updated.id}:${updated.status}:${updated.updatedAt.toISOString()}`,
         });
       }
       return updated;

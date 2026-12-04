@@ -672,10 +672,18 @@ export const notifications = pgTable(
     type: varchar("type", { length: 40 }).notNull(),
     title: varchar("title", { length: 200 }).notNull(),
     body: text("body"),
+    eventKey: varchar("event_key", { length: 120 }),
     readAt: timestamp("read_at", { withTimezone: true }),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
-  (t) => [index("notifications_tenant_user_idx").on(t.tenantId, t.userId)],
+  (t) => [
+    index("notifications_tenant_user_idx").on(t.tenantId, t.userId),
+    uniqueIndex("notifications_tenant_user_event_uq").on(
+      t.tenantId,
+      t.userId,
+      t.eventKey,
+    ),
+  ],
 );
 
 export type Tenant = typeof tenants.$inferSelect;

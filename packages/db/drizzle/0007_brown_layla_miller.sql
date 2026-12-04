@@ -1,0 +1,2 @@
+ALTER TABLE "notifications" ADD COLUMN "event_key" varchar(120);--> statement-breakpoint
+CREATE UNIQUE INDEX "notifications_tenant_user_event_uq" ON "notifications" USING btree ("tenant_id","user_id","event_key");

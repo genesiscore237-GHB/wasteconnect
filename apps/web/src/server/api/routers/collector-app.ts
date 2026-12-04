@@ -289,6 +289,7 @@ export const collectorAppRouter = router({
               type: "mission_accepted",
               title: "Collecte acceptée",
               body: `La mission de la demande ${request.reference} a été acceptée par le collecteur.`,
+              eventKey: `mission_accepted:${mission.id}`,
             });
           }
         }

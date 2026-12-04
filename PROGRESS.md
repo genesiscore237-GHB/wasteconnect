@@ -128,7 +128,8 @@
   priorité haute, démarrage, résolution et clôture ; fixture
   `seed-complaint-e2e.ts`.
 - Notifications in-app : mission acceptée (testée), paiement rapproché et
-  réclamation (testés), réception (branchée). Aucun e-mail/SMS/push simulé.
+  réclamation (testés), réception (branchée). Migration `0007` ajoute
+  `event_key` et l’anti-doublon, testé sur le paiement.
 - Restent : preuves binaires M-FILES, paiements partiels/rejetés, reçus,
   exports, rémunération, catégories/notes/SLA des réclamations.
 
@@ -384,7 +385,7 @@
 
 | ID | Exigence | Source | Statut | Preuve |
 |---|---|---|---|---|
-| NOT-01 | Notifications in-app | CDC §11 | FAIT (MVP) | `notifyClientPortal` : mission acceptée, réception, paiement, réclamation |
+| NOT-01 | Notifications in-app | CDC §11 | FAIT (MVP) | `notifyClientPortal`, `event_key` anti-doublon ; mission/réception/paiement/réclamation |
 | NOT-02 | Push / SMS / e-mail (fournisseur à valider) | Q-015 | NON COMMENCÉ | |
 | NOT-03 | Modèles de messages | CDC §11 | NON COMMENCÉ | |
 | NOT-04 | Préférences et consentement | CDC §8 | EN COURS (profil) | `notification_preference` + `client.profile.update` |

@@ -259,6 +259,7 @@ export const receptionsRouter = router({
               ? "Réception refusée"
               : "Réception enregistrée",
           body: `La réception de la demande ${request.reference} a été enregistrée avec le statut « ${created.status} ».`,
+          eventKey: `reception_recorded:${created.id}:${created.status}`,
         });
       }
       return created;
@@ -387,6 +388,7 @@ export const receptionsRouter = router({
               ? "Réception refusée"
               : "Réception mise à jour",
           body: `La réception de la demande ${request.reference} a été mise à jour avec le statut « ${updated.status} ».`,
+          eventKey: `reception_recorded:${updated.id}:${updated.status}`,
         });
       }
       return updated;

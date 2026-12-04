@@ -15,6 +15,7 @@ import {
 import { hashSecret } from "@wasteconnect/auth";
 import { authenticateCredentials, type AuthResult } from "../src/server/auth/service";
 import { appRouter } from "../src/server/api/root";
+import { notifyClientPortal } from "../src/server/services/notifications";
 
 /**
  * Test d'intégration clients + demandes + devis.
@@ -522,6 +523,38 @@ async function main() {
         (alert) => alert.type === "payment_reconciled",
       ),
       "Notification de paiement rapproché absente",
+    );
+
+    const notificationKey = `payment_reconciled:${declaredPayment.id}`;
+    const countNotifications = () =>
+      withTenant(db, adminAuth.tenant.id, (tx) =>
+        tx
+          .select({ id: notifications.id })
+          .from(notifications)
+          .where(
+            and(
+              eq(notifications.tenantId, adminAuth.tenant.id),
+              eq(notifications.type, "payment_reconciled"),
+              eq(notifications.eventKey, notificationKey),
+            ),
+          ),
+      );
+    const beforeDuplicate = await countNotifications();
+    await withTenant(db, adminAuth.tenant.id, (tx) =>
+      notifyClientPortal(tx, {
+        tenantId: adminAuth.tenant.id,
+        clientId: clientRow.id,
+        type: "payment_reconciled",
+        title: "Doublon test",
+        body: "Cette notification ne doit pas être dupliquée.",
+        eventKey: notificationKey,
+      }),
+    );
+    const afterDuplicate = await countNotifications();
+    assert.equal(
+      afterDuplicate.length,
+      beforeDuplicate.length,
+      "Notification dupliquée malgré l’eventKey",
     );
 
     const paymentAuditRows = await withTenant(
