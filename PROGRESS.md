@@ -73,8 +73,8 @@
 
 **Preuves C1 exécutées le 03/12/2026** :
 
-- Code `ae597eb` ; `main`, `origin/main`, `preview` et `origin/preview`
-  alignés sur `ae597eb` (qualité + intégration DB + migrations 0006→0009
+- Code `374da50` ; `main`, `origin/main`, `preview` et `origin/preview`
+  alignés sur `374da50` (qualité + intégration DB + migrations 0006→0009
   + E2E navigateur/axe CI).
 - `pnpm lint` : vert.
 - `pnpm typecheck` : 8 packages verts.
@@ -103,9 +103,9 @@
 - Alertes in-app : lecture filtrée par utilisateur et marquage comme lue testés
   dans `check-requests`.
 - CI GitHub : `quality` + `db-integration` verts sur `main` et `preview`
-  (runs `47303667022` et `47303680757`, commit `ae597eb`). L’E2E navigateur
+  (runs `47333073917` et `47333083507`, commit `374da50`). L’E2E navigateur
   Chrome + axe AA, les tests collecteurs, missions, réception, paiements,
-  réclamations, notifications et PWA collecteur sont exécutés en CI.
+  réclamations, notifications, rapports et PWA collecteur sont exécutés en CI.
 - Réception à destination : `pnpm build` expose `/gestion/receptions` et
   `/gestion/receptions/[id]` ; `check-missions` couvre création, quantité,
   motif obligatoire, catégories destination, unicité, audit
