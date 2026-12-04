@@ -125,7 +125,7 @@
   priorité, transitions, résolution obligatoire, clôture, réouverture motivée,
   audit et refus client. Migration `0006_optimal_reaper.sql` appliquée en CI.
 - E2E navigateur réclamation (Chrome 1440×900, CI) : prise en charge,
-  priorité haute, démarrage, résolution et clôture ; fixture
+  priorité haute, catégorie, démarrage, résolution et clôture ; fixture
   `seed-complaint-e2e.ts`.
 - Réclamations : catégorie normalisée et notes internes ajoutées (migration
   `0008`), avec auteur/date et audit.

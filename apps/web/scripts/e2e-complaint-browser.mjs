@@ -64,8 +64,12 @@ try {
   await page.waitForSelector("text=Réclamation prise en charge", {
     timeout: 30_000,
   });
-  await card.locator("select").selectOption("high");
+  await card.locator("select").nth(0).selectOption("high");
   await page.waitForSelector("text=Priorité mise à jour", {
+    timeout: 30_000,
+  });
+  await card.locator("select").nth(1).selectOption("security_damage");
+  await page.waitForSelector("text=Catégorie mise à jour", {
     timeout: 30_000,
   });
   await card.getByRole("button", { name: "Démarrer le traitement" }).click();
@@ -87,7 +91,7 @@ try {
     .waitFor({ state: "visible", timeout: 30_000 });
 
   console.log(
-    "Réclamations E2E OK — prise en charge, priorité, résolution et clôture.",
+    "Réclamations E2E OK — prise en charge, priorité, catégorie, résolution et clôture.",
   );
 } finally {
   await browser.close();
