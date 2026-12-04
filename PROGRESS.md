@@ -73,9 +73,9 @@
 
 **Preuves C1 exécutées le 03/12/2026** :
 
-- Code `badd9b7` ; `main`, `origin/main`, `preview` et `origin/preview`
-  alignés sur `badd9b7` (qualité + intégration DB + migration 0006 + E2E
-  navigateur/axe CI).
+- Code `79265f4` ; `main`, `origin/main`, `preview` et `origin/preview`
+  alignés sur `79265f4` (qualité + intégration DB + migrations 0006/0007 +
+  E2E navigateur/axe CI).
 - `pnpm lint` : vert.
 - `pnpm typecheck` : 8 packages verts.
 - `pnpm test` : 101 tests verts, dont 11 contrats `client-app`, 3 contrats
@@ -103,7 +103,7 @@
 - Alertes in-app : lecture filtrée par utilisateur et marquage comme lue testés
   dans `check-requests`.
 - CI GitHub : `quality` + `db-integration` verts sur `main` et `preview`
-  (runs `47236470082` et `47236489910`, commit `badd9b7`). L’E2E navigateur
+  (runs `47241471822` et `47241691141`, commit `79265f4`). L’E2E navigateur
   Chrome + axe AA, les tests collecteurs, missions, réception, paiements,
   réclamations, notifications et PWA collecteur sont exécutés en CI.
 - Réception à destination : `pnpm build` expose `/gestion/receptions` et
