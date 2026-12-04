@@ -216,10 +216,12 @@ restent à faire.
 | RECL-BO-07 | Audit | Charte M-AUDIT | `COMPLAINT_*` | `check-requests` audit | Conforme |
 | RECL-BO-08 | Permissions | CDC §17 | `complaints.read/write` | `check-requests` refus client | Conforme |
 | RECL-BO-09 | UI | D0 RECL-BO-09 | `/gestion/reclamations` | E2E navigateur prise en charge → clôture | Conforme (MVP) |
+| RECL-BO-10 | Catégorie normalisée | CDC §10.8 | `complaints.category`, `setCategory`, UI | `check-requests` catégorie security_damage | Conforme (MVP) |
+| RECL-BO-11 | Notes internes | CDC §10.8 | `complaints.notes`, `addNote`, UI | `check-requests` note auteur/date | Conforme (MVP) |
 
 **Verdict Réclamations** : `EN COURS` — traitement back-office, affectation,
-priorité, cycle de vie et résolution prouvés ; catégories, notes multiples,
-SLA et E2E restent à faire.
+priorité, catégorie, notes, cycle de vie, résolution et E2E prouvés ; SLA,
+pièces jointes et incidents collecteur restent à faire.
 
 ---
 

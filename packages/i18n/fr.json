@@ -1267,6 +1267,14 @@
     "actionError": "L’action a échoué.",
     "resolutionRequired": "Une résolution est requise.",
     "reopenReasonRequired": "Un motif de réouverture est requis.",
-    "aria": "Liste des réclamations"
+    "aria": "Liste des réclamations",
+    "category": "Catégorie",
+    "categoryToast": "Catégorie mise à jour",
+    "notes": "Notes et échanges",
+    "noNotes": "Aucune note.",
+    "addNote": "Ajouter une note",
+    "notePlaceholder": "Échange ou information complémentaire",
+    "noteToast": "Note ajoutée",
+    "confirmNote": "Enregistrer la note"
   }
 }

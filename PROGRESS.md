@@ -127,6 +127,8 @@
 - E2E navigateur réclamation (Chrome 1440×900, CI) : prise en charge,
   priorité haute, démarrage, résolution et clôture ; fixture
   `seed-complaint-e2e.ts`.
+- Réclamations : catégorie normalisée et notes internes ajoutées (migration
+  `0008`), avec auteur/date et audit.
 - Notifications in-app : mission acceptée, paiement rapproché, réclamation
   et réception testés. Migration `0007` ajoute `event_key` et l’anti-doublon,
   testé sur le paiement.
@@ -368,7 +370,7 @@
 |---|---|---|---|---|
 | RECL-01 | Création d'une réclamation | CDC §10.8 | FAIT (MVP) | `clientApp.complaints.create`, audit `COMPLAINT_CREATED_CLIENT` |
 | RECL-02 | Suivi et affectation | CDC §10.8 | FAIT (MVP) | `complaints.assign`, `/gestion/reclamations` |
-| RECL-03 | Résolution et clôture | Réf. §11 | EN COURS | résolution/clôture/réouverture ; notes multiples à faire |
+| RECL-03 | Résolution et clôture | Réf. §11 | FAIT (MVP) | résolution, clôture, réouverture motivée |
 | RECL-04 | Lien avec demande / mission | Réf. §11 | FAIT (MVP) | `requestId` lié et vérifié côté serveur |
 | RECL-05 | Priorité | CDC §10.8 | FAIT (MVP) | `complaints.setPriority` |
 | RECL-06 | Cycle de vie contrôlé | Réf. §11 | FAIT (MVP) | transitions domaine + tests |
@@ -376,10 +378,13 @@
 | RECL-08 | Audit / historique | Charte M-AUDIT | FAIT (MVP) | actions complaint vérifiées |
 | RECL-09 | Permissions serveur | CDC §17 | FAIT | client refusé en back-office |
 | RECL-10 | UI back-office | D0 RECL-BO-09 | FAIT (MVP) | E2E Chrome prise en charge → clôture |
+| RECL-11 | Catégorie normalisée | CDC §10.8 | FAIT (MVP) | `setCategory`, UI, test |
+| RECL-12 | Notes internes | CDC §10.8 | FAIT (MVP) | `addNote`, auteur/date, test |
 
 > **D0/G0** : `docs/modules/complaints/00_D0_CADRAGE.md` et
-> `01_G0_PLAN.md` — GO porteur du 04/12/2026. Module `EN COURS` : catégories
-> normalisées, notes multiples, SLA et E2E restent à livrer.
+> `01_G0_PLAN.md` — GO porteur du 04/12/2026. Module `EN COURS` : SLA,
+> pièces jointes, incidents collecteur et notifications externes restent à
+> livrer.
 
 ## M09 — Notifications
 

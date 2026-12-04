@@ -43,10 +43,11 @@ Inclus :
 
 Différé :
 
-- catégorie normalisée (référentiel dédié) ;
-- fil de discussion et notes multiples ;
 - SLA, notification externe, pièces jointes ;
 - incidents collecteur détaillés.
+
+La catégorie normalisée et les notes internes sont incluses dans cette
+tranche, avec migration `0008`.
 
 ## 3. Données et évolution
 
@@ -70,11 +71,14 @@ Le rattachement `request_id` / `mission_id` / `client_id` existant est conservé
 | RECL-BO-07 | Audit/histoire | création, affectation, priorité, statut, résolution |
 | RECL-BO-08 | Permissions | `complaints.read/write`, refus client |
 | RECL-BO-09 | UI | `/gestion/reclamations`, états et 44 px |
+| RECL-BO-10 | Catégorie normalisée | référentiel §11, valeur obligatoire |
+| RECL-BO-11 | Notes internes | ajout horodaté, auteur, audit |
 
 ## 5. API
 
 `complaints.list`, `complaints.byId`, `complaints.assign`,
-`complaints.setPriority`, `complaints.transition`.
+`complaints.setPriority`, `complaints.setCategory`, `complaints.addNote`,
+`complaints.transition`.
 
 ## 6. Questions ouvertes
 

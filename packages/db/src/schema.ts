@@ -632,6 +632,13 @@ export const payments = pgTable(
   (t) => [index("payments_tenant_request_idx").on(t.tenantId, t.requestId)],
 );
 
+export interface ComplaintNote {
+  authorId: string;
+  authorName: string;
+  body: string;
+  createdAt: string;
+}
+
 export const complaints = pgTable(
   "complaints",
   {
@@ -646,6 +653,11 @@ export const complaints = pgTable(
     description: text("description").notNull(),
     status: varchar("status", { length: 24 }).notNull().default("open"),
     priority: varchar("priority", { length: 16 }).notNull().default("normal"),
+    category: varchar("category", { length: 40 }).notNull().default("other"),
+    notes: jsonb("notes")
+      .$type<ComplaintNote[]>()
+      .notNull()
+      .default(sql`'[]'::jsonb`),
     resolution: text("resolution"),
     createdBy: uuid("created_by").references(() => users.id, { onDelete: "set null" }),
     assignedTo: uuid("assigned_to").references(() => users.id, { onDelete: "set null" }),

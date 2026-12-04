@@ -3,10 +3,13 @@
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 import {
+  COMPLAINT_CATEGORIES,
+  COMPLAINT_CATEGORY_LABELS,
   COMPLAINT_PRIORITIES,
   COMPLAINT_PRIORITY_LABELS,
   COMPLAINT_STATUSES,
   COMPLAINT_STATUS_LABELS,
+  type ComplaintCategory,
   type ComplaintPriority,
   type ComplaintStatus,
 } from "@wasteconnect/contracts";
@@ -30,8 +33,10 @@ export function ComplaintsManager() {
   const [priority, setPriority] = useState<"all" | ComplaintPriority>("all");
   const [resolutionFor, setResolutionFor] = useState<string | null>(null);
   const [reopenFor, setReopenFor] = useState<string | null>(null);
+  const [noteFor, setNoteFor] = useState<string | null>(null);
   const [resolution, setResolution] = useState("");
   const [reason, setReason] = useState("");
+  const [noteBody, setNoteBody] = useState("");
 
   function invalidate() {
     void utils.complaints.list.invalidate();
@@ -47,6 +52,22 @@ export function ComplaintsManager() {
   const changePriority = api.complaints.setPriority.useMutation({
     onSuccess: () => {
       toast.success(c.priorityToast);
+      invalidate();
+    },
+    onError: (error) => toast.error(error.message || c.actionError),
+  });
+  const changeCategory = api.complaints.setCategory.useMutation({
+    onSuccess: () => {
+      toast.success(c.categoryToast);
+      invalidate();
+    },
+    onError: (error) => toast.error(error.message || c.actionError),
+  });
+  const addNote = api.complaints.addNote.useMutation({
+    onSuccess: () => {
+      toast.success(c.noteToast);
+      setNoteFor(null);
+      setNoteBody("");
       invalidate();
     },
     onError: (error) => toast.error(error.message || c.actionError),
@@ -156,6 +177,13 @@ export function ComplaintsManager() {
               COMPLAINT_PRIORITY_LABELS[
                 complaint.priority as ComplaintPriority
               ] ?? complaint.priority;
+            const categoryLabel =
+              COMPLAINT_CATEGORY_LABELS[
+                complaint.category as ComplaintCategory
+              ] ?? complaint.category;
+            const notes = Array.isArray(complaint.notes)
+              ? complaint.notes
+              : [];
             const canTake =
               canWrite &&
               currentUserId &&
@@ -183,6 +211,9 @@ export function ComplaintsManager() {
                     </span>
                     <span className="rounded-full bg-[var(--wc-surface-2)] px-3 py-1 text-xs font-medium text-muted">
                       {priorityLabel}
+                    </span>
+                    <span className="rounded-full bg-[var(--wc-surface-2)] px-3 py-1 text-xs font-medium text-muted">
+                      {categoryLabel}
                     </span>
                   </div>
                 </div>
@@ -219,6 +250,74 @@ export function ComplaintsManager() {
                   </div>
                 ) : null}
 
+                <div className="mt-4 border-t border-line pt-3">
+                  <h3 className="text-sm font-semibold text-ink">{c.notes}</h3>
+                  {notes.length === 0 ? (
+                    <p className="mt-1 text-xs text-muted">{c.noNotes}</p>
+                  ) : (
+                    <ul className="mt-2 grid gap-2">
+                      {notes.map((note, index) => (
+                        <li
+                          key={`${note.createdAt}-${index}`}
+                          className="rounded-md bg-[var(--wc-surface-2)] p-2 text-xs"
+                        >
+                          <p className="font-medium text-ink">
+                            {note.authorName} · {formatDateTime(note.createdAt)}
+                          </p>
+                          <p className="mt-1 whitespace-pre-line text-ink">
+                            {note.body}
+                          </p>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {canWrite ? (
+                    noteFor === complaint.id ? (
+                      <div className="mt-2 flex flex-col gap-2">
+                        <textarea
+                          value={noteBody}
+                          onChange={(event) => setNoteBody(event.target.value)}
+                          placeholder={c.notePlaceholder}
+                          className={`${inputClass} min-h-20`}
+                        />
+                        <div className="flex flex-wrap gap-2">
+                          <button
+                            type="button"
+                            className="min-h-11 rounded-md bg-accent px-4 text-sm font-semibold text-white disabled:opacity-60"
+                            disabled={addNote.isPending || !noteBody.trim()}
+                            onClick={() =>
+                              addNote.mutate({
+                                id: complaint.id,
+                                body: noteBody,
+                              })
+                            }
+                          >
+                            {c.confirmNote}
+                          </button>
+                          <button
+                            type="button"
+                            className="min-h-11 rounded-md border border-line px-4 text-sm font-semibold text-ink"
+                            onClick={() => setNoteFor(null)}
+                          >
+                            {c.cancel}
+                          </button>
+                        </div>
+                      </div>
+                    ) : (
+                      <button
+                        type="button"
+                        className="mt-2 min-h-11 rounded-md border border-line px-4 text-sm font-semibold text-ink"
+                        onClick={() => {
+                          setNoteFor(complaint.id);
+                          setNoteBody("");
+                        }}
+                      >
+                        {c.addNote}
+                      </button>
+                    )
+                  ) : null}
+                </div>
+
                 {canWrite ? (
                   <div className="mt-4 flex flex-wrap items-center gap-2">
                     <label className="flex items-center gap-2 text-xs text-muted">
@@ -237,6 +336,26 @@ export function ComplaintsManager() {
                         {COMPLAINT_PRIORITIES.map((value) => (
                           <option key={value} value={value}>
                             {COMPLAINT_PRIORITY_LABELS[value]}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                    <label className="flex items-center gap-2 text-xs text-muted">
+                      {c.category}
+                      <select
+                        value={complaint.category}
+                        onChange={(event) =>
+                          changeCategory.mutate({
+                            id: complaint.id,
+                            category: event.target.value as ComplaintCategory,
+                          })
+                        }
+                        className={`${inputClass} min-h-11 w-auto`}
+                        disabled={changeCategory.isPending}
+                      >
+                        {COMPLAINT_CATEGORIES.map((value) => (
+                          <option key={value} value={value}>
+                            {COMPLAINT_CATEGORY_LABELS[value]}
                           </option>
                         ))}
                       </select>

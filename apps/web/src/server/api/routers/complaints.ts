@@ -1,8 +1,10 @@
-import { and, desc, eq } from "drizzle-orm";
+import { and, desc, eq, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
 import { TRPCError } from "@trpc/server";
 import {
   complaintAssignSchema,
+  complaintCategorySchema,
+  complaintNoteSchema,
   complaintPrioritySchema,
   complaintTransitionSchema,
   idSchema,
@@ -175,6 +177,83 @@ export const complaintsRouter = router({
         after: updated,
       });
       return updated;
+    }),
+
+  setCategory: permissionProcedure("complaints.write")
+    .input(complaintCategorySchema)
+    .mutation(async ({ ctx, input }) => {
+      const [before] = await ctx.db
+        .select()
+        .from(complaints)
+        .where(
+          and(
+            eq(complaints.id, input.id),
+            eq(complaints.tenantId, ctx.tenant.id),
+          ),
+        )
+        .limit(1);
+      if (!before) notFound("Réclamation introuvable");
+
+      const [updated] = await ctx.db
+        .update(complaints)
+        .set({ category: input.category, updatedAt: new Date() })
+        .where(eq(complaints.id, before.id))
+        .returning();
+      if (!updated) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
+
+      await writeAudit(ctx.db, {
+        tenantId: ctx.tenant.id,
+        actorId: ctx.user.id,
+        action: "COMPLAINT_CATEGORY_CHANGED",
+        entity: "complaint",
+        entityId: updated.id,
+        before,
+        after: updated,
+      });
+      return updated;
+    }),
+
+  addNote: permissionProcedure("complaints.write")
+    .input(complaintNoteSchema)
+    .mutation(async ({ ctx, input }) => {
+      const [before] = await ctx.db
+        .select()
+        .from(complaints)
+        .where(
+          and(
+            eq(complaints.id, input.id),
+            eq(complaints.tenantId, ctx.tenant.id),
+          ),
+        )
+        .limit(1);
+      if (!before) notFound("Réclamation introuvable");
+
+      const note = {
+        authorId: ctx.user.id,
+        authorName: ctx.user.name,
+        body: input.body,
+        createdAt: new Date().toISOString(),
+      };
+      const [updated] = await ctx.db
+        .update(complaints)
+        .set({
+          notes: sql`${complaints.notes} || ${JSON.stringify([note])}::jsonb`,
+          updatedAt: new Date(),
+        })
+        .where(eq(complaints.id, before.id))
+        .returning();
+      if (!updated) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
+
+      await writeAudit(ctx.db, {
+        tenantId: ctx.tenant.id,
+        actorId: ctx.user.id,
+        action: "COMPLAINT_NOTE_ADDED",
+        entity: "complaint",
+        entityId: updated.id,
+        before,
+        after: updated,
+      });
+      return { id: updated.id, note };
     }),
 
   transition: permissionProcedure("complaints.write")

@@ -348,6 +348,37 @@ export const COMPLAINT_STATUS_LABELS: Record<ComplaintStatus, string> = {
   closed: "Clôturée",
 };
 
+export const COMPLAINT_CATEGORIES = [
+  "address_access",
+  "client_absent",
+  "collector_unavailable",
+  "non_compliant_waste",
+  "quantity_capacity",
+  "partial_collection",
+  "destination_unavailable",
+  "reception_refused",
+  "price_conditions",
+  "payment_issue",
+  "security_damage",
+  "other",
+] as const;
+export type ComplaintCategory = (typeof COMPLAINT_CATEGORIES)[number];
+
+export const COMPLAINT_CATEGORY_LABELS: Record<ComplaintCategory, string> = {
+  address_access: "Adresse ou accès impossible",
+  client_absent: "Client absent",
+  collector_unavailable: "Collecteur indisponible",
+  non_compliant_waste: "Déchets non conformes",
+  quantity_capacity: "Quantité supérieure ou capacité",
+  partial_collection: "Collecte partielle",
+  destination_unavailable: "Point de dépôt indisponible",
+  reception_refused: "Refus de réception",
+  price_conditions: "Prix ou conditions contestés",
+  payment_issue: "Paiement contesté ou échoué",
+  security_damage: "Dommage ou incident de sécurité",
+  other: "Autre incident",
+};
+
 export const COMPLAINT_PRIORITIES = [
   "low",
   "normal",
@@ -377,6 +408,16 @@ export const complaintAssignSchema = z.object({
 export const complaintPrioritySchema = z.object({
   id: z.string().uuid(),
   priority: z.enum(COMPLAINT_PRIORITIES),
+});
+
+export const complaintCategorySchema = z.object({
+  id: z.string().uuid(),
+  category: z.enum(COMPLAINT_CATEGORIES),
+});
+
+export const complaintNoteSchema = z.object({
+  id: z.string().uuid(),
+  body: z.string().trim().min(2, "Note requise").max(4000),
 });
 
 export const complaintTransitionSchema = z.object({
@@ -481,6 +522,8 @@ export type ClientComplaintCreateInput = z.infer<
 >;
 export type ComplaintAssignInput = z.infer<typeof complaintAssignSchema>;
 export type ComplaintPriorityInput = z.infer<typeof complaintPrioritySchema>;
+export type ComplaintCategoryInput = z.infer<typeof complaintCategorySchema>;
+export type ComplaintNoteInput = z.infer<typeof complaintNoteSchema>;
 export type ComplaintTransitionInput = z.infer<
   typeof complaintTransitionSchema
 >;

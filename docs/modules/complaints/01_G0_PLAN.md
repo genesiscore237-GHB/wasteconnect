@@ -8,14 +8,15 @@
 ## 1. Décisions
 
 - Router `complaints` ; le client garde `clientApp.complaints`.
-- Ajout de `priority`, `resolution`, `updated_at` à `complaints`.
+- Ajout de `priority`, `category`, `notes`, `resolution`, `updated_at` à
+  `complaints` (migrations `0006` et `0008`).
 - Statuts : `open`, `qualification`, `assigned`, `in_progress`,
   `waiting_info`, `resolved`, `closed`.
 - Transitions dans `packages/domain` (pure, testée).
 - Résolution obligatoire pour `resolved` et `closed`.
 - Affectation à un utilisateur actif du tenant ; `assignedTo` conservé.
 - Audit de chaque mutation.
-- Aucune discussion/note multiple dans cette tranche.
+- Catégorie normalisée et notes internes incluses.
 
 ## 2. Migration
 
@@ -30,6 +31,8 @@
 | `complaints.byId` | `complaints.read` | tenant |
 | `complaints.assign` | `complaints.write` | utilisateur actif du tenant |
 | `complaints.setPriority` | `complaints.write` | enum priorité |
+| `complaints.setCategory` | `complaints.write` | catégorie normalisée |
+| `complaints.addNote` | `complaints.write` | note horodatée + auteur |
 | `complaints.transition` | `complaints.write` | domaine + résolution |
 
 ## 4. UI
@@ -43,8 +46,8 @@
 
 - Domaine : transitions autorisées/interdites.
 - Contrats : priorité, affectation, transition, résolution.
-- Intégration : liste admin, affectation, priorité, résolution, audit,
-  refus client.
+- Intégration : liste admin, affectation, priorité, catégorie, note,
+  résolution, audit, refus client.
 - UI : build/typecheck + E2E Chrome admin (prise en charge → clôture).
 - CI : volet réclamations dans `check-requests`, `check:e2e-complaint`.
 

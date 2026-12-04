@@ -336,6 +336,23 @@ async function main() {
       priority: "high",
     });
     assert.equal(prioritized.priority, "high");
+    const categorized = await adminCaller.complaints.setCategory({
+      id: complaint.id,
+      category: "security_damage",
+    });
+    assert.equal(categorized.category, "security_damage");
+    const note = await adminCaller.complaints.addNote({
+      id: complaint.id,
+      body: "Échange téléphonique avec le client.",
+    });
+    assert.equal(note.note.authorId, adminAuth.user.id);
+    const complaintWithNote = await adminCaller.complaints.byId(complaint.id);
+    assert.ok(
+      complaintWithNote.notes.some(
+        (entry) => entry.body === "Échange téléphonique avec le client.",
+      ),
+      "Note de réclamation absente",
+    );
     await adminCaller.complaints.transition({
       id: complaint.id,
       to: "in_progress",
