@@ -621,6 +621,8 @@ export const payments = pgTable(
     amountXaf: integer("amount_xaf").notNull(),
     method: varchar("method", { length: 32 }).notNull(),
     status: varchar("status", { length: 32 }).notNull().default("pending"),
+    confirmedAmountXaf: integer("confirmed_amount_xaf"),
+    statusReason: text("status_reason"),
     reference: varchar("reference", { length: 120 }),
     proofUrl: text("proof_url"),
     declaredBy: uuid("declared_by").references(() => users.id, { onDelete: "set null" }),

@@ -1227,7 +1227,18 @@
     "reconciledToast": "Paiement rapproché",
     "actionError": "Le rapprochement a échoué.",
     "noReference": "Sans référence",
-    "aria": "Liste des paiements"
+    "aria": "Liste des paiements",
+    "partial": "Paiement partiel",
+    "failed": "Rejetés",
+    "markPartial": "Marquer partiel",
+    "reject": "Rejeter",
+    "confirmPartial": "Confirmer le partiel",
+    "confirmReject": "Confirmer le rejet",
+    "partialAmount": "Montant confirmé",
+    "reason": "Motif",
+    "partialToast": "Paiement partiel enregistré",
+    "rejectToast": "Paiement rejeté",
+    "confirmedAmount": "Montant confirmé"
   },
   "complaintsAdmin": {
     "title": "Réclamations & incidents",

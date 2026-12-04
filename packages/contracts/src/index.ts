@@ -499,6 +499,17 @@ export const paymentDeclareSchema = z.object({
   proofUrl: z.string().url().optional(),
 });
 
+export const paymentRejectSchema = z.object({
+  id: z.string().uuid(),
+  reason: z.string().trim().min(3, "Motif requis").max(1000),
+});
+
+export const paymentPartialSchema = z.object({
+  id: z.string().uuid(),
+  confirmedAmountXaf: z.number().int().positive("Montant positif requis"),
+  reason: z.string().trim().max(1000).optional(),
+});
+
 export type ClientCreateInput = z.infer<typeof clientCreateSchema>;
 export type ClientUpdateInput = z.infer<typeof clientUpdateSchema>;
 export type ClientProfileUpdateInput = z.infer<
@@ -544,5 +555,7 @@ export type CollectionResultInput = z.infer<typeof collectionResultSchema>;
 export type ReceptionInput = z.infer<typeof receptionSchema>;
 export type ReceptionUpdateInput = z.infer<typeof receptionUpdateSchema>;
 export type PaymentDeclareInput = z.infer<typeof paymentDeclareSchema>;
+export type PaymentRejectInput = z.infer<typeof paymentRejectSchema>;
+export type PaymentPartialInput = z.infer<typeof paymentPartialSchema>;
 
 export * from "./referentials";

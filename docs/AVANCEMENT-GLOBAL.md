@@ -8,11 +8,11 @@
 
 | Indicateur | Valeur | Lecture |
 |---|---:|---|
-| **Avancement global pondéré par l’effort** | **≈ 68 %** | Meilleure estimation pour le CDC complet |
-| Taux de lignes de la matrice d’avancement | **≈ 75 %** (161,5 / 215) | Comptage des lignes, non pondéré |
+| **Avancement global pondéré par l’effort** | **≈ 69 %** | Meilleure estimation pour le CDC complet |
+| Taux de lignes de la matrice d’avancement | **≈ 76 %** (162,5 / 215) | Comptage des lignes, non pondéré |
 | Périmètre pilote (socle + clients + demandes/devis + espace client + collecteurs + missions back-office + UX) | **≈ 89 %** | Presque utilisable en pilote fermé |
 
-La différence entre 68 % et 75 % s’explique par les modules restants, très
+La différence entre 69 % et 76 % s’explique par les modules restants, très
 lourds : Missions (8 exigences), Réception (10), Paiements back-office (6),
 Rapports (5), Administration (6), Sécurité/exploitation (7), Tests de recette
 (7), Genesis (6).
@@ -22,11 +22,11 @@ Rapports (5), Administration (6), Sécurité/exploitation (7), Tests de recette
 - Base : 215 lignes suivies dans `PROGRESS.md`.
 - Score de ligne : `FAIT` = 1 ; `IMPLÉMENTÉ — À AUDITER` = 0,8 ;
   `EN COURS` = 0,45 ; `EN ANALYSE` = 0,1 ; `NON COMMENCÉ`/`BLOQUÉ` = 0.
-- Score global matrice : **161,5 / 215 = 75,1 %**.
+- Score global matrice : **162,5 / 215 = 75,6 %**.
 - Score global pondéré : poids par effort approximatif des modules
   (socle 25 %, clients/demandes 16 %, espace client 12 %, collecteurs 5 %,
   missions/réception 18 %, paiements/réclamations/notifications 12 %, reste 12 %).
-  Résultat : **≈ 68 %**.
+  Résultat : **≈ 69 %**.
 
 ## 3. Par périmètre
 
@@ -39,7 +39,7 @@ Rapports (5), Administration (6), Sécurité/exploitation (7), Tests de recette
 | Missions / preuves / réception | ≈ 35 % | Affectation back-office + PWA collecteur + réception ; preuves et parcours complets à faire |
 | PWA collecteur | ≈ 55 % | Liste, détail, acceptation/refus, profil et transitions ; preuves, incidents et réception à faire |
 | Réception / traçabilité matière | ≈ 55 % | Création, quantité, motif, unicité, catégories destination, permissions, liste et fiche ; édition, preuves et E2E à finir |
-| Paiements / rapprochement | ≈ 45 % | Déclaration client + liste back-office + rapprochement manuel audité ; partiels, reçus, exports et rémunération à faire |
+| Paiements / rapprochement | ≈ 65 % | Déclaration client, liste, rapprochement, partiel et rejet motivé audités ; reçus, exports et rémunération à faire |
 | Réclamations back-office | ≈ 78 % | Liste, affectation, priorité, catégorie, notes, cycle de vie, résolution, audit et E2E ; SLA, pièces jointes et incidents à faire |
 | Notifications | ≈ 55 % | Événements in-app mission/paiement/réclamation/réception testés, anti-doublon ; canaux externes, modèles et préférences à faire |
 | Rapports / administration | ≈ 30 % | Référentiels/audit partiels ; KPI, exports, utilisateurs à faire |
@@ -56,6 +56,6 @@ Rapports (5), Administration (6), Sécurité/exploitation (7), Tests de recette
 5. Validation humaine des règles métier encore ouvertes (Q-001→Q-019, etc.).
 6. Déploiement Vercel validé, smoke tests et journal de déploiement.
 
-**Conclusion** : l’objectif global est à **environ 68 % en effort**, avec un
+**Conclusion** : l’objectif global est à **environ 69 % en effort**, avec un
 socle et un espace client déjà très avancés. Le projet n’est ni terminé ni
 déployable en production à ce stade.

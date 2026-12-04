@@ -37,7 +37,8 @@ Inclus :
 - liste back-office des paiements du tenant ;
 - consultation du montant, mode, référence, demande, client, statut et dates ;
 - rapprochement manuel d'un paiement déclaré ;
-- audit du rapprochement ;
+- rejet motivé et paiement partiel avec montant confirmé ;
+- audit du rapprochement, du rejet et du partiel ;
 - permissions serveur `payments.read` / `payments.reconcile` ;
 - UI responsive, états loading/vide/erreur, i18n.
 
@@ -45,8 +46,8 @@ Exclu / différé :
 
 - paiement en ligne, carte et webhook bancaire ;
 - réception de reçus, exports et rémunération ;
-- paiements partiels, remboursements et contestations (PAY-04/06) ;
-- modification du montant déclaré après rapprochement.
+- remboursements et contestations avancées ;
+- modification du montant déclaré après décision.
 
 ## 3. Exigences normalisées
 
@@ -59,15 +60,18 @@ Exclu / différé :
 | PAY-BO-05 | permissions | `payments.read` / `payments.reconcile`, refus client testé |
 | PAY-BO-06 | Audit | `PAYMENT_RECONCILED` écrit et vérifié |
 | PAY-BO-07 | UI | `/gestion/paiements`, états et cibles 44 px |
+| PAY-BO-08 | Rejet motivé | `declared` → `failed`, motif obligatoire, audit |
+| PAY-BO-09 | Paiement partiel | montant confirmé < déclaré, statut `partial`, audit |
 
 ## 4. API
 
-`payments.list`, `payments.reconcile`. Le client continue d'utiliser
-`clientApp.payments.declare`, qui ne confirme jamais le paiement.
+`payments.list`, `payments.reconcile`, `payments.partial`, `payments.reject`.
+Le client continue d'utiliser `clientApp.payments.declare`, qui ne confirme
+jamais le paiement.
 
 ## 5. Hors périmètre
 
 - Encaissement réel ou intégration bancaire.
 - Rapprochement automatique.
 - Reçus, exports, rémunération collecteur.
-- Gestion des écarts partiels/contestés, à spécifier avant code.
+- Remboursements et contestations avancées.

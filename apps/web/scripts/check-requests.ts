@@ -7,6 +7,7 @@ import {
   clientUsers,
   createDatabase,
   notifications,
+  payments,
   roles,
   userRoles,
   users,
@@ -591,6 +592,83 @@ async function main() {
     );
     assert.equal(paymentAuditRows.length, 1, "Audit de rapprochement absent");
 
+    const partialRequest = await adminCaller.requests.create({
+      clientId: clientRow.id,
+      categories: [category.id],
+      estimatedQuantity: { value: 1, unit: "bag" },
+      address: {
+        city: "Yaoundé",
+        district: "Mvog-Mbi",
+        description: "Demande paiement partiel",
+      },
+      slotDate: futureDate(2),
+      slotWindow: "08:00-10:00",
+    });
+    const [partialPayment] = await withTenant(
+      db,
+      adminAuth.tenant.id,
+      (tx) =>
+        tx
+          .insert(payments)
+          .values({
+            tenantId: adminAuth.tenant.id,
+            requestId: partialRequest.id,
+            amountXaf: 10_000,
+            method: "cash",
+            status: "declared",
+            reference: `PARTIAL-${suffix}`,
+            declaredBy: adminAuth.user.id,
+            declaredAt: new Date(),
+          })
+          .returning({ id: payments.id }),
+    );
+    assert.ok(partialPayment, "Paiement partiel de test non créé");
+    const partialResult = await adminCaller.payments.partial({
+      id: partialPayment.id,
+      confirmedAmountXaf: 6000,
+      reason: "Versement partiel constaté",
+    });
+    assert.equal(partialResult.status, "partial");
+    assert.equal(partialResult.confirmedAmountXaf, 6000);
+
+    const rejectRequest = await adminCaller.requests.create({
+      clientId: clientRow.id,
+      categories: [category.id],
+      estimatedQuantity: { value: 1, unit: "bag" },
+      address: {
+        city: "Yaoundé",
+        district: "Mvog-Mbi",
+        description: "Demande paiement rejeté",
+      },
+      slotDate: futureDate(2),
+      slotWindow: "08:00-10:00",
+    });
+    const [rejectedPayment] = await withTenant(
+      db,
+      adminAuth.tenant.id,
+      (tx) =>
+        tx
+          .insert(payments)
+          .values({
+            tenantId: adminAuth.tenant.id,
+            requestId: rejectRequest.id,
+            amountXaf: 5000,
+            method: "mobile_money",
+            status: "declared",
+            reference: `REJECT-${suffix}`,
+            declaredBy: adminAuth.user.id,
+            declaredAt: new Date(),
+          })
+          .returning({ id: payments.id }),
+    );
+    assert.ok(rejectedPayment, "Paiement rejeté de test non créé");
+    const rejectedResult = await adminCaller.payments.reject({
+      id: rejectedPayment.id,
+      reason: "Référence introuvable",
+    });
+    assert.equal(rejectedResult.status, "failed");
+    assert.equal(rejectedResult.statusReason, "Référence introuvable");
+
     const secondClient = await adminCaller.clients.create({
       type: "individual",
       name: `Client B ${suffix}`,
@@ -735,7 +813,7 @@ async function main() {
     );
 
     console.log(
-      "Demandes OK — création, transitions, devis, espace client, activation portail, profil, paiement déclaré/rapproché, ownership, réclamations.",
+      "Demandes OK — création, transitions, devis, espace client, activation portail, profil, paiement déclaré/rapproché/partiel/rejeté, ownership, réclamations.",
     );
   } finally {
     // Les historiques de statut sont append-only : les fixtures de test ne

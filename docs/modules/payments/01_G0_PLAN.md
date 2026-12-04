@@ -9,11 +9,13 @@
 
 - Router `payments` pour le back-office ; le router client reste `clientApp`.
 - Liste filtrée par tenant, avec recherche et statut.
-- Rapprochement manuel uniquement : `declared` → `reconciled`.
+- Rapprochement manuel : `declared` → `reconciled`, `partial` ou `failed`.
+- Un partiel exige un montant confirmé inférieur au montant déclaré.
+- Un rejet exige un motif.
 - Aucune déclaration client n'est confirmée automatiquement.
-- Audit obligatoire, acteur et date de rapprochement conservés.
-- Aucun changement de schéma dans cette tranche.
-- Paiements partiels, rejetés, remboursés et exports différés.
+- Audit obligatoire, acteur et date conservés.
+- Migration `0009` : `confirmed_amount_xaf`, `status_reason`.
+- Remboursements, reçus, exports et rémunération différés.
 
 ## 2. API
 
@@ -21,6 +23,8 @@
 |---|---|---|
 | `payments.list` | `payments.read` | paiements du tenant, demande et client |
 | `payments.reconcile` | `payments.reconcile` | `pending`/`declared` → `reconciled` |
+| `payments.partial` | `payments.reconcile` | montant partiel < déclaré → `partial` |
+| `payments.reject` | `payments.reconcile` | motif obligatoire → `failed` |
 
 ## 3. UI
 
@@ -31,8 +35,8 @@
 
 ## 4. Tests
 
-- Intégration : déclaration client, liste admin, rapprochement, audit,
-  double rapprochement refusé, refus client.
+- Intégration : déclaration client, liste admin, rapprochement, partiel,
+  rejet, audit, double rapprochement refusé, refus client.
 - Build/typecheck/lint.
 - E2E Chrome admin : filtre, confirmation et statut rapproché.
 
@@ -40,4 +44,4 @@
 
 - Paiement en ligne, webhooks, réconciliation automatique.
 - Reçus, exports, rémunération.
-- Gestion des écarts partiels et contestations.
+- Remboursements et contestations avancées.

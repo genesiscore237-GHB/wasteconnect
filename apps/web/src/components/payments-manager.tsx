@@ -23,6 +23,8 @@ const FILTERS = [
   ["all", c.all],
   ["declared", c.declared],
   ["reconciled", c.reconciled],
+  ["partial", c.partial],
+  ["failed", c.failed],
 ] as const;
 
 export function PaymentsManager() {
@@ -30,10 +32,15 @@ export function PaymentsManager() {
   const payments = api.payments.list.useQuery();
   const me = api.auth.me.useQuery();
   const [search, setSearch] = useState("");
-  const [filter, setFilter] = useState<"all" | "declared" | "reconciled">(
-    "all",
-  );
+  const [filter, setFilter] = useState<
+    "all" | "declared" | "reconciled" | "partial" | "failed"
+  >("all");
   const [confirmingId, setConfirmingId] = useState<string | null>(null);
+  const [partialFor, setPartialFor] = useState<string | null>(null);
+  const [rejectFor, setRejectFor] = useState<string | null>(null);
+  const [partialAmount, setPartialAmount] = useState("");
+  const [partialReason, setPartialReason] = useState("");
+  const [rejectReason, setRejectReason] = useState("");
 
   const reconcile = api.payments.reconcile.useMutation({
     onSuccess: () => {
@@ -41,6 +48,25 @@ export function PaymentsManager() {
       setConfirmingId(null);
       void utils.payments.list.invalidate();
       void utils.clientApp.requests.listMine.invalidate();
+    },
+    onError: (error) => toast.error(error.message || c.actionError),
+  });
+  const partial = api.payments.partial.useMutation({
+    onSuccess: () => {
+      toast.success(c.partialToast);
+      setPartialFor(null);
+      setPartialAmount("");
+      setPartialReason("");
+      void utils.payments.list.invalidate();
+    },
+    onError: (error) => toast.error(error.message || c.actionError),
+  });
+  const reject = api.payments.reject.useMutation({
+    onSuccess: () => {
+      toast.success(c.rejectToast);
+      setRejectFor(null);
+      setRejectReason("");
+      void utils.payments.list.invalidate();
     },
     onError: (error) => toast.error(error.message || c.actionError),
   });
@@ -147,6 +173,16 @@ export function PaymentsManager() {
                       {formatAmount(payment.amountXaf)}
                     </dd>
                   </div>
+                  {payment.confirmedAmountXaf != null ? (
+                    <div>
+                      <dt className="text-xs text-muted">
+                        {c.confirmedAmount}
+                      </dt>
+                      <dd className="font-semibold text-ink">
+                        {formatAmount(payment.confirmedAmountXaf)}
+                      </dd>
+                    </div>
+                  ) : null}
                   <div>
                     <dt className="text-xs text-muted">{c.declaredAt}</dt>
                     <dd className="text-ink">
@@ -160,6 +196,11 @@ export function PaymentsManager() {
                     </dd>
                   </div>
                 </dl>
+                {payment.statusReason ? (
+                  <p className="mt-2 text-xs text-muted">
+                    {c.reason}: {payment.statusReason}
+                  </p>
+                ) : null}
                 {canThis ? (
                   <div className="mt-3 flex flex-wrap items-center gap-2">
                     {confirmingId === payment.id ? (
@@ -184,14 +225,119 @@ export function PaymentsManager() {
                           {c.cancel}
                         </button>
                       </>
+                    ) : partialFor === payment.id ? (
+                      <div className="flex w-full flex-col gap-2 rounded-md border border-line p-3">
+                        <label className="flex flex-col gap-1 text-xs font-medium text-muted">
+                          {c.partialAmount}
+                          <input
+                            value={partialAmount}
+                            onChange={(event) =>
+                              setPartialAmount(event.target.value)
+                            }
+                            inputMode="numeric"
+                            className="min-h-11 rounded-md border border-line bg-surface px-3 text-sm text-ink"
+                          />
+                        </label>
+                        <label className="flex flex-col gap-1 text-xs font-medium text-muted">
+                          {c.reason}
+                          <textarea
+                            value={partialReason}
+                            onChange={(event) =>
+                              setPartialReason(event.target.value)
+                            }
+                            className="min-h-20 rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink"
+                          />
+                        </label>
+                        <div className="flex flex-wrap gap-2">
+                          <button
+                            type="button"
+                            className="min-h-11 rounded-md bg-accent px-4 text-sm font-semibold text-white disabled:opacity-60"
+                            disabled={partial.isPending}
+                            onClick={() => {
+                              const amount = Number(
+                                partialAmount.replace(",", "."),
+                              );
+                              if (!Number.isFinite(amount) || amount <= 0) {
+                                toast.error(c.actionError);
+                                return;
+                              }
+                              partial.mutate({
+                                id: payment.id,
+                                confirmedAmountXaf: Math.round(amount),
+                                reason: partialReason || undefined,
+                              });
+                            }}
+                          >
+                            {c.confirmPartial}
+                          </button>
+                          <button
+                            type="button"
+                            className="min-h-11 rounded-md border border-line px-4 text-sm font-semibold text-ink"
+                            onClick={() => setPartialFor(null)}
+                          >
+                            {c.cancel}
+                          </button>
+                        </div>
+                      </div>
+                    ) : rejectFor === payment.id ? (
+                      <div className="flex w-full flex-col gap-2 rounded-md border border-line p-3">
+                        <label className="flex flex-col gap-1 text-xs font-medium text-muted">
+                          {c.reason}
+                          <textarea
+                            value={rejectReason}
+                            onChange={(event) =>
+                              setRejectReason(event.target.value)
+                            }
+                            className="min-h-20 rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink"
+                          />
+                        </label>
+                        <div className="flex flex-wrap gap-2">
+                          <button
+                            type="button"
+                            className="min-h-11 rounded-md bg-accent px-4 text-sm font-semibold text-white disabled:opacity-60"
+                            disabled={reject.isPending || !rejectReason.trim()}
+                            onClick={() =>
+                              reject.mutate({
+                                id: payment.id,
+                                reason: rejectReason,
+                              })
+                            }
+                          >
+                            {c.confirmReject}
+                          </button>
+                          <button
+                            type="button"
+                            className="min-h-11 rounded-md border border-line px-4 text-sm font-semibold text-ink"
+                            onClick={() => setRejectFor(null)}
+                          >
+                            {c.cancel}
+                          </button>
+                        </div>
+                      </div>
                     ) : (
-                      <button
-                        type="button"
-                        className="min-h-11 rounded-md border border-line px-4 text-sm font-semibold text-ink hover:bg-[var(--wc-surface-2)]"
-                        onClick={() => setConfirmingId(payment.id)}
-                      >
-                        {c.reconcile}
-                      </button>
+                      <>
+                        <button
+                          type="button"
+                          className="min-h-11 rounded-md border border-line px-4 text-sm font-semibold text-ink hover:bg-[var(--wc-surface-2)]"
+                          onClick={() => setConfirmingId(payment.id)}
+                        >
+                          {c.reconcile}
+                        </button>
+                        <button
+                          type="button"
+                          className="min-h-11 rounded-md border border-line px-4 text-sm font-semibold text-ink hover:bg-[var(--wc-surface-2)]"
+                          onClick={() => setPartialFor(payment.id)}
+                        >
+                          {c.markPartial}
+                        </button>
+                        <button
+                          type="button"
+                          className="min-h-11 rounded-md border border-line px-4 text-sm font-semibold text-ink hover:bg-[var(--wc-surface-2)]"
+                          onClick={() => setRejectFor(payment.id)}
+                        >
+                          {c.reject}
+                        </button>
+                      </>
                     )}
                   </div>
                 ) : null}

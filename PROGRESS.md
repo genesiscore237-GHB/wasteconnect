@@ -119,8 +119,9 @@
 - Référentiel destinations : catégories acceptées configurables dans
   `/gestion/referentiels`, testées par `check-referentials`.
 - Paiements : `check-requests` couvre déclaration client, liste back-office,
-  rapprochement manuel, double rapprochement refusé, audit
-  `PAYMENT_RECONCILED` et retour du statut au client.
+  rapprochement manuel, partiel, rejet motivé, audit
+  `PAYMENT_RECONCILED`/`PAYMENT_PARTIAL_CONFIRMED`/`PAYMENT_REJECTED` et
+  retour du statut au client.
 - Réclamations : `check-requests` couvre liste back-office, affectation,
   priorité, transitions, résolution obligatoire, clôture, réouverture motivée,
   audit et refus client. Migration `0006_optimal_reaper.sql` appliquée en CI.
@@ -356,7 +357,7 @@
 | PAY-01 | Devis et montant estimé | CDC §3.6 | FAIT (socle) | Devis et montants (`quotes`) + UI back-office |
 | PAY-02 | Déclaration de paiement | CDC §5.12 | EN COURS (client) | `clientApp.payments.declare`, test intégration, E2E Chrome ; liste back-office |
 | PAY-03 | Rapprochement manuel | CDC §5.12 / §10.7 | FAIT (MVP) | `payments.reconcile`, `/gestion/paiements`, audit testé |
-| PAY-04 | Paiement partiel / échoué / contesté | Réf. §10 | NON COMMENCÉ | |
+| PAY-04 | Paiement partiel / échoué | Réf. §10 | FAIT (MVP) | `payments.partial`, `payments.reject`, montant confirmé et motif |
 | PAY-05 | Rémunération des collecteurs | CDC §4.11 | NON COMMENCÉ | |
 | PAY-06 | Reçus et exports | CDC §5.12 | NON COMMENCÉ | |
 
