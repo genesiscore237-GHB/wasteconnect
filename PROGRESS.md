@@ -127,9 +127,9 @@
 - E2E navigateur réclamation (Chrome 1440×900, CI) : prise en charge,
   priorité haute, démarrage, résolution et clôture ; fixture
   `seed-complaint-e2e.ts`.
-- Notifications in-app : mission acceptée (testée), paiement rapproché et
-  réclamation (testés), réception (branchée). Migration `0007` ajoute
-  `event_key` et l’anti-doublon, testé sur le paiement.
+- Notifications in-app : mission acceptée, paiement rapproché, réclamation
+  et réception testés. Migration `0007` ajoute `event_key` et l’anti-doublon,
+  testé sur le paiement.
 - Restent : preuves binaires M-FILES, paiements partiels/rejetés, reçus,
   exports, rémunération, catégories/notes/SLA des réclamations.
 

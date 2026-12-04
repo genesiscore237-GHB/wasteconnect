@@ -41,7 +41,7 @@ Rapports (5), Administration (6), Sécurité/exploitation (7), Tests de recette
 | Réception / traçabilité matière | ≈ 55 % | Création, quantité, motif, unicité, catégories destination, permissions, liste et fiche ; édition, preuves et E2E à finir |
 | Paiements / rapprochement | ≈ 45 % | Déclaration client + liste back-office + rapprochement manuel audité ; partiels, reçus, exports et rémunération à faire |
 | Réclamations back-office | ≈ 55 % | Liste, affectation, priorité, cycle de vie, résolution et audit ; catégories, notes, SLA et E2E à faire |
-| Notifications | ≈ 50 % | Événements in-app mission/paiement/réclamation/réception, anti-doublon ; canaux externes, modèles et préférences à faire |
+| Notifications | ≈ 55 % | Événements in-app mission/paiement/réclamation/réception testés, anti-doublon ; canaux externes, modèles et préférences à faire |
 | Rapports / administration | ≈ 30 % | Référentiels/audit partiels ; KPI, exports, utilisateurs à faire |
 | Sécurité / exploitation | ≈ 35 % | RLS, audit, CI ; headers, rate limiting, restauration, PII à faire |
 | Genesis Core | ≈ 45 % | Status/gates/routes ; contexte/SSO/webhooks/facturation à finir |

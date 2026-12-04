@@ -4,6 +4,7 @@ import { TRPCError } from "@trpc/server";
 import type { Session } from "next-auth";
 import {
   auditLogs,
+  clientUsers,
   collectorCategories,
   collectors,
   collectorZones,
@@ -71,6 +72,7 @@ async function main() {
   let receptionId: string | null = null;
   let destinationId: string | null = null;
   const userIds: string[] = [];
+  const clientPortalEmail = `mission-client-portal-${suffix}@wasteconnect.local`;
 
   try {
     const adminAuth = await authenticateCredentials({
@@ -99,6 +101,29 @@ async function main() {
       phone: "+237600000100",
       notificationPreference: "email",
     });
+    const clientPortalHash = await hashSecret("TestClient2026!");
+    const [clientPortalUser] = await withTenant(db, adminAuth.tenant.id, (tx) =>
+      tx
+        .insert(users)
+        .values({
+          tenantId: adminAuth.tenant.id,
+          email: clientPortalEmail,
+          name: "Client portail mission",
+          passwordHash: clientPortalHash,
+          role: "client",
+          active: true,
+        })
+        .returning({ id: users.id }),
+    );
+    assert.ok(clientPortalUser, "Utilisateur portail client non créé");
+    userIds.push(clientPortalUser.id);
+    await withTenant(db, adminAuth.tenant.id, (tx) =>
+      tx.insert(clientUsers).values({
+        userId: clientPortalUser.id,
+        clientId: clientRow.id,
+      }),
+    );
+
     const request = await admin.requests.create({
       clientId: clientRow.id,
       categories: [category.id],
@@ -410,6 +435,22 @@ async function main() {
       "Réception confirmée annulée par modification",
     );
 
+    const portalAuth = await authenticateCredentials({
+      db,
+      tenantCode,
+      email: clientPortalEmail,
+      password: "TestClient2026!",
+    });
+    assert.equal(portalAuth.ok, true);
+    const portalCaller = appRouter.createCaller({
+      session: toSession(portalAuth),
+    });
+    const alerts = await portalCaller.clientApp.alerts();
+    assert.ok(
+      alerts.some((alert) => alert.type === "reception_recorded"),
+      "Notification de réception absente",
+    );
+
     let duplicateReceptionRefused = false;
     try {
       await admin.receptions.create({
@@ -430,7 +471,7 @@ async function main() {
 
     let receptionForbidden = false;
     try {
-      await clientCaller.receptions.list();
+      await portalCaller.receptions.list();
     } catch (error) {
       receptionForbidden =
         error instanceof TRPCError && error.code === "FORBIDDEN";

@@ -30,8 +30,8 @@
 
 ## 3. Tests
 
-- Intégration : paiement déclaré sans notification, rapprochement avec
-  notification, réception, réclamation, isolation client.
+- Intégration : mission acceptée, paiement déclaré sans notification,
+  rapprochement avec notification, réception, réclamation, isolation client.
 - Vérifier que les alertes restent filtrées par utilisateur.
 - Doublon avec un même `eventKey` refusé silencieusement.
 - Build/typecheck/lint.

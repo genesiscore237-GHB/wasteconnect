@@ -229,7 +229,7 @@ SLA et E2E restent à faire.
 |---|---|---|---|---|---|
 | NOTIF-01 | Destinataires portail du client | CDC §11 | `client_users`, `notifyClientPortal` | `check-collector-app`, `check-requests` | Conforme (MVP) |
 | NOTIF-02 | Mission acceptée | CDC §11 | `mission_accepted` | `check-collector-app` | Conforme |
-| NOTIF-03 | Réception | CDC §11 | `reception_recorded` | code branché ; test dédié à ajouter | **Partiel** |
+| NOTIF-03 | Réception | CDC §11 | `reception_recorded` | `check-missions` notification de réception | Conforme |
 | NOTIF-04 | Paiement rapproché | CDC §11 | `payment_reconciled` | `check-requests` | Conforme |
 | NOTIF-05 | Réclamation | CDC §11 | `complaint_status` | `check-requests` | Conforme |
 | NOTIF-06 | Isolation tenant/utilisateur | CDC §17 | `clientApp.alerts` | `check-requests` multi-client | Conforme |
