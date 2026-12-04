@@ -8,6 +8,7 @@ import { collectorAppRouter } from "./routers/collector-app";
 import { missionsRouter } from "./routers/missions";
 import { paymentsRouter } from "./routers/payments";
 import { receptionsRouter } from "./routers/receptions";
+import { reportsRouter } from "./routers/reports";
 import { referentialsRouter } from "./routers/referentials";
 import { requestsRouter } from "./routers/requests";
 
@@ -21,6 +22,7 @@ export const appRouter = router({
   missions: missionsRouter,
   payments: paymentsRouter,
   receptions: receptionsRouter,
+  reports: reportsRouter,
   requests: requestsRouter,
   health: router({
     ping: publicProcedure.query(() => ({

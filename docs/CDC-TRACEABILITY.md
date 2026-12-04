@@ -248,6 +248,24 @@ externes et modèles non livrés.
 
 ---
 
+## Module Rapports
+
+| ID | Exigence | Source | Code / données | Preuve | Statut |
+|---|---|---|---|---|---|
+| RPT-BO-01 | Période | CDC §10.9 | `reports.overview`, sélecteur | `check-reports` 7/30/90/0 | Conforme (MVP) |
+| RPT-BO-02 | Demandes/missions | CDC §10.9 | agrégations SQL | `check-reports` totaux/statuts | Conforme (MVP) |
+| RPT-BO-03 | Paiements | CDC §10.9 | montants déclarés/confirmés séparés | `check-reports` montants | Conforme (MVP) |
+| RPT-BO-04 | Réclamations | CDC §10.9 | total, ouvertes, statuts | `check-reports` | Conforme (MVP) |
+| RPT-BO-05 | Réceptions | CDC §10.9 | compteurs + quantités par unité | `check-reports` unités | Conforme (MVP) |
+| RPT-BO-06 | Transparence | CDC §10.9 | définitions/limites affichées | UI + revue | Conforme (MVP) |
+| RPT-BO-07 | Permissions | CDC §17 | `reports.read` | RBAC + modules | Conforme |
+| RPT-BO-08 | UI | D0 RPT-BO-08 | `/gestion/rapports` | build/typecheck | Conforme (MVP) |
+
+**Verdict Rapports** : `EN COURS` — compteurs descriptifs et période livrés ;
+taux de performance, SLA, valorisation et exports restent à définir.
+
+---
+
 ## Modules à venir
 
 | Module | D0 requis | Statut |
@@ -259,7 +277,7 @@ externes et modèles non livrés.
 | Paiements | `docs/modules/payments/00_D0_CADRAGE.md` | **D0/G0 validés — rapprochement en cours** |
 | Réclamations | `docs/modules/complaints/00_D0_CADRAGE.md` | **D0/G0 validés — traitement back-office en cours** |
 | Notifications | `docs/modules/notifications/00_D0_CADRAGE.md` | **D0/G0 validés — in-app en cours ; canaux externes différés** |
-| Rapports | `docs/modules/reports/00_D0_CADRAGE.md` | Non commencé |
+| Rapports | `docs/modules/reports/00_D0_CADRAGE.md` | **D0/G0 validés — rapports descriptifs livrés** |
 
 Aucun de ces modules ne peut être marqué `FAIT` sans D0, lignes de traçabilité et
 preuves.

@@ -134,6 +134,8 @@
 - Notifications in-app : mission acceptée, paiement rapproché, réclamation
   et réception testés. Migration `0007` ajoute `event_key` et l’anti-doublon,
   testé sur le paiement.
+- Rapports : `check-reports` vérifie les totaux par statut, les montants
+  séparés, les réclamations ouvertes et les quantités par unité.
 - Restent : preuves binaires M-FILES, paiements partiels/rejetés, reçus,
   exports, rémunération, catégories/notes/SLA des réclamations.
 
@@ -405,11 +407,15 @@
 
 | ID | Exigence | Source | Statut | Preuve |
 |---|---|---|---|---|
-| RPT-01 | KPI opérationnels | CDC §5.3 | NON COMMENCÉ | |
-| RPT-02 | KPI financiers | CDC §5.3 | NON COMMENCÉ | |
-| RPT-03 | KPI environnementaux | CDC §5.3 | NON COMMENCÉ | |
-| RPT-04 | Filtres et période | CDC §5.14 | NON COMMENCÉ | |
-| RPT-05 | Exports PDF/Excel | CDC §5.14 | NON COMMENCÉ | |
+| RPT-01 | KPI opérationnels | CDC §10.9 | FAIT (MVP) | `/gestion/rapports`, `reports.overview` |
+| RPT-02 | KPI financiers descriptifs | CDC §10.9 | FAIT (MVP) | montants déclarés/confirmés séparés |
+| RPT-03 | KPI environnementaux | CDC §10.9 | NON COMMENCÉ | données de valorisation non fiables |
+| RPT-04 | Filtres et période | CDC §10.9 | FAIT (MVP) | 7/30/90 jours ou historique |
+| RPT-05 | Exports PDF/Excel | CDC §10.9 | NON COMMENCÉ | CSV paiements existe séparément |
+
+> **D0/G0** : `docs/modules/reports/00_D0_CADRAGE.md` et
+> `01_G0_PLAN.md` — GO porteur du 04/12/2026. Rapports descriptifs uniquement ;
+> taux de performance, SLA, valorisation et exports restent à définir.
 
 ## M11 — Administration et audit
 

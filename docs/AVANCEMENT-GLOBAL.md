@@ -8,11 +8,11 @@
 
 | Indicateur | Valeur | Lecture |
 |---|---:|---|
-| **Avancement global pondéré par l’effort** | **≈ 70 %** | Meilleure estimation pour le CDC complet |
-| Taux de lignes de la matrice d’avancement | **≈ 76 %** (163,5 / 215) | Comptage des lignes, non pondéré |
+| **Avancement global pondéré par l’effort** | **≈ 72 %** | Meilleure estimation pour le CDC complet |
+| Taux de lignes de la matrice d’avancement | **≈ 77 %** (166,5 / 215) | Comptage des lignes, non pondéré |
 | Périmètre pilote (socle + clients + demandes/devis + espace client + collecteurs + missions back-office + UX) | **≈ 89 %** | Presque utilisable en pilote fermé |
 
-La différence entre 70 % et 76 % s’explique par les modules restants, très
+La différence entre 72 % et 77 % s’explique par les modules restants, très
 lourds : Missions (8 exigences), Réception (10), Paiements back-office (6),
 Rapports (5), Administration (6), Sécurité/exploitation (7), Tests de recette
 (7), Genesis (6).
@@ -22,11 +22,11 @@ Rapports (5), Administration (6), Sécurité/exploitation (7), Tests de recette
 - Base : 215 lignes suivies dans `PROGRESS.md`.
 - Score de ligne : `FAIT` = 1 ; `IMPLÉMENTÉ — À AUDITER` = 0,8 ;
   `EN COURS` = 0,45 ; `EN ANALYSE` = 0,1 ; `NON COMMENCÉ`/`BLOQUÉ` = 0.
-- Score global matrice : **163,5 / 215 = 76,0 %**.
+- Score global matrice : **166,5 / 215 = 77,4 %**.
 - Score global pondéré : poids par effort approximatif des modules
   (socle 25 %, clients/demandes 16 %, espace client 12 %, collecteurs 5 %,
   missions/réception 18 %, paiements/réclamations/notifications 12 %, reste 12 %).
-  Résultat : **≈ 70 %**.
+  Résultat : **≈ 72 %**.
 
 ## 3. Par périmètre
 
@@ -42,7 +42,7 @@ Rapports (5), Administration (6), Sécurité/exploitation (7), Tests de recette
 | Paiements / rapprochement | ≈ 80 % | Déclaration client, liste, rapprochement, partiel, rejet, reçu et export CSV audités ; rémunération et E2E partiel à faire |
 | Réclamations back-office | ≈ 78 % | Liste, affectation, priorité, catégorie, notes, cycle de vie, résolution, audit et E2E ; SLA, pièces jointes et incidents à faire |
 | Notifications | ≈ 55 % | Événements in-app mission/paiement/réclamation/réception testés, anti-doublon ; canaux externes, modèles et préférences à faire |
-| Rapports / administration | ≈ 30 % | Référentiels/audit partiels ; KPI, exports, utilisateurs à faire |
+| Rapports / administration | ≈ 55 % | Rapports descriptifs par période ; taux/SLA, valorisation, exports et administration utilisateurs à faire |
 | Sécurité / exploitation | ≈ 35 % | RLS, audit, CI ; headers, rate limiting, restauration, PII à faire |
 | Genesis Core | ≈ 45 % | Status/gates/routes ; contexte/SSO/webhooks/facturation à finir |
 | Recette / performance | ≈ 71 % | 101 tests, intégrations, E2E Chrome client + axe AA, réception, paiement et réclamation en CI ; charge et restauration à faire |
@@ -56,6 +56,6 @@ Rapports (5), Administration (6), Sécurité/exploitation (7), Tests de recette
 5. Validation humaine des règles métier encore ouvertes (Q-001→Q-019, etc.).
 6. Déploiement Vercel validé, smoke tests et journal de déploiement.
 
-**Conclusion** : l’objectif global est à **environ 70 % en effort**, avec un
+**Conclusion** : l’objectif global est à **environ 72 % en effort**, avec un
 socle et un espace client déjà très avancés. Le projet n’est ni terminé ni
 déployable en production à ce stade.

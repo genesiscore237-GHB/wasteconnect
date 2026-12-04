@@ -13,6 +13,7 @@
     "check:collectors": "tsx scripts/check-collectors.ts",
     "check:missions": "tsx scripts/check-missions.ts",
     "check:requests": "tsx scripts/check-requests.ts",
+    "check:reports": "tsx scripts/check-reports.ts",
     "seed:e2e-client": "tsx scripts/seed-client-e2e.ts",
     "seed:e2e-reception": "tsx scripts/seed-reception-e2e.ts",
     "seed:e2e-payment": "tsx scripts/seed-payment-e2e.ts",
