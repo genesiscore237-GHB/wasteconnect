@@ -29,7 +29,7 @@
     "axe-core": "4.10.2",
     "eslint": "^9.15.0",
     "playwright-core": "1.52.0",
-    "prettier": "^3.4.2",
+    "prettier": "^3.10.2",
     "turbo": "^2.5.0",
     "typescript": "^5.8.0",
     "typescript-eslint": "^8.16.0",
